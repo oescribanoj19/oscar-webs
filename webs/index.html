@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DFFHDEXES9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-DFFHDEXES9');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Páginas web para tu negocio · mIAgente360</title>
+<meta name="description" content="Una página web con lo que haces, tus fotos y un botón directo a tu WhatsApp. Te preparamos una demo gratis y la ves antes de pagar nada.">
+<meta property="og:title" content="Tu web, hecha con tus fotos">
+<meta property="og:description" content="Páginas web para pequeños negocios. Demo gratis con tu material antes de pagar nada.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M15 0A15 15 0 0 1 30 15A15 15 0 0 1 15 30H8A8 8 0 0 1 0 22V15A15 15 0 0 1 15 0Z' fill='%232B40C4'/%3E%3Cpath d='M22 12A3 3 0 1 1 16 12A3 3 0 1 1 22 12Z' fill='%23F8F8F4'/%3E%3C/svg%3E">
+<link rel="preload" href="media/fonts/unbounded-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<!--
+  CONFIGURACIÓN: ficha, WhatsApp, agenda, correo, web de agentes y web de apps están en el bloque CONFIG del script, al final.
+  Los botones de la ficha añaden origen=webs, el paquete (plan), el nombre del negocio, el sector y las etiquetas UTM.
+  Google Tag Manager o píxel de Meta: los eventos ya se envían a dataLayer y a fbq si existen.
+-->
+<style>
+/*
+  VOZ: cercana y de mostrador; habla al dueño de un negocio pequeño.
+  IDEA: un montón de fotos de tu negocio que se ordenan solas y se convierten en tu web.
+  IMAGEN: el navegador con la web montándose con fotos reales; cambia al tocar otro sector.
+  COLOR Y LETRA: cal y añil de la variante de páginas web, limón solo en la marca; Unbounded, Figtree y una nota a mano.
+  COMPOSICIÓN: portada en dos columnas, banda añil para los precios, cierre añil oscuro.
+*/
+@font-face{font-family:Unbounded;src:url(media/fonts/unbounded-latin-800-normal.woff2) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:Unbounded;src:url(media/fonts/unbounded-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Figtree;src:url(media/fonts/figtree-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Figtree;src:url(media/fonts/figtree-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Figtree;src:url(media/fonts/figtree-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Mano;src:url(media/fonts/caveat-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+:root{
+  --cal:#F8F8F4; --anil:#2B40C4; --anil2:#1F2F99; --anil-suave:#E6E9FA; --tinta:#18222A; --pizarra:#5C6A72;
+  --linea:#E1E3DB; --blanco:#fff; --limon:#FFD43B; --verde:#1C7A4F;
+  --wrap:min(1180px, 100% - 48px); --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:Figtree,system-ui,sans-serif;font-size:18px;line-height:1.55;color:var(--tinta);background:var(--cal);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--anil);outline-offset:3px;border-radius:10px}
+h1,h2,h3,h4{font-family:Unbounded,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,58px);max-width:18ch}
+.wrap{width:var(--wrap);margin-inline:auto}
+.entrada{font-size:clamp(18px,1.5vw,20px);color:var(--pizarra);max-width:52ch;margin-top:18px}
+.mano{font-family:Mano,cursive;font-weight:600}
+section{padding:120px 0}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:600 17px/1 Figtree;padding:16px 24px;border-radius:999px;border:0;text-decoration:none;cursor:pointer;transition:transform .2s var(--ease),background .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-anil{background:var(--anil);color:#fff;box-shadow:0 12px 24px -14px rgba(43,64,196,.8)}
+.btn-anil:hover{background:var(--anil2)}
+.btn-linea{background:#fff;color:var(--tinta);box-shadow:inset 0 0 0 1.5px var(--linea)}
+.btn-limon{background:var(--limon);color:var(--tinta)}
+.btn-blanco{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
+
+/* Navegación */
+.navi{position:fixed;top:16px;left:50%;translate:-50% 0;z-index:50;display:flex;align-items:center;gap:26px;padding:9px 9px 9px 20px;border-radius:999px;background:rgba(255,255,255,.7);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.85);box-shadow:0 18px 40px -26px rgba(24,34,42,.45);width:max-content;max-width:calc(100% - 24px)}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none}
+.logo svg{width:26px;height:26px;flex:none}
+.logo b{font:800 17px/1 Unbounded;letter-spacing:-.02em;color:var(--tinta)}
+.logo small{font:700 13px/1 Figtree;color:var(--anil);white-space:nowrap}
+.navi ul{display:flex;gap:20px;list-style:none}
+.navi ul a{text-decoration:none;font:600 15px Figtree;color:var(--tinta);opacity:.78}
+.navi ul a:hover{opacity:1}
+.navi .btn{padding:12px 18px;font-size:15px;white-space:nowrap}
+
+/* Portada */
+.portada{position:relative;padding:136px 0 96px;background:radial-gradient(900px 640px at 80% 40%,#E6E9FA 0%,rgba(230,233,250,0) 70%),var(--cal)}
+.portada .wrap{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:56px;align-items:center}
+.portada h1{font-size:clamp(42px,5.6vw,78px)}
+.probador{margin-top:30px;background:#fff;border:1px solid var(--linea);border-radius:24px;padding:18px 18px 16px;box-shadow:0 24px 50px -40px rgba(24,34,42,.5)}
+.probador label{display:block;font:600 14px Figtree;color:var(--pizarra);margin-bottom:8px}
+.probador input{width:100%;font:600 19px Figtree;color:var(--tinta);border:1.5px solid var(--linea);border-radius:14px;padding:13px 16px;background:var(--cal)}
+.probador input:focus{outline:none;border-color:var(--anil);background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button{border:1.5px solid var(--linea);background:#fff;color:var(--tinta);border-radius:999px;padding:9px 14px;font:600 14px Figtree;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.chips button[aria-pressed=true]{background:var(--anil);border-color:var(--anil);color:#fff}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.nota-precio{margin-top:16px;font-size:15px;color:var(--pizarra)}
+
+/* Escenario: las fotos y la web */
+.escenario{position:relative;aspect-ratio:1/.86;width:100%}
+.marco-web{position:absolute;inset:9% 7% 9% 7%;background:#fff;border-radius:18px;box-shadow:0 50px 90px -50px rgba(24,34,42,.6),0 0 0 1px rgba(24,34,42,.06);overflow:hidden;container-type:inline-size}
+.capa-fotos{position:absolute;inset:0;pointer-events:none;z-index:4}
+.foto{position:absolute;left:0;top:0;object-fit:cover;background:#ddd;border:7px solid #fff;border-bottom-width:22px;border-radius:4px;box-shadow:0 22px 34px -18px rgba(24,34,42,.5);will-change:transform}
+.foto.vuela{transition:transform .95s var(--ease),width .95s var(--ease),height .95s var(--ease),border-width .95s var(--ease),border-radius .95s var(--ease),box-shadow .95s}
+.foto.encaja{border-width:0;border-radius:8px;box-shadow:none}
+.slot{position:relative;overflow:hidden;border-radius:8px;background:var(--s,#E8EAF4)}
+.slot .foto.en-slot{position:absolute;inset:0;width:100%;height:100%;transform:none;border:0;border-radius:0;box-shadow:none;transition:none}
+.nota-mano{position:absolute;right:2%;top:-1%;z-index:5;font-size:clamp(22px,2.2vw,30px);color:var(--anil);rotate:-5deg;display:flex;align-items:flex-end;gap:6px;pointer-events:none}
+.nota-mano svg{width:46px;height:40px;margin-bottom:-14px}
+.otra-vez{position:absolute;left:7%;bottom:1%;z-index:5;background:none;border:0;font:600 14px Figtree;color:var(--anil);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px 0}
+
+/* La web de ejemplo (dentro del marco) */
+.mk{position:absolute;inset:0;display:grid;grid-template-rows:26px 42px minmax(0,1fr) auto auto;font-family:Figtree;color:#1d252b}
+.mk-bar{display:flex;align-items:center;gap:6px;padding:0 12px;background:#F1F2EE;border-bottom:1px solid #E6E7E1}
+.mk-bar i{width:8px;height:8px;border-radius:50%;background:#D6D8D0}
+.mk-bar span{margin-inline:auto;font-size:11px;color:var(--pizarra);background:#fff;border-radius:999px;padding:2px 14px;max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 14px}
+.mk-head b{font:800 14px/1 Unbounded;letter-spacing:-.02em;color:var(--b);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk-wa{flex:none;background:var(--a);color:#fff;font:700 11px Figtree;padding:6px 10px;border-radius:999px}
+.mk-hero{position:relative;margin:0 12px;border-radius:12px}
+.mk-hero .slot{position:absolute;inset:0;border-radius:12px}
+.mk-capa{position:absolute;inset:0;z-index:2;border-radius:12px;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.62) 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:14px 16px;color:#fff;pointer-events:none}
+.mk-capa h4{font-size:clamp(15px,4.2cqi,26px);color:#fff;max-width:16ch}
+.mk-capa p{font-size:clamp(11px,1.9cqi,13px);opacity:.9;margin-top:4px}
+.mk-cta{align-self:flex-start;margin-top:8px;background:#fff;color:var(--b);font:700 clamp(10px,1.7cqi,12px) Figtree;padding:6px 11px;border-radius:999px}
+.mk-gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:8px 12px 0}
+.mk-gal .slot{aspect-ratio:4/3}
+.mk-fila{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px;margin:8px 12px 12px}
+.mk-serv{display:flex;flex-direction:column;gap:5px}
+.mk-serv div{display:flex;justify-content:space-between;gap:6px;font-size:clamp(9px,1.6cqi,12px);font-weight:600;background:var(--s);border-radius:7px;padding:5px 8px}
+.mk-serv small{font-weight:400;color:#56616a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk-tira{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.mk-tira .slot{aspect-ratio:1}
+@container (max-width:430px){
+  .mk{grid-template-rows:22px 34px auto auto auto;align-content:start}
+  .mk-head b{font-size:12px}
+  .mk-hero{aspect-ratio:16/9;margin:0 10px}
+  .mk-gal{gap:5px;margin:7px 10px 0}
+  .mk-fila{grid-template-columns:minmax(0,1fr);gap:7px;margin:7px 10px 10px}
+  .mk-serv div:nth-child(3){display:none}
+  .mk-tira .slot{aspect-ratio:4/3}
+}
+
+/* Cómo funciona */
+.pasos{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:56px;counter-reset:p}
+.pasos li{background:#fff;border:1px solid var(--linea);border-radius:24px;padding:26px 24px 28px;position:relative}
+.pasos .n{font:800 46px/1 Unbounded;color:var(--anil);letter-spacing:-.04em}
+.pasos h3{font-size:20px;margin:18px 0 8px}
+.pasos p{font-size:16px;color:var(--pizarra)}
+.pasos .mano{position:absolute;right:18px;top:18px;font-size:26px;color:var(--verde);rotate:-6deg}
+.pago{margin-top:28px;font-size:17px;color:var(--tinta)}
+
+/* Qué lleva */
+.lleva{background:#fff}
+.lleva .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:64px;align-items:center}
+.partes{list-style:none;margin-top:36px;display:grid;gap:6px}
+.partes button{width:100%;text-align:left;background:none;border:0;border-radius:16px;padding:14px 16px;cursor:pointer;display:grid;gap:4px;transition:background .2s}
+.partes button b{font:700 18px Figtree;color:var(--tinta);display:flex;align-items:center;gap:10px}
+.partes button b::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid var(--anil);flex:none}
+.partes button span{font-size:16px;color:var(--pizarra);display:none;padding-left:20px}
+.partes button[aria-pressed=true]{background:var(--anil-suave)}
+.partes button[aria-pressed=true] b::before{background:var(--anil)}
+.partes button[aria-pressed=true] span{display:block}
+.partes em{font-style:normal;font:600 12px Figtree;color:var(--anil);background:#fff;border-radius:999px;padding:2px 8px;margin-left:4px}
+.movil{justify-self:center;width:min(320px,100%);aspect-ratio:9/18.5;border-radius:46px;padding:11px;background:linear-gradient(145deg,#3346C9,#1F2F99 60%);box-shadow:0 50px 90px -40px rgba(31,47,153,.7),inset 0 0 0 1.5px rgba(255,255,255,.22)}
+.pantalla{height:100%;border-radius:36px;overflow:hidden auto;background:#fff;scrollbar-width:none;position:relative}
+.pantalla::-webkit-scrollbar{display:none}
+.mv{font-family:Figtree;color:#1d252b;font-size:13px}
+.mv [data-part]{transition:box-shadow .3s,background .3s;border-radius:12px}
+.mv .hl{box-shadow:0 0 0 3px var(--anil),0 0 0 7px rgba(43,64,196,.18)}
+.mv-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:34px 14px 10px}
+.mv-bar b{font:800 14px Unbounded;letter-spacing:-.02em;color:var(--b)}
+.mv-wa{background:var(--a);color:#fff;font:700 11px Figtree;padding:6px 10px;border-radius:999px}
+.mv-hero{margin:0 10px;position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3.4}
+.mv-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mv-hero div{position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.65));display:flex;flex-direction:column;justify-content:flex-end;padding:14px;color:#fff}
+.mv-hero h4{font-size:19px;color:#fff}
+.mv-hero p{font-size:12px;opacity:.9;margin-top:4px}
+.mv-hero span{align-self:flex-start;margin-top:8px;background:#fff;color:var(--b);font:700 11px Figtree;padding:6px 10px;border-radius:999px}
+.mv-sec{margin:12px 10px 0;padding:10px}
+.mv-sec h5{font:700 13px Unbounded;letter-spacing:-.01em;margin-bottom:8px}
+.mv-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.mv-gal img{aspect-ratio:1;object-fit:cover;border-radius:6px;width:100%}
+.mv-row{display:flex;justify-content:space-between;gap:8px;background:var(--s);border-radius:8px;padding:8px 10px;margin-bottom:5px;font-weight:600}
+.mv-row small{font-weight:400;color:#56616a}
+.mv-rev{border:1px dashed #C9CDD6;border-radius:8px;padding:9px 10px;margin-bottom:5px;color:#8A939B;font-size:12px}
+.mv-map{height:70px;border-radius:8px;background:repeating-linear-gradient(45deg,var(--s) 0 10px,#fff 10px 20px);margin-bottom:6px}
+.mv-chat{position:sticky;bottom:12px;margin:14px 12px 12px auto;width:max-content;background:var(--b);color:#fff;font:700 12px Figtree;padding:10px 14px;border-radius:999px;box-shadow:0 10px 20px -8px rgba(0,0,0,.4)}
+
+/* Sectores */
+.sectores .rejilla{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:56px}
+.sector{background:#fff;border:1px solid var(--linea);border-radius:24px;padding:16px 16px 22px;display:flex;flex-direction:column}
+.polaroid{background:#fff;padding:7px 7px 26px;border-radius:4px;box-shadow:0 18px 30px -20px rgba(24,34,42,.55);rotate:var(--g,-2deg);margin:4px 6px 18px;transition:rotate .4s var(--ease)}
+.sector:hover .polaroid{rotate:0deg}
+.polaroid img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.sector h3{font-size:21px;margin-bottom:6px}
+.sector p{font-size:15.5px;color:var(--pizarra)}
+.sector ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 18px}
+.sector li{font:600 13px Figtree;background:var(--anil-suave);color:var(--anil2);border-radius:999px;padding:5px 10px}
+.sector .btn{margin-top:auto;align-self:flex-start;padding:12px 18px;font-size:15px}
+
+/* Precios */
+.precios{background:var(--anil);color:#fff}
+.precios h2{color:#fff}
+.precios .entrada{color:#D3D9FA}
+.planes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:52px;align-items:stretch}
+.plan{background:#fff;color:var(--tinta);border-radius:28px;padding:30px 28px;display:flex;flex-direction:column;position:relative}
+.plan.reco{box-shadow:0 0 0 4px var(--limon),0 40px 70px -40px rgba(0,0,0,.6)}
+.plan .tag{position:absolute;top:-14px;left:26px;background:var(--limon);color:var(--tinta);font:700 13px Figtree;padding:6px 12px;border-radius:999px}
+.plan h3{font-size:22px}
+.plan .cifra{font:800 clamp(44px,4.6vw,62px)/1 Unbounded;letter-spacing:-.04em;color:var(--anil);margin-top:18px;white-space:nowrap}
+.plan .iva{font-size:15px;color:var(--pizarra);margin-top:6px}
+.plan ul{list-style:none;margin:22px 0;display:grid;gap:9px}
+.plan li{display:flex;gap:10px;font-size:16px}
+.plan li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50% 50% 50% 27%;background:var(--anil)}
+.plan .btn{margin-top:auto}
+[hidden]{display:none!important}
+.lanza{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:30px;background:var(--limon);color:var(--tinta);border-radius:20px;padding:14px 20px;max-width:780px;font-size:16px}
+.lanza b{font:800 16px Unbounded;letter-spacing:-.01em}
+.plan .cifra s{display:block;font:600 18px/1.2 Figtree;letter-spacing:0;color:var(--pizarra);margin-bottom:6px}
+.lanza-portada{margin-top:10px}
+.lanza-portada a{display:inline-flex;align-items:center;gap:8px;font:700 15px Figtree;color:var(--tinta);background:var(--limon);border-radius:999px;padding:8px 14px;text-decoration:none}
+.letra{margin-top:30px;font-size:15px;color:#D3D9FA;max-width:80ch}
+.letra a{color:#fff}
+
+/* Extras */
+.extras{background:#fff}
+.lista-extras{list-style:none;margin-top:44px;border-top:1px solid var(--linea)}
+.lista-extras li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center;padding:22px 0;border-bottom:1px solid var(--linea)}
+.lista-extras h3{font-size:20px}
+.lista-extras p{font-size:16px;color:var(--pizarra);margin-top:6px;max-width:62ch}
+.precio-extra{font:700 15px Figtree;color:var(--anil2);background:var(--anil-suave);border-radius:999px;padding:8px 14px;white-space:nowrap;text-align:center}
+.precio-extra small{display:block;font-weight:600;font-size:12px;color:var(--pizarra)}
+
+/* No hacemos y equipo */
+.nohacemos .tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
+.nohacemos article{border-radius:24px;padding:26px;background:#fff;border:1px solid var(--linea)}
+.nohacemos .mano{font-size:30px;color:#C0392B;display:block;rotate:-4deg;margin-bottom:6px}
+.nohacemos h3{font-size:19px;margin-bottom:8px}
+.nohacemos p{font-size:16px;color:var(--pizarra)}
+.equipo{margin-top:80px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.equipo p{color:var(--pizarra)}
+.equipo p a{color:var(--tinta)}
+.personas{display:grid;gap:12px}
+.persona{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--linea);border-radius:18px;padding:14px 16px}
+.persona i{flex:none;width:46px;height:46px;border-radius:50% 50% 50% 27%;display:grid;place-items:center;font:800 15px Unbounded;font-style:normal;color:#fff;background:var(--c)}
+.persona b{display:block;font-size:17px}
+.persona span{font-size:15px;color:var(--pizarra)}
+
+/* Preguntas */
+.faq{background:#fff}
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start}
+.faq details{border-bottom:1px solid var(--linea)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font:700 18px Figtree;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:6px;top:50%;width:14px;height:14px;margin-top:-9px;border-right:2.5px solid var(--anil);border-bottom:2.5px solid var(--anil);rotate:45deg;transition:rotate .25s}
+.faq details[open] summary::after{rotate:225deg;margin-top:-3px}
+.faq details p{padding:0 0 22px;color:var(--pizarra);max-width:64ch}
+
+/* Cierre y pie */
+.cierre{background:var(--anil2);color:#fff;text-align:left}
+.cierre h2{color:#fff}
+.cierre .entrada{color:#D3D9FA}
+.cierre .acciones .btn-linea{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+.cierre .correo{margin-top:22px;color:#D3D9FA}
+.cierre .correo a{color:#fff}
+.pie{background:#141C4F;color:#C4CBE6;padding:56px 0 44px;font-size:15px}
+.pie .wrap{display:flex;flex-wrap:wrap;gap:20px 36px;justify-content:space-between;align-items:center}
+.pie .logo b{color:#fff}
+.pie .logo small{color:#AEB8F5}
+.pie nav{display:flex;flex-wrap:wrap;gap:12px 22px}
+.pie nav a{text-decoration:none;color:#C4CBE6}
+.pie nav a:hover{color:#fff}
+.pie p{flex-basis:100%}
+.fab{position:fixed;right:16px;bottom:16px;z-index:40;padding:13px 18px;font-size:15px}
+
+@media (max-width:1060px){
+  .navi ul{display:none}
+  .pasos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sectores .rejilla{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  section{padding:84px 0}
+  .portada{padding:112px 0 64px}
+  .portada .wrap,.lleva .wrap,.faq .wrap,.equipo{grid-template-columns:minmax(0,1fr)}
+  .escenario{aspect-ratio:1/1.36;margin-top:8px}
+  .marco-web{inset:7% 9% 7% 9%}
+  .planes,.nohacemos .tres{grid-template-columns:minmax(0,1fr)}
+  .plan.reco{order:-1}
+  .lista-extras li{grid-template-columns:minmax(0,1fr)}
+  .precio-extra{justify-self:start}
+}
+@media (max-width:900px){
+  .portada .wrap{gap:18px}
+  .portada .wrap>div:first-child{display:contents}
+  .portada h1{order:1}.portada .entrada{order:2;margin-top:0}.escenario{order:3}.probador{order:4;margin-top:0}.acciones{order:5;margin-top:0}.nota-precio{order:6;margin-top:0}
+}
+@media (max-width:600px){
+  body{font-size:17px}
+  .navi .btn{padding:11px 14px;font-size:14px}
+  .navi{gap:12px;padding:8px 8px 8px 14px}
+  .logo small{display:none}
+  .pasos,.sectores .rejilla{grid-template-columns:minmax(0,1fr)}
+  .acciones .btn{width:100%}
+  .nota-mano{top:-3%;right:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<header class="navi" aria-label="Principal">
+  <a class="logo" href="#inicio" aria-label="mIAgente360 páginas web, inicio">
+    <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 0A15 15 0 0 1 30 15A15 15 0 0 1 15 30H8A8 8 0 0 1 0 22V15A15 15 0 0 1 15 0Z" fill="#2B40C4"/><path d="M22 12A3 3 0 1 1 16 12A3 3 0 1 1 22 12Z" fill="#F8F8F4"/></svg>
+    <b>mIAgente360</b><small>páginas web</small>
+  </a>
+  <ul>
+    <li><a href="#como">Cómo funciona</a></li>
+    <li><a href="#lleva">Qué lleva</a></li>
+    <li><a href="#precios">Precios</a></li>
+    <li><a href="#extras">Extras</a></li>
+    <li><a href="#preguntas">Preguntas</a></li>
+  </ul>
+  <a class="btn btn-anil" href="#" data-ficha data-track="cta_cabecera">Pedir demo gratis</a>
+</header>
+
+<main>
+<section class="portada" id="inicio" aria-labelledby="t-portada">
+  <div class="wrap">
+    <div>
+      <h1 id="t-portada">Tu web, hecha con tus fotos.</h1>
+      <p class="entrada">Una página web con lo que haces, tus fotos y un botón directo a tu WhatsApp. Te preparamos una demo gratis y la ves antes de pagar nada.</p>
+      <div class="probador">
+        <label for="p-nombre">Prueba: escribe el nombre de tu negocio</label>
+        <input id="p-nombre" type="text" autocomplete="organization" maxlength="40" placeholder="Fisio Ribera">
+        <div class="chips" id="p-sec" role="group" aria-label="¿A qué te dedicas?"></div>
+      </div>
+      <div class="acciones">
+        <a class="btn btn-anil" href="#" data-ficha data-probador data-track="cta_portada">Pedir mi demo gratis</a>
+        <a class="btn btn-linea" href="#" data-wa data-track="cta_portada_wa">Pregúntanos por WhatsApp</a>
+      </div>
+      <p class="nota-precio">Precio cerrado y un año de servicio incluido.</p>
+      <p class="lanza-portada" id="lanza-portada" hidden><a href="#precios">Oferta de lanzamiento: un 20 % menos para los 3 primeros negocios</a></p>
+    </div>
+    <div class="escenario" id="escenario">
+      <div class="marco-web" id="marco" aria-label="Ejemplo de cómo quedaría tu web"></div>
+      <div class="capa-fotos" id="capa" aria-hidden="true"></div>
+      <p class="nota-mano mano" aria-hidden="true">Así empezaría la tuya <svg viewBox="0 0 46 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M40 4C30 6 18 14 12 30"/><path d="M6 22l6 9 9-5"/></svg></p>
+      <button class="otra-vez" id="otra-vez" type="button">Montarla otra vez</button>
+    </div>
+  </div>
+</section>
+
+<section class="como" id="como" aria-labelledby="t-como">
+  <div class="wrap">
+    <h2 id="t-como">De la ficha a tu web, en cuatro pasos</h2>
+    <ol class="pasos">
+      <li><span class="n">1</span><h3>Rellenas la ficha</h3><p>Desde el móvil: a qué te dedicas, a quién quieres llegar y unas fotos.</p></li>
+      <li><span class="n">2</span><span class="mano">¡Gratis!</span><h3>Te preparamos la demo</h3><p>Con tu material de verdad, para que veas cómo quedaría tu web antes de decidir nada.</p></li>
+      <li><span class="n">3</span><h3>Hablamos 30 minutos</h3><p>Vemos la demo juntos, ajustamos lo que quieras y eliges el paquete.</p></li>
+      <li><span class="n">4</span><h3>Tu web, online</h3><p>En unas tres semanas desde que tenemos todo tu material, con tu dominio.</p></li>
+    </ol>
+    <p class="pago">Solo pagas si sigues adelante: la mitad al empezar y la otra mitad cuando la web está lista.</p>
+  </div>
+</section>
+
+<section class="lleva" id="lleva" aria-labelledby="t-lleva">
+  <div class="wrap">
+    <div>
+      <h2 id="t-lleva">Qué lleva tu web</h2>
+      <p class="entrada">Toca cada parte y mírala en el móvil. Cada cosa está ahí para que quien llega confíe en ti y te escriba.</p>
+      <ul class="partes" id="partes">
+        <li><button type="button" data-p="portada" aria-pressed="true"><b>Tu nombre y lo que haces</b><span>Lo primero que se ve: quién eres, qué haces y dónde. Sin rodeos.</span></button></li>
+        <li><button type="button" data-p="whatsapp" aria-pressed="false"><b>Botón directo a tu WhatsApp</b><span>Se abre tu WhatsApp con el mensaje ya escrito. Sin formularios que se quedan a medias.</span></button></li>
+        <li><button type="button" data-p="fotos" aria-pressed="false"><b>Tus fotos</b><span>De tu local, tu equipo y tu trabajo. Nada de fotos de banco: se tiene que notar que eres tú.</span></button></li>
+        <li><button type="button" data-p="servicios" aria-pressed="false"><b>Servicios y tarifas</b><span>Lo que ofreces, explicado como lo contarías tú en el mostrador.</span></button></li>
+        <li><button type="button" data-p="opiniones" aria-pressed="false"><b>Opiniones de clientes reales</b><span>Las que te hayan dado tus clientes, con su permiso. Si aún no tienes, se deja el hueco.</span></button></li>
+        <li><button type="button" data-p="info" aria-pressed="false"><b>Horario, mapa y preguntas</b><span>Lo que te preguntan siempre, respondido antes de que te escriban.</span></button></li>
+        <li><button type="button" data-p="asistente" aria-pressed="false"><b>Chat con asistente <em>solo en la Web con asistente</em></b><span>Responde las preguntas frecuentes dentro de tu web, a cualquier hora.</span></button></li>
+      </ul>
+    </div>
+    <div class="movil" aria-hidden="true"><div class="pantalla" id="pantalla"></div></div>
+  </div>
+</section>
+
+<section class="sectores" id="sectores" aria-labelledby="t-sectores">
+  <div class="wrap">
+    <h2 id="t-sectores">Para negocios como el tuyo</h2>
+    <p class="entrada">Cada sector necesita enseñar cosas distintas. Partimos de lo que funciona en el tuyo y lo llenamos con tu material.</p>
+    <div class="rejilla">
+      <article class="sector"><div class="polaroid" style="--g:-2.5deg"><img src="media/fotos/fisio-1.jpg" alt="" loading="lazy"></div><h3>Centros con cita</h3><p>Fisioterapia, estética, entrenamiento.</p><ul><li>Servicios y tarifas</li><li>Cita por WhatsApp</li><li>Qué saber antes de venir</li></ul><button class="btn btn-anil" type="button" data-try="fisio">Probar con este</button></article>
+      <article class="sector"><div class="polaroid" style="--g:2deg"><img src="media/fotos/restaurante-1.jpg" alt="" loading="lazy"></div><h3>Restaurantes</h3><p>Bares, restaurantes, cafeterías.</p><ul><li>Carta y menú del día</li><li>Fotos de tus platos</li><li>Reservas por WhatsApp</li></ul><button class="btn btn-anil" type="button" data-try="restaurante">Probar con este</button></article>
+      <article class="sector"><div class="polaroid" style="--g:-1.5deg"><img src="media/fotos/rural-0.jpg" alt="" loading="lazy"></div><h3>Casas rurales</h3><p>Alojamientos y apartamentos.</p><ul><li>La casa, foto a foto</li><li>Qué hacer en la zona</li><li>Fechas por WhatsApp</li></ul><button class="btn btn-anil" type="button" data-try="rural">Probar con este</button></article>
+      <article class="sector"><div class="polaroid" style="--g:2.5deg"><img src="media/fotos/oficios-0.jpg" alt="" loading="lazy"></div><h3>Oficios y tiendas</h3><p>Reformas, talleres, comercios.</p><ul><li>Trabajos realizados</li><li>Zona en la que trabajas</li><li>Presupuesto por WhatsApp</li></ul><button class="btn btn-anil" type="button" data-try="oficios">Probar con este</button></article>
+    </div>
+  </div>
+</section>
+
+<section class="precios" id="precios" aria-labelledby="t-precios">
+  <div class="wrap">
+    <h2 id="t-precios">Precio cerrado, y antes la demo</h2>
+    <p class="entrada">Tres webs, un precio cada una y un año de servicio incluido. Antes de pagar nada, ves la tuya.</p>
+    <p class="lanza" id="lanza" hidden><b>Oferta de lanzamiento</b><span>Los 3 primeros negocios tienen su web con un 20 % menos, a cambio de una opinión real y de poder enseñarla como ejemplo.</span></p>
+    <div class="planes">
+      <article class="plan">
+        <h3>Web Básica</h3>
+        <p class="cifra" data-lanza="392 €">490 €</p><p class="iva">+ IVA, pago único</p>
+        <ul><li>Una página con las secciones clave</li><li>Botón de WhatsApp y formulario de consultas</li><li>Hecha para verse bien en el móvil</li></ul>
+        <a class="btn btn-linea" href="#" data-ficha data-plan="Básica" data-track="cta_plan_basica">Pedir demo con esta</a>
+      </article>
+      <article class="plan reco">
+        <span class="tag">La que recomendamos</span>
+        <h3>Web Completa</h3>
+        <p class="cifra" data-lanza="792 €">990 €</p><p class="iva">+ IVA, pago único</p>
+        <ul><li>Todo lo de la Básica</li><li>Vídeo de fondo en la portada</li><li>Galería trabajada con tus fotos</li><li>Citas con Google Calendar</li><li>Más secciones</li></ul>
+        <a class="btn btn-anil" href="#" data-ficha data-plan="Completa" data-track="cta_plan_completa">Pedir demo con esta</a>
+      </article>
+      <article class="plan">
+        <h3>Web con asistente</h3>
+        <p class="cifra" data-lanza="1.192 €">1.490 €</p><p class="iva">+ IVA, pago único</p>
+        <ul><li>Todo lo de la Completa</li><li>Chat en tu web que responde las preguntas frecuentes</li><li>Consumo del chat: unos 15 € al mes</li></ul>
+        <a class="btn btn-linea" href="#" data-ficha data-plan="Asistente" data-track="cta_plan_asistente">Pedir demo con esta</a>
+      </article>
+    </div>
+    <p class="letra">Precios más IVA. La mitad al empezar y la otra mitad cuando la web está lista. Todos incluyen un año de servicio: alojamiento, dominio y mantenimiento.<br><br>¿Lo que quieres es que la IA conteste tu WhatsApp, dé citas o gestione reservas? Eso es un agente de IA, y lo tienes en <a href="#" data-agentes>miagente360.es</a>. Y si necesitas una app para llevar pedidos, un portal de clientes o los partes de tu equipo, mira <a href="#" data-apps>apps.miagente360.es</a>.</p>
+  </div>
+</section>
+
+<section class="extras" id="extras" aria-labelledby="t-extras">
+  <div class="wrap">
+    <h2 id="t-extras">Extras para tu web</h2>
+    <p class="entrada">Algunos van incluidos según la web que elijas. Los demás se suman al precio, una sola vez.</p>
+    <ul class="lista-extras">
+      <li><div><h3>Formulario de consultas</h3><p>Tus clientes te escriben desde la web y la consulta te llega al correo.</p></div><span class="precio-extra">Incluido en las tres</span></li>
+      <li><div><h3>Citas con Google Calendar</h3><p>Tus clientes eligen día y hora libres desde tu web y la cita aparece en tu calendario de Google.</p></div><span class="precio-extra">+90 € en la Básica<small>Incluido en la Completa y en la de asistente</small></span></li>
+      <li><div><h3>Escaparate de productos</h3><p>Hasta 12 productos con foto y precio, y un botón «Lo quiero» que abre WhatsApp con el producto ya escrito. Sin pago online.</p></div><span class="precio-extra">+190 €</span></li>
+      <li><div><h3>Venta online con Stripe</h3><p>Hasta 10 productos con botón de compra. Tu cliente paga con tarjeta en la página segura de Stripe y el dinero llega a tu cuenta.</p></div><span class="precio-extra">+390 €</span></li>
+      <li><div><h3>Tienda más grande</h3><p>Carrito, almacén y envíos, o muchos productos. Lo vemos contigo y te hacemos presupuesto.</p></div><span class="precio-extra">A medida</span></li>
+    </ul>
+    <p class="pago">Precios más IVA y pago único. Escaparate y venta online se pueden combinar: unos productos con pago y otros por WhatsApp.</p>
+  </div>
+</section>
+
+<section class="nohacemos" aria-labelledby="t-no">
+  <div class="wrap">
+    <h2 id="t-no">Cosas que no hacemos</h2>
+    <div class="tres">
+      <article><span class="mano">Nunca</span><h3>Usar fotos de banco</h3><p>Tu web se hace con tus fotos. Si hacen falta más, te decimos cuáles.</p></article>
+      <article><span class="mano">Nunca</span><h3>Inventar opiniones o cifras</h3><p>Solo opiniones reales de tus clientes, con su permiso.</p></article>
+      <article><span class="mano">Nunca</span><h3>Cobrarte antes de que veas la demo</h3><p>La demo es gratis. Si no te convence, no pagas nada.</p></article>
+    </div>
+    <div class="equipo">
+      <div>
+        <h2>La hace quien la programa</h2>
+        <p class="entrada">mIAgente360 es un servicio de <a href="https://magiclemons.agency/" target="_blank" rel="noopener">Magiclemons Agency</a>, un estudio de desarrollo de software con sede en Santibáñez el Bajo y espacio de trabajo en el coworking de Ahigal (Cáceres). Hablas con personas, por WhatsApp o en una llamada.</p>
+      </div>
+      <div class="personas">
+        <div class="persona"><i style="--c:#2B40C4">AR</i><div><b>Aldo Russo</b><span>Dirección del proyecto y calidad</span></div></div>
+        <div class="persona"><i style="--c:#1C7A4F">CC</i><div><b>Carlos Canelón</b><span>Arquitectura y desarrollo</span></div></div>
+        <div class="persona"><i style="--c:#12193A">ÓE</i><div><b>Óscar Escribano</b><span>Relación con clientes</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="preguntas" aria-labelledby="t-faq">
+  <div class="wrap">
+    <h2 id="t-faq">Lo que nos preguntan</h2>
+    <div>
+      <details><summary>¿La demo es gratis de verdad?</summary><p>Sí. Nos mandas la ficha con tu material, te preparamos la demo y la vemos juntos. Si no te convence, no pagas nada.</p></details>
+      <details><summary>¿Qué necesito tener preparado?</summary><p>Unas cuantas fotos tuyas o de tu negocio y saber a quién quieres llegar. La ficha te va guiando con preguntas sencillas.</p></details>
+      <details><summary>¿Cuánto tarda?</summary><p>Unas tres semanas desde que tenemos todo tu material: fotos, textos y opiniones de clientes.</p></details>
+      <details><summary>¿Cómo se paga?</summary><p>La mitad al empezar, para reservar tu hueco, y la otra mitad cuando la web está lista. Los precios son más IVA.</p></details>
+      <details><summary>¿Mis clientes pueden pedir cita desde la web?</summary><p>Sí, con las citas de Google Calendar: eligen un hueco libre y la cita entra en tu calendario. Con una cuenta de Google normal es gratis y tienes una página de reservas; si quieres varias agendas o recordatorios por correo, Google pide uno de sus planes de pago. Va incluido en la Completa y en la de asistente, y en la Básica son 90 € más.</p></details>
+      <details><summary>¿Puedo vender productos desde la web?</summary><p>Sí. Con el escaparate enseñas hasta 12 productos y te los piden por WhatsApp. Con la venta online, hasta 10 productos se pagan con tarjeta a través de Stripe: necesitas una cuenta en Stripe, que cobra su comisión por cada venta, y tus condiciones de venta y devoluciones. Para una tienda grande te hacemos presupuesto.</p></details>
+      <details><summary>¿Puedo usar mi propio dominio?</summary><p>Sí. Si ya tienes uno lo conectamos, y si no, te ayudamos a elegirlo.</p></details>
+      <details><summary>¿El asistente contesta mi WhatsApp?</summary><p>No. El de la Web con asistente es un chat dentro de tu web que responde las preguntas frecuentes. Si quieres que la IA conteste tu WhatsApp, dé citas o gestione reservas, eso es un agente de IA: lo tienes en <a href="#" data-agentes>miagente360.es</a>.</p></details>
+      <details><summary>¿Y si quiero cambiar algo más adelante?</summary><p>Escríbenos y lo vemos. El año de servicio incluido cubre que tu web esté online y funcionando.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cierre" aria-labelledby="t-cierre">
+  <div class="wrap">
+    <h2 id="t-cierre">Pide tu demo y mira cómo quedaría</h2>
+    <p class="entrada">Rellena la ficha desde el móvil y te preparamos una primera versión de tu web con tus fotos. Gratis y sin compromiso.</p>
+    <div class="acciones">
+      <a class="btn btn-limon" href="#" data-ficha data-track="cta_cierre">Pedir mi demo gratis</a>
+      <a class="btn btn-linea" href="#" data-wa data-track="cta_cierre_wa">Pregúntanos por WhatsApp</a>
+      <a class="btn btn-linea" href="#" data-agenda data-track="cta_cierre_agenda">Prefiero hablar antes: llamada de 30 minutos</a>
+    </div>
+    <p class="correo">O escríbenos a <a href="#" data-mail>info@magiclemons.es</a></p>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="mIAgente360 páginas web, inicio">
+      <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 0A15 15 0 0 1 30 15A15 15 0 0 1 15 30H8A8 8 0 0 1 0 22V15A15 15 0 0 1 15 0Z" fill="#FFD43B"/><path d="M22 12A3 3 0 1 1 16 12A3 3 0 1 1 22 12Z" fill="#12193A"/></svg>
+      <b>mIAgente360</b><small>páginas web</small>
+    </a>
+    <nav aria-label="Enlaces">
+      <a href="#" data-agentes>Agentes de IA</a>
+      <a href="#" data-apps>Apps a medida</a>
+      <a href="#" data-wa>WhatsApp +34 623 788 314</a>
+      <a href="#" data-mail>info@magiclemons.es</a>
+      <a href="https://miagente360.es/aviso-legal/">Aviso legal</a>
+      <a href="https://miagente360.es/privacidad/">Privacidad</a>
+      <a href="https://miagente360.es/cookies/">Cookies</a>
+      <a href="https://miagente360.es/condiciones/">Condiciones</a>
+    </nav>
+    <p>mIAgente360 es un servicio de <a href="https://magiclemons.agency/" target="_blank" rel="noopener" style="color:#fff">Magiclemons Agency</a>, Santibáñez el Bajo (Cáceres).</p>
+  </div>
+</footer>
+<a class="btn btn-limon fab" href="#" data-wa data-track="cta_fab_wa">WhatsApp</a>
+
+<script>
+{
+const CONFIG={
+  ficha:'https://ficha.miagente360.es/',
+  whatsapp:'34623788314',
+  agenda:'https://calendar.app.google/FN2w7Wj1vpL2vB9L9',
+  email:'info@magiclemons.es',
+  agentes:'https://miagente360.es/',
+  apps:'https://apps.miagente360.es/',
+  mensajeWA:'Hola, vengo de webs.miagente360.es y quiero información sobre una página web para mi negocio.',
+  // Oferta de lanzamiento: se enciende sola el 4 de diciembre. Cuando se cubran las 3 plazas, poner agotada:true.
+  // Para verla antes: añadir ?lanzamiento o #lanzamiento a la dirección.
+  lanzamiento:{desde:'2026-12-04T00:00:00+01:00',agotada:false}
+};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const LANZA_ON=!CONFIG.lanzamiento.agotada&&(new URLSearchParams(location.search).has('lanzamiento')||location.hash==='#lanzamiento'||Date.now()>=Date.parse(CONFIG.lanzamiento.desde));
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const miles=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+function track(ev,data){try{(window.dataLayer=window.dataLayer||[]).push(Object.assign({event:ev},data||{}));if(window.fbq)fbq('trackCustom',ev,data||{});}catch(e){}}
+
+// Sectores de ejemplo (fotos de muestra: en tu web van las tuyas)
+const SEC={
+  fisio:{label:'Fisioterapia',def:'Fisio Ribera',a:'#3B82C4',b:'#123660',s:'#E4EFFA',h:'Fisioterapia cerca de casa',p:'Te escuchamos y te explicamos cada tratamiento.',cta:'Pide cita por WhatsApp',
+    serv:[['Fisioterapia','Sesión de 50 min'],['Pilates terapéutico','Grupos pequeños'],['Primera visita','Valoración']],faq:[['¿Abrís el sábado?','Por la mañana'],['¿Dónde aparco?','En la misma calle']]},
+  restaurante:{label:'Restaurante',def:'Casa Encinar',a:'#D9733B',b:'#5C260B',s:'#FBEBDD',h:'Cocina de aquí, sin prisas',p:'Menú del día, carta y terraza.',cta:'Reserva por WhatsApp',
+    serv:[['Menú del día','De lunes a viernes'],['La carta','Platos de temporada'],['Grupos','Menús cerrados']],faq:[['¿Tenéis terraza?','Sí, todo el año'],['¿Opciones sin gluten?','Marcadas en la carta']]},
+  rural:{label:'Casa rural',def:'La Solana',a:'#7FA055',b:'#2C421D',s:'#EDF4E3',h:'Desconecta en la sierra',p:'Casa rural con chimenea y vistas.',cta:'Consulta fechas por WhatsApp',
+    serv:[['La casa','Habitaciones y jardín'],['Qué hacer cerca','Rutas y pueblos'],['Mascotas','Pregúntanos']],faq:[['¿Hora de entrada?','A partir de las 16:00'],['¿Hay leña?','Sí, incluida']]},
+  oficios:{label:'Oficios y tiendas',def:'Reformas Luis',a:'#3B5BC4',b:'#1F2F99',s:'#E7EAF8',h:'Reformas sin sorpresas',p:'Presupuesto claro y trabajos que se pueden ver.',cta:'Pide presupuesto por WhatsApp',
+    serv:[['Baños y cocinas','Llave en mano'],['Pequeñas obras','Pintura, suelos'],['Dónde trabajamos','Tu comarca']],faq:[['¿El presupuesto se paga?','No, es gratis'],['¿Cuánto tarda una obra?','Te lo decimos al verla']]}
+};
+const ORDEN=['fisio','restaurante','rural','oficios'];
+const fotosDe=k=>Array.from({length:8},(_,i)=>'media/fotos/'+k+'-'+i+'.jpg');
+const P={name:'',sec:'fisio'};
+const nombre=()=>P.name.trim()||SEC[P.sec].def;
+const dominio=n=>(n.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'')||'tunegocio')+'.es';
+const vars=s=>'--a:'+s.a+';--b:'+s.b+';--s:'+s.s;
+
+// ============ La web de ejemplo de la portada ============
+const marco=$('#marco'), capa=$('#capa'), esc2=$('#escenario');
+function pintarMarco(k){
+  k=k||P.sec;const s=SEC[k],n=P.name.trim()||s.def;marco.style.cssText=vars(s);
+  marco.innerHTML='<div class="mk"><div class="mk-bar"><i></i><i></i><i></i><span id="mk-url">'+esc(dominio(n))+'</span></div>'+
+    '<div class="mk-head"><b id="mk-nombre">'+esc(n)+'</b><span class="mk-wa">WhatsApp</span></div>'+
+    '<div class="mk-hero"><div class="slot" data-slot="0"></div><div class="mk-capa"><h4>'+esc(s.h)+'</h4><p>'+esc(s.p)+'</p><span class="mk-cta">'+esc(s.cta)+'</span></div></div>'+
+    '<div class="mk-gal">'+[1,2,3,4].map(i=>'<div class="slot" data-slot="'+i+'"></div>').join('')+'</div>'+
+    '<div class="mk-fila"><div class="mk-serv">'+s.serv.map(r=>'<div>'+esc(r[0])+'<small>'+esc(r[1])+'</small></div>').join('')+'</div>'+
+    '<div class="mk-tira">'+[5,6,7].map(i=>'<div class="slot" data-slot="'+i+'"></div>').join('')+'</div></div></div>';
+}
+function nombreEnMarco(){const n=P.name.trim()||SEC[mostrado||P.sec].def;const a=$('#mk-nombre'),b=$('#mk-url');if(a)a.textContent=n;if(b)b.textContent=dominio(n);}
+
+// Fotos: dispersas alrededor del marco, luego vuelan a su hueco
+const fotos=Array.from({length:8},()=>{const im=document.createElement('img');im.className='foto';im.alt='';im.decoding='async';capa.appendChild(im);return im;});
+let semilla=7;const azar=()=>{semilla=(semilla*9301+49297)%233280;return semilla/233280;};
+function dispersas(){
+  const W=esc2.clientWidth,H=esc2.clientHeight;semilla=7+ORDEN.indexOf(P.sec)*13;
+  return fotos.map((_,i)=>{const ang=-Math.PI/2+i*(Math.PI*2/8)+(azar()-.5)*.5;const w=W*(.2+azar()*.07),h=w*.82;
+    let x=W/2+Math.cos(ang)*W*.4-w/2,y=H/2+Math.sin(ang)*H*.38-h/2;
+    x=Math.max(-W*.03,Math.min(W-w*.95,x));y=Math.max(-H*.02,Math.min(H-h*.95,y));
+    return {x,y,w,h,r:(azar()*2-1)*13};});
+}
+function rectEn(el){const a=el.getBoundingClientRect(),b=esc2.getBoundingClientRect();return {x:a.left-b.left,y:a.top-b.top,w:a.width,h:a.height,r:0};}
+function colocar(im,p,anim){
+  im.classList.toggle('vuela',!!anim);
+  im.style.width=p.w+'px';im.style.height=p.h+'px';im.style.transform='translate('+p.x+'px,'+p.y+'px) rotate('+p.r+'deg)';
+}
+let montada=false, ocupado=false, mostrado=null, pendiente=null;
+function aCapa(){ // saca las fotos de los huecos y las deja en la capa, en el mismo sitio
+  fotos.forEach(im=>{if(im.parentElement!==capa){const r=rectEn(im.parentElement);im.classList.remove('en-slot','encaja','vuela');capa.appendChild(im);colocar(im,r,false);}});
+}
+function montar(){
+  const slots=[...marco.querySelectorAll('[data-slot]')];
+  if(reduce){fotos.forEach((im,i)=>{im.classList.add('en-slot');im.removeAttribute('style');slots[i].appendChild(im);});terminado();return;}
+  fotos.forEach((im,i)=>{setTimeout(()=>{const t=rectEn(slots[i]);im.classList.add('encaja');colocar(im,t,true);
+    const fin=()=>{im.removeEventListener('transitionend',fin);clearTimeout(seg);if(im.parentElement===capa){im.classList.remove('vuela');im.classList.add('en-slot');im.removeAttribute('style');slots[i].appendChild(im);}if(i===fotos.length-1)terminado();};
+    const seg=setTimeout(fin,1300);im.addEventListener('transitionend',e=>{if(e.propertyName==='transform')fin();},{once:true});
+  },i*95);});
+}
+function terminado(){montada=true;ocupado=false;if(pendiente&&pendiente!==mostrado){const k=pendiente;pendiente=null;cambiarSector(k);}else pendiente=null;}
+function desordenar(cb){
+  aCapa();void capa.offsetWidth;const d=dispersas();
+  fotos.forEach((im,i)=>{im.classList.remove('encaja');colocar(im,d[i],!reduce);});
+  setTimeout(cb,reduce?0:900);
+}
+function cargar(srcs){return Promise.all(fotos.map((im,i)=>{im.src=srcs[i];return im.decode?im.decode().catch(()=>{}):Promise.resolve();}));}
+function cambiarSector(k){
+  if(ocupado){pendiente=k;return;}ocupado=true;montada=false;
+  desordenar(async()=>{mostrado=k;await cargar(fotosDe(k));pintarMarco(k);const d=dispersas();fotos.forEach((im,i)=>colocar(im,d[i],false));void capa.offsetWidth;setTimeout(montar,reduce?0:250);});
+}
+addEventListener('resize',()=>{if(!montada){const d=dispersas();fotos.forEach((im,i)=>{if(im.parentElement===capa)colocar(im,d[i],false);});}});
+
+// Probador: nombre y sector
+$('#p-sec').innerHTML=ORDEN.map(k=>'<button type="button" data-k="'+k+'" aria-pressed="'+(k===P.sec)+'">'+SEC[k].label+'</button>').join('');
+let auto=!reduce, autoT, verPortada=true;
+function setSec(k,user){
+  if(!SEC[k])return;if(user)pararAuto();
+  $$('#p-sec button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+  P.sec=k;$('#p-nombre').placeholder=SEC[k].def;
+  if(k!==mostrado)cambiarSector(k);
+  renderLleva(k);links();if(user)track('probador_sector',{sector:k});
+}
+function pararAuto(){auto=false;clearTimeout(autoT);}
+function autoPaso(){if(!auto)return;if(verPortada&&!ocupado&&!P.name.trim()){const k=ORDEN[(ORDEN.indexOf(P.sec)+1)%ORDEN.length];setSec(k,false);}autoT=setTimeout(autoPaso,6500);}
+new IntersectionObserver(es=>{verPortada=es[0].isIntersecting;},{threshold:.4}).observe(esc2);
+$('#p-sec').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setSec(b.dataset.k,true);});
+let tN;$('#p-nombre').addEventListener('input',e=>{pararAuto();P.name=e.target.value;nombreEnMarco();renderLleva(P.sec);links();clearTimeout(tN);tN=setTimeout(()=>track('probador_nombre'),1200);});
+$('#p-nombre').addEventListener('focus',pararAuto);
+$('#otra-vez').addEventListener('click',()=>{pararAuto();if(ocupado)return;ocupado=true;montada=false;desordenar(()=>setTimeout(montar,250));track('montar_otra_vez');});
+$$('[data-try]').forEach(b=>b.addEventListener('click',()=>{setSec(b.dataset.try,true);$('#inicio').scrollIntoView({behavior:reduce?'auto':'smooth'});setTimeout(()=>$('#p-nombre').focus({preventScroll:true}),reduce?0:700);}));
+
+// ============ Qué lleva: la web en el móvil ============
+let parte='portada';
+function renderLleva(k){
+  k=k||P.sec;const s=SEC[k],f=fotosDe(k),n=P.name.trim()||s.def;
+  $('#pantalla').innerHTML='<div class="mv" style="'+vars(s)+'">'+
+    '<div class="mv-bar" data-part="portada"><b>'+esc(n)+'</b><span class="mv-wa" data-part="whatsapp">WhatsApp</span></div>'+
+    '<div class="mv-hero" data-part="portada"><img src="'+f[0]+'" alt=""><div><h4>'+esc(s.h)+'</h4><p>'+esc(s.p)+'</p><span data-part="whatsapp">'+esc(s.cta)+'</span></div></div>'+
+    '<div class="mv-sec" data-part="fotos"><h5>Fotos</h5><div class="mv-gal">'+f.slice(1,7).map(x=>'<img src="'+x+'" alt="" loading="lazy">').join('')+'</div></div>'+
+    '<div class="mv-sec" data-part="servicios"><h5>Servicios</h5>'+s.serv.map(r=>'<div class="mv-row">'+esc(r[0])+'<small>'+esc(r[1])+'</small></div>').join('')+'</div>'+
+    '<div class="mv-sec" data-part="opiniones"><h5>Opiniones</h5><div class="mv-rev">Aquí va la opinión real de un cliente, con su permiso.</div><div class="mv-rev">Y aquí otra. Si aún no tienes, se deja el hueco.</div></div>'+
+    '<div class="mv-sec" data-part="info"><h5>Horario y cómo llegar</h5><div class="mv-map"></div>'+s.faq.map(r=>'<div class="mv-row">'+esc(r[0])+'<small>'+esc(r[1])+'</small></div>').join('')+'</div>'+
+    '<div class="mv-chat" data-part="asistente">¿En qué te ayudo?</div></div>';
+  marcar(false);
+}
+function marcar(mover){
+  const pant=$('#pantalla');pant.querySelectorAll('[data-part]').forEach(el=>el.classList.toggle('hl',el.dataset.part===parte));
+  if(!mover)return;const el=pant.querySelector('[data-part="'+parte+'"]');if(!el)return;
+  const top=parte==='asistente'?pant.scrollHeight:Math.max(0,el.offsetTop-50);pant.scrollTo({top,behavior:reduce?'auto':'smooth'});
+}
+let tour=!reduce,tourT,tourVis=false;
+function elegirParte(b){parte=b.dataset.p;$$('#partes button').forEach(x=>x.setAttribute('aria-pressed',x===b));marcar(true);}
+function tourPaso(){if(!tour||!tourVis)return;const bs=$$('#partes button'),i=(bs.findIndex(b=>b.dataset.p===parte)+1)%bs.length;elegirParte(bs[i]);tourT=setTimeout(tourPaso,2800);}
+new IntersectionObserver(es=>{tourVis=es[0].isIntersecting;clearTimeout(tourT);if(tourVis&&tour)tourT=setTimeout(tourPaso,1800);},{threshold:.35}).observe($('#lleva'));
+$('#partes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tour=false;clearTimeout(tourT);elegirParte(b);track('que_lleva',{parte:b.dataset.p});});
+
+// ============ Enlaces ============
+const qs=new URLSearchParams(location.search);
+const utm={};['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','fbclid'].forEach(k=>{if(qs.get(k))utm[k]=qs.get(k);});
+function fichaUrl(plan,probador){
+  const u=new URL(CONFIG.ficha);u.searchParams.set('origen','webs');
+  if(plan)u.searchParams.set('plan',plan);
+  if(P.name.trim())u.searchParams.set('negocio',P.name.trim());
+  if(probador||P.name.trim())u.searchParams.set('sector',SEC[P.sec].label);
+  if(LANZA_ON)u.searchParams.set('oferta','lanzamiento');
+  Object.entries(utm).forEach(([k,v])=>u.searchParams.set(k,v));
+  return u.toString();
+}
+function links(){$$('[data-ficha]').forEach(a=>{a.href=fichaUrl(a.dataset.plan,a.hasAttribute('data-probador'));});}
+$$('[data-wa]').forEach(a=>{a.href='https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(CONFIG.mensajeWA);a.target='_blank';a.rel='noopener';});
+$$('[data-agenda]').forEach(a=>{a.href=CONFIG.agenda;a.target='_blank';a.rel='noopener';});
+$$('[data-agentes]').forEach(a=>{a.href=CONFIG.agentes;a.target='_blank';a.rel='noopener';});
+$$('[data-apps]').forEach(a=>{a.href=CONFIG.apps;a.target='_blank';a.rel='noopener';});
+$$('[data-mail]').forEach(a=>{a.href='mailto:'+CONFIG.email;if(!a.closest('nav'))a.textContent=CONFIG.email;});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-track]');if(t)track(t.dataset.track,{sector:P.sec,plan:t.dataset.plan||''});});
+
+
+// ============ Oferta de lanzamiento ============
+if(LANZA_ON){
+  $$('.plan .cifra[data-lanza]').forEach(c=>{c.innerHTML='<s>'+esc(c.textContent)+'</s>'+esc(c.dataset.lanza);});
+  $('#lanza').hidden=false;$('#lanza-portada').hidden=false;
+}
+
+// ============ Arranque ============
+const hv=(location.hash||'').slice(1);
+if(SEC[hv]){P.sec=hv;auto=false;$$('#p-sec button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===hv));}
+$('#p-nombre').placeholder=SEC[P.sec].def;
+mostrado=P.sec;pintarMarco();renderLleva(P.sec);links();
+ocupado=true;
+cargar(fotosDe(P.sec)).then(()=>{const d=dispersas();fotos.forEach((im,i)=>colocar(im,d[i],false));setTimeout(montar,reduce?0:900);if(auto)autoT=setTimeout(autoPaso,7000);});
+}
+</script>
+<script src="https://miagente360.es/chat.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3PEVBLYMRS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-3PEVBLYMRS');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apps a medida para tu negocio · mIAgente360</title>
+<meta name="description" content="Reservas, pedidos, clientes o lo que hoy llevas en papel y en Excel, en una app hecha a tu medida. Antes de firmar ves las pantallas de tu app.">
+<meta property="og:title" content="Una app hecha para tu forma de trabajar">
+<meta property="og:description" content="Apps web a medida para pequeños negocios. Antes de firmar ves las pantallas de tu app, con tus datos.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="media/fonts/unbounded-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<!--
+  CONFIGURACIÓN: WhatsApp, agenda, correo, webhook del formulario y oferta de lanzamiento están en el bloque CONFIG del script, al final.
+  El formulario manda el encargo al mismo webhook de n8n que la ficha, con tipo=app. Si el webhook falla, ofrece enviarlo por WhatsApp.
+  Google Tag Manager o píxel de Meta: los eventos ya se envían a dataLayer y a fbq si existen.
+-->
+<style>
+/*
+  VOZ: de taller, cercana; habla al dueño de un negocio que hoy lo lleva todo en papel, Excel y WhatsApp.
+  IDEA: la app funcionando delante de ti. Reservas como cliente y la ves llegar al panel del negocio.
+  COLOR Y LETRA: variante de apps en azul petróleo, cal de fondo y limón solo para el botón principal y la marca. Unbounded y Figtree.
+  COMPOSICIÓN: portada petróleo profundo con el móvil y el panel; recorrido fijo por los tipos de app; casos reales; banda petróleo para precios.
+*/
+@font-face{font-family:Unbounded;src:url(media/fonts/unbounded-latin-800-normal.woff2) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:Unbounded;src:url(media/fonts/unbounded-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Figtree;src:url(media/fonts/figtree-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Figtree;src:url(media/fonts/figtree-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Figtree;src:url(media/fonts/figtree-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{
+  --petroleo:#0B4F6C; --petroleo2:#083A50; --petroleo3:#062B3C; --pet-suave:#E2EDF1; --pet-medio:#7FA9BA;
+  --cal:#F8F8F4; --tinta:#18222A; --pizarra:#55646C; --linea:#DCE3E4; --blanco:#fff; --limon:#FFD43B; --verde:#1C7A4F; --verde-suave:#DFF1E7;
+  --wrap:min(1180px, 100% - 48px); --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:Figtree,system-ui,sans-serif;font-size:18px;line-height:1.55;color:var(--tinta);background:var(--cal);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--limon);outline-offset:3px;border-radius:6px}
+.wrap{width:var(--wrap);margin-inline:auto}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;font-weight:800;line-height:1.08;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4.2vw,50px);max-width:16ch}
+.sub{font-size:clamp(18px,1.6vw,21px);color:var(--pizarra);max-width:56ch;margin-top:18px}
+.num{font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 24px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;transition:transform .2s var(--ease),background .2s,box-shadow .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-limon{background:var(--limon);color:var(--petroleo3)}
+.btn-pet{background:var(--petroleo);color:var(--cal)}
+.btn-linea{border:2px solid currentColor;color:var(--cal)}
+.btn-linea.osc{color:var(--petroleo)}
+
+/* ============ Cabecera ============ */
+.navi{position:sticky;top:0;z-index:50;background:var(--petroleo3);color:var(--cal);border-bottom:1px solid rgba(248,248,244,.08)}
+.navi .wrap{display:flex;align-items:center;gap:28px;min-height:72px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:30px;height:30px;flex:none}
+.logo b{font-family:Unbounded;font-weight:800;font-size:19px;letter-spacing:-.01em}
+.logo small{font-size:14px;font-weight:600;opacity:.75;margin-left:2px}
+.navi ul{display:flex;gap:24px;list-style:none;margin-left:auto}
+.navi ul a{text-decoration:none;font-weight:600;font-size:16px;opacity:.85}
+.navi ul a:hover{opacity:1}
+.navi .btn{min-height:44px;padding:10px 20px;font-size:16px}
+@media (max-width:980px){.navi ul{display:none}.navi .btn{margin-left:auto}}
+@media (max-width:420px){.logo small{display:none}}
+
+/* ============ Portada ============ */
+.portada{background:var(--petroleo3);color:var(--cal);position:relative;overflow:hidden;padding:56px 0 88px}
+.portada::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(248,248,244,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(248,248,244,.045) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(180deg,#000 30%,transparent 95%);pointer-events:none}
+.portada .wrap{position:relative;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:40px;align-items:center}
+.portada h1{font-size:clamp(34px,4.4vw,56px);max-width:13ch}
+.portada .entrada{font-size:clamp(18px,1.6vw,21px);color:rgba(248,248,244,.82);margin-top:22px;max-width:46ch}
+.lanza-portada{margin-top:22px}
+.lanza-portada a{display:inline-block;background:rgba(255,212,59,.14);color:var(--limon);border:1px solid rgba(255,212,59,.45);padding:9px 16px;border-radius:12px;font-weight:600;font-size:16px;text-decoration:none}
+.portada .acciones{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.prueba{margin-top:38px;padding-top:24px;border-top:1px solid rgba(248,248,244,.14)}
+.prueba p{font-weight:600;font-size:16px;color:rgba(248,248,244,.75)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.chips button{padding:10px 18px;border-radius:999px;border:1.5px solid rgba(248,248,244,.3);font-weight:600;font-size:16px;color:var(--cal);transition:background .2s,border-color .2s}
+.chips button[aria-pressed="true"]{background:var(--cal);color:var(--petroleo3);border-color:var(--cal)}
+
+/* La escena: móvil del cliente + panel del negocio */
+.escena{position:relative;min-height:660px}
+.pestanas{display:none}
+.panel{position:absolute;right:0;top:0;width:calc(100% - 238px);background:var(--cal);color:var(--tinta);border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:hidden}
+.panel-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;background:#E9EEEE;border-bottom:1px solid var(--linea)}
+.panel-bar i{width:10px;height:10px;border-radius:50%;background:#C9D2D3}
+.panel-bar span{margin-left:10px;font-size:13px;color:var(--pizarra);font-weight:600}
+.panel-cab{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:18px 20px 6px}
+.panel-cab b{font-family:Unbounded;font-size:17px}
+.panel-cab small{font-size:13px;color:var(--pizarra);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:10px 20px 14px}
+.kpi{background:var(--blanco);border:1px solid var(--linea);border-radius:12px;padding:10px 12px}
+.kpi small{display:block;font-size:12px;color:var(--pizarra);font-weight:600}
+.kpi b{font-family:Unbounded;font-size:22px;color:var(--petroleo)}
+.kpi.sube b{animation:sube .9s var(--ease)}
+@keyframes sube{0%{color:var(--verde);transform:translateY(6px)}100%{transform:none}}
+.agenda{padding:2px 20px 20px;display:grid;gap:8px;max-height:300px;overflow:hidden}
+.fila{display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:10px;background:var(--blanco);border:1px solid var(--linea);border-radius:12px;padding:9px 12px;font-size:15px}
+.fila .h{font-weight:700;color:var(--petroleo)}
+.fila small{display:block;color:var(--pizarra);font-size:13px}
+.estado{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--pet-suave);color:var(--petroleo)}
+.fila.nueva{border-color:var(--verde);background:var(--verde-suave)}
+.fila.nueva .estado{background:var(--verde);color:#fff}
+.fila.oculta{visibility:hidden}
+.libre{font-size:14px;color:var(--pizarra);padding:4px 2px}
+.aviso{position:absolute;right:18px;top:62px;background:var(--petroleo);color:var(--cal);font-size:14px;font-weight:600;padding:9px 14px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;transform:translateY(-8px);transition:opacity .35s,transform .35s var(--ease);pointer-events:none}
+.aviso.ver{opacity:1;transform:none}
+
+.movil{position:absolute;left:0;top:40px;width:252px;background:#0E1418;border-radius:40px;padding:11px;box-shadow:0 30px 70px rgba(0,0,0,.55);z-index:2}
+.pantalla{background:var(--blanco);color:var(--tinta);border-radius:30px;overflow:hidden;height:600px;display:flex;flex-direction:column;position:relative}
+.m-cab{background:var(--petroleo);color:var(--cal);padding:26px 16px 12px}
+.m-cab small{opacity:.8;font-size:13px;font-weight:600}
+.m-cab b{display:block;font-family:Unbounded;font-size:19px;margin-top:2px}
+.m-cuerpo{padding:12px 14px;display:grid;gap:10px;flex:1;overflow:auto;align-content:start}
+.m-cuerpo h5{font-size:12px;font-weight:700;color:var(--pizarra);letter-spacing:.02em}
+.servs{display:grid;gap:6px;margin-top:5px}
+.serv{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:7px 11px;border:1.5px solid var(--linea);border-radius:12px;font-size:14px;font-weight:600;line-height:1.3}
+.serv small{display:block;font-weight:400;color:var(--pizarra);font-size:11.5px}
+.serv span{font-size:14px;color:var(--petroleo);font-weight:700;white-space:nowrap}
+.serv[aria-pressed="true"],.dia[aria-pressed="true"],.hora[aria-pressed="true"]{border-color:var(--petroleo);background:var(--pet-suave)}
+.dias{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}
+.dia{border:1.5px solid var(--linea);border-radius:10px;padding:5px 0;font-size:11px;font-weight:600;line-height:1.2}
+.dia b{display:block;font-size:16px}
+.horas{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+.hora{border:1.5px solid var(--linea);border-radius:10px;padding:6px 0;font-size:13px;font-weight:700}
+.hora:disabled{color:#B5BEC1;text-decoration:line-through;cursor:not-allowed;background:#F3F5F5}
+.m-pie{padding:10px 14px 16px;border-top:1px solid var(--linea)}
+.reservar{width:100%;min-height:48px;border-radius:14px;background:var(--petroleo);color:var(--cal);font-weight:700;font-size:16px}
+.reservar:disabled{background:#C7D1D4;color:#fff;cursor:not-allowed}
+.hecho{position:absolute;inset:0;background:var(--blanco);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:28px;gap:12px;opacity:0;pointer-events:none;transition:opacity .35s}
+.hecho.ver{opacity:1;pointer-events:auto}
+.hecho .ok{width:64px;height:64px;border-radius:50%;background:var(--verde);display:grid;place-items:center}
+.hecho h4{font-family:Unbounded;font-size:20px}
+.hecho p{font-size:15px;color:var(--pizarra)}
+.hecho button{margin-top:6px;font-weight:700;color:var(--petroleo);text-decoration:underline;font-size:15px}
+.dedo{position:absolute;width:30px;height:30px;border-radius:50%;border:3px solid var(--limon);background:rgba(255,212,59,.25);pointer-events:none;z-index:5;opacity:0;transition:left .55s var(--ease),top .55s var(--ease),opacity .3s}
+.dedo.ver{opacity:1}
+.ticket{position:fixed;z-index:80;background:var(--verde);color:#fff;font-weight:700;font-size:14px;padding:10px 14px;border-radius:12px;box-shadow:0 14px 30px rgba(0,0,0,.35);pointer-events:none;transition:transform .8s var(--ease),opacity .8s}
+.nota-ej{position:absolute;right:0;bottom:0;font-size:13px;color:rgba(248,248,244,.6)}
+
+@media (max-width:1100px){
+  .portada .wrap{grid-template-columns:1fr}
+  .escena{width:min(820px,100%);margin-inline:auto}
+}
+@media (max-width:760px){
+  .escena{min-height:0}
+  .pestanas{display:flex;gap:8px;margin-bottom:14px;background:rgba(248,248,244,.08);padding:5px;border-radius:999px;width:max-content}
+  .pestanas button{padding:9px 16px;border-radius:999px;font-weight:600;font-size:15px;color:var(--cal)}
+  .pestanas button[aria-selected="true"]{background:var(--cal);color:var(--petroleo3)}
+  .panel,.movil{position:relative;inset:auto;margin-inline:auto}
+  .panel{width:100%;top:0}
+  .movil{width:min(300px,100%);bottom:0}
+  .escena[data-vista="cliente"] .panel{display:none}
+  .escena[data-vista="negocio"] .movil{display:none}
+  .nota-ej{position:static;display:block;text-align:center;margin-top:14px}
+}
+
+/* ============ Secciones ============ */
+section{padding:110px 0}
+.cab-sec{margin-bottom:56px}
+
+/* Qué apps hacemos: recorrido fijo */
+.tipos .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}
+.tipos .wrap.cab-sec{display:block}
+.tipos-lista{display:grid;gap:0}
+.tipo{min-height:54vh;display:flex;flex-direction:column;justify-content:center;padding:24px 0;opacity:.32;transition:opacity .4s}
+.tipo.activo{opacity:1}
+.tipo h3{font-size:clamp(24px,2.6vw,32px);color:var(--petroleo)}
+.tipo p{margin-top:14px;color:var(--pizarra);max-width:44ch}
+.tipo ul{margin-top:16px;list-style:none;display:grid;gap:8px}
+.tipo li{padding-left:26px;position:relative}
+.tipo li::before{content:"";position:absolute;left:0;top:.55em;width:12px;height:12px;border-radius:4px;background:var(--petroleo)}
+.tipo .mini-movil{display:none}
+.escenario-tipos{position:sticky;top:110px;height:min(560px,72vh);align-self:start;display:grid;place-items:center}
+.marco-tipo{width:min(460px,100%);aspect-ratio:4/3.4;background:var(--blanco);border:1px solid var(--linea);border-radius:22px;box-shadow:0 24px 60px rgba(11,79,108,.16);position:relative;overflow:hidden}
+.mini{position:absolute;inset:0;padding:22px;opacity:0;visibility:hidden;transition:opacity .35s}
+.mini.activo{opacity:1;visibility:visible}
+.mini .p{opacity:0;transform:translateY(14px) scale(.98);transition:opacity .45s var(--ease),transform .55s var(--ease);transition-delay:calc(var(--i,0)*90ms)}
+.mini.activo .p{opacity:1;transform:none}
+.mini-cab{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.mini-cab b{font-family:Unbounded;font-size:15px;color:var(--petroleo)}
+.mini-cab span{font-size:12px;font-weight:700;color:var(--pizarra)}
+/* reservas: semana */
+.semana{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.semana div{font-size:11px;font-weight:700;color:var(--pizarra);text-align:center}
+.col{display:grid;gap:6px;align-content:start}
+.bloque{border-radius:8px;padding:6px;font-size:11px;font-weight:600;line-height:1.25;background:var(--pet-suave);color:var(--petroleo)}
+.bloque.o{background:var(--petroleo);color:var(--cal)}
+.bloque.v{background:var(--verde-suave);color:var(--verde)}
+.bloque.h{height:34px}.bloque.hh{height:58px}
+/* pedidos */
+.tabla{display:grid;gap:7px}
+.tr{display:grid;grid-template-columns:1.4fr 1fr auto;gap:8px;align-items:center;background:#F6F8F8;border-radius:10px;padding:9px 11px;font-size:13px}
+.tr b{font-weight:700}
+.pill{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--pet-suave);color:var(--petroleo)}
+.pill.v{background:var(--verde-suave);color:var(--verde)}
+.pill.a{background:#FFF3C8;color:#7A5B00}
+.stock{margin-top:12px;display:grid;gap:8px}
+.barra{font-size:12px;font-weight:600;color:var(--pizarra)}
+.barra i{display:block;height:8px;border-radius:9px;background:var(--pet-suave);margin-top:4px;overflow:hidden}
+.barra i::after{content:"";display:block;height:100%;width:var(--w);background:var(--petroleo);border-radius:9px}
+/* portal */
+.pasos-estado{display:flex;align-items:center;gap:6px;margin-bottom:14px}
+.pasos-estado span{flex:1;height:8px;border-radius:9px;background:var(--pet-suave)}
+.pasos-estado span.ok{background:var(--petroleo)}
+.doc{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--linea);border-radius:12px;padding:10px 12px;font-size:13px;margin-top:8px}
+.doc b{display:block;font-size:14px}
+.doc small{color:var(--pizarra)}
+.doc em{font-style:normal;font-weight:700;color:var(--petroleo);font-size:12px}
+/* parte de trabajo */
+.parte{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.campo{border:1px solid var(--linea);border-radius:10px;padding:8px 10px;font-size:12px;color:var(--pizarra)}
+.campo b{display:block;color:var(--tinta);font-size:14px}
+.casillas{grid-column:1/-1;display:grid;gap:6px}
+.casilla{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:600}
+.casilla i{width:18px;height:18px;border-radius:5px;background:var(--petroleo);display:grid;place-items:center}
+.firma{grid-column:1/-1;height:62px;border:1.5px dashed var(--pet-medio);border-radius:10px;position:relative}
+.firma svg{position:absolute;left:18px;top:10px;width:150px;height:40px}
+
+@media (max-width:980px){
+  .tipos .wrap{grid-template-columns:1fr;gap:0}
+  .escenario-tipos{display:none}
+  .tipo{min-height:0;opacity:1;padding:28px 0;border-top:1px solid var(--linea)}
+  .tipo .mini-movil{display:block;margin-top:20px;position:relative;aspect-ratio:4/3.4;max-width:460px;background:var(--blanco);border:1px solid var(--linea);border-radius:20px;overflow:hidden}
+  .tipo .mini-movil .mini{opacity:1;visibility:visible}
+  .tipo .mini-movil .mini .p{opacity:1;transform:none}
+}
+
+/* Casos reales */
+.casos{background:var(--blanco);border-block:1px solid var(--linea)}
+.caso{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:center;padding:44px 0;border-top:1px solid var(--linea)}
+.caso:first-of-type{border-top:0}
+.caso-img{display:flex;gap:18px;justify-content:center;align-items:flex-start}
+.caso-img>img{display:block;width:min(240px,46%);height:auto;aspect-ratio:9/16;object-fit:cover;object-position:top;border-radius:30px;border:7px solid #0E1418;background:#0E1418;box-shadow:0 24px 48px -12px rgba(6,43,60,.35)}
+.caso-img>img:nth-child(2){margin-top:48px}
+.ventana{width:min(560px,100%);margin:0;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--linea);box-shadow:0 24px 48px -16px rgba(6,43,60,.32)}
+.ventana .barra{height:28px;display:flex;align-items:center;gap:6px;padding:0 12px;background:#EDF1F2;border-bottom:1px solid var(--linea)}
+.ventana .barra i{width:9px;height:9px;border-radius:50%;background:#C5CED2}
+.ventana img{display:block;width:100%;height:auto}
+.falta{width:min(420px,100%);aspect-ratio:16/10;border:2px dashed var(--pet-medio);border-radius:18px;display:grid;place-items:center;text-align:center;padding:24px;color:var(--petroleo);font-weight:600;background:var(--pet-suave)}
+.caso h3{font-size:clamp(26px,3vw,38px)}
+.caso .que{margin-top:6px;font-weight:700;color:var(--petroleo)}
+.caso p{margin-top:14px;color:var(--pizarra);max-width:52ch}
+.caso ul{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.caso li{font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--pet-suave);color:var(--petroleo)}
+.caso a.ir{display:inline-block;margin-top:20px;font-weight:700;color:var(--petroleo)}
+@media (max-width:860px){.caso{grid-template-columns:1fr;gap:28px}.caso-img>img{width:min(180px,45%);border-radius:24px;border-width:6px}.caso-img>img:nth-child(2){margin-top:32px}}
+.equipo{margin-top:40px;padding:22px 26px;border-radius:16px;background:var(--cal);border:1px solid var(--linea);font-size:17px}
+.equipo b{color:var(--petroleo)}
+
+/* Cómo trabajamos */
+.pasos{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:18px;counter-reset:p}
+.pasos li{position:relative;padding-top:58px;counter-increment:p}
+.pasos li::before{content:counter(p);position:absolute;top:0;left:0;width:42px;height:42px;border-radius:50%;background:var(--petroleo);color:var(--cal);font-family:Unbounded;font-weight:800;display:grid;place-items:center;font-size:17px}
+.pasos li::after{content:"";position:absolute;top:21px;left:52px;right:-8px;height:2px;background:var(--linea)}
+.pasos li:last-child::after{display:none}
+.pasos h3{font-size:19px;line-height:1.2}
+.pasos p{margin-top:8px;font-size:16px;color:var(--pizarra)}
+@media (max-width:980px){.pasos{grid-template-columns:1fr;gap:26px}.pasos li{padding:0 0 0 60px}.pasos li::after{display:none}}
+
+/* Precios */
+.precios{background:var(--petroleo2);color:var(--cal)}
+.precios .sub{color:rgba(248,248,244,.78)}
+.planes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:8px}
+.plan{background:var(--cal);color:var(--tinta);border-radius:22px;padding:32px;display:flex;flex-direction:column}
+.plan.medida{background:var(--blanco)}
+.plan h3{font-size:26px;color:var(--petroleo)}
+.plan .para{margin-top:6px;color:var(--pizarra);font-size:16px}
+.cifra{font-family:Unbounded;font-weight:800;font-size:clamp(34px,4vw,46px);margin-top:20px;color:var(--tinta)}
+.cifra small{font-family:Figtree;font-size:16px;font-weight:600;color:var(--pizarra)}
+.cifra .desde{font-family:Figtree;font-size:20px;font-weight:700;color:var(--pizarra)}
+.cifra .nw{white-space:nowrap}
+.cuota{font-weight:700;color:var(--petroleo);margin-top:4px}
+.plan ul{list-style:none;display:grid;gap:9px;margin:22px 0 26px}
+.plan li{padding-left:28px;position:relative;font-size:16px}
+.plan li::before{content:"";position:absolute;left:2px;top:.35em;width:14px;height:8px;border-left:3px solid var(--petroleo);border-bottom:3px solid var(--petroleo);transform:rotate(-45deg)}
+.plan .btn{margin-top:auto;align-self:flex-start}
+.plazo{font-size:15px;font-weight:600;color:var(--pizarra);margin-top:auto;margin-bottom:16px}
+.incluye{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px;padding:26px 30px;border:1px solid rgba(248,248,244,.18);border-radius:18px}
+.incluye h4{font-family:Unbounded;font-size:16px;margin-bottom:10px}
+.incluye p{font-size:16px;color:rgba(248,248,244,.8)}
+.lanza{display:none;margin-top:28px;background:var(--limon);color:var(--petroleo3);border-radius:18px;padding:20px 24px;font-size:17px}
+.lanza.ver{display:block}
+.lanza b{display:block;font-family:Unbounded;font-size:18px;margin-bottom:4px}
+.letra{margin-top:20px;font-size:15px;color:rgba(248,248,244,.7)}
+@media (max-width:860px){.planes,.incluye{grid-template-columns:1fr}}
+
+/* Preguntas */
+.faq{display:grid;gap:12px;max-width:820px}
+.faq details{background:var(--blanco);border:1px solid var(--linea);border-radius:16px;padding:0 22px}
+.faq summary{list-style:none;cursor:pointer;padding:20px 30px 20px 0;font-weight:700;font-size:18px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:0;top:16px;font-size:26px;color:var(--petroleo);font-weight:400}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 0 20px;color:var(--pizarra)}
+
+/* Pedir pantallas */
+.pedir{background:var(--petroleo3);color:var(--cal)}
+.pedir .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
+.pedir .sub{color:rgba(248,248,244,.78)}
+.otras{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
+.form{background:var(--cal);color:var(--tinta);border-radius:22px;padding:30px;display:grid;gap:16px}
+.form label{display:grid;gap:6px;font-weight:600;font-size:16px}
+.form input,.form textarea,.form select{font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--linea);border-radius:12px;background:var(--blanco);color:var(--tinta)}
+.form textarea{min-height:96px;resize:vertical}
+.form input:focus,.form textarea:focus,.form select:focus{outline:none;border-color:var(--petroleo)}
+.form .dos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form .rgpd{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--pizarra)}
+.form .rgpd input{margin-top:3px;width:18px;height:18px;flex:none}
+.form .btn{justify-self:start}
+.estado-form{font-size:15px;font-weight:600}
+.estado-form.ok{color:var(--verde)}
+.estado-form.mal{color:#A33}
+@media (max-width:860px){.pedir .wrap{grid-template-columns:1fr}.form .dos{grid-template-columns:1fr}}
+
+/* Pie */
+.pie{background:var(--petroleo3);color:rgba(248,248,244,.75);padding:40px 0 48px;border-top:1px solid rgba(248,248,244,.08);font-size:15px}
+.pie .wrap{display:flex;flex-wrap:wrap;gap:20px 36px;align-items:center;justify-content:space-between}
+.pie nav{display:flex;flex-wrap:wrap;gap:18px}
+.pie a{text-decoration:none}
+.pie a:hover{color:var(--cal)}
+.pie p{width:100%}
+.fab{position:fixed;right:18px;bottom:18px;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  .mini .p{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="navi" aria-label="Principal">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="mIAgente360 apps, inicio">
+      <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 0A15 15 0 0 1 30 15A15 15 0 0 1 15 30H8A8 8 0 0 1 0 22V15A15 15 0 0 1 15 0Z" fill="#F8F8F4"/><path d="M22 12A3 3 0 1 1 16 12A3 3 0 1 1 22 12Z" fill="#0B4F6C"/></svg>
+      <b>mIAgente360</b><small>apps</small>
+    </a>
+    <ul>
+      <li><a href="#tipos">Qué hacemos</a></li>
+      <li><a href="#casos">Casos</a></li>
+      <li><a href="#como">Cómo trabajamos</a></li>
+      <li><a href="#precios">Precios</a></li>
+      <li><a href="#preguntas">Preguntas</a></li>
+    </ul>
+    <a class="btn btn-limon" href="#pedir" data-track="cta_cabecera">Ver mi app</a>
+  </div>
+</header>
+
+<main>
+<section class="portada" id="inicio" aria-labelledby="t-portada">
+  <div class="wrap">
+    <div>
+      <h1 id="t-portada">Una app hecha para tu forma de trabajar.</h1>
+      <p class="entrada">Reservas, pedidos, clientes o lo que hoy llevas en papel, en Excel y en el WhatsApp, en una app sencilla que funciona en el móvil y en el ordenador. Antes de firmar, ves las pantallas de tu app.</p>
+      <p class="lanza-portada" id="lanza-portada" hidden><a href="#precios">Lanzamiento: prototipo funcionando gratis para los 3 primeros</a></p>
+      <div class="acciones">
+        <a class="btn btn-limon" href="#pedir" data-track="cta_portada">Quiero ver mi app</a>
+        <a class="btn btn-linea" href="#casos" data-track="cta_portada_casos">Ver apps que hemos hecho</a>
+      </div>
+      <div class="prueba">
+        <p>Pruébala: reserva una hora como si fueras un cliente y mira cómo le llega al negocio.</p>
+        <div class="chips" id="sectores" role="group" aria-label="Elige un negocio de ejemplo"></div>
+      </div>
+    </div>
+
+    <div class="escena" id="escena" data-vista="cliente">
+      <div class="pestanas" role="tablist" aria-label="Qué vista quieres ver">
+        <button role="tab" aria-selected="true" data-vista="cliente">Lo que ve tu cliente</button>
+        <button role="tab" aria-selected="false" data-vista="negocio">Lo que ves tú</button>
+      </div>
+      <div class="panel" aria-label="Panel del negocio (ejemplo)">
+        <div class="panel-bar"><i></i><i></i><i></i><span id="p-url">panel.tunegocio.es</span></div>
+        <div class="panel-cab"><b id="p-nombre">Fisio Ribera</b><small id="p-dia">Hoy</small></div>
+        <div class="kpis">
+          <div class="kpi" id="k1"><small id="k1-t">Citas</small><b class="num" id="k1-v">0</b></div>
+          <div class="kpi" id="k2"><small>Huecos libres</small><b class="num" id="k2-v">0</b></div>
+          <div class="kpi" id="k3"><small>Previsto</small><b class="num" id="k3-v">0 €</b></div>
+        </div>
+        <div class="agenda" id="agenda" aria-live="polite"></div>
+        <div class="aviso" id="aviso" role="status">Nueva reserva desde la app</div>
+      </div>
+      <div class="movil" aria-label="App del cliente (ejemplo)">
+        <div class="pantalla" id="pantalla">
+          <div class="m-cab"><small>Reserva tu cita</small><b id="m-nombre">Fisio Ribera</b></div>
+          <div class="m-cuerpo">
+            <div><h5>1. Qué necesitas</h5><div class="servs" id="servs"></div></div>
+            <div><h5>2. Qué día</h5><div class="dias" id="dias"></div></div>
+            <div><h5>3. A qué hora</h5><div class="horas" id="horas"></div></div>
+          </div>
+          <div class="m-pie"><button class="reservar" id="reservar" disabled>Elige una hora</button></div>
+          <div class="hecho" id="hecho" aria-live="polite">
+            <div class="ok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+            <h4>¡Reservado!</h4>
+            <p id="hecho-txt">Te esperamos.</p>
+            <p>Te lo recordamos el día antes por WhatsApp.</p>
+            <button id="otra">Hacer otra reserva</button>
+          </div>
+          <div class="dedo" id="dedo" aria-hidden="true"></div>
+        </div>
+      </div>
+      <span class="nota-ej">Negocio y datos de ejemplo. No se guarda nada.</span>
+    </div>
+  </div>
+</section>
+
+<section class="tipos" id="tipos" aria-labelledby="t-tipos">
+  <div class="wrap cab-sec">
+    <h2 id="t-tipos">Lo que hoy haces a mano, en una app.</h2>
+    <p class="sub">Empezamos por el proceso que más tiempo te quita. Estos son los cuatro que más nos piden.</p>
+  </div>
+  <div class="wrap">
+    <div class="tipos-lista" id="tipos-lista">
+      <article class="tipo" data-mini="reservas">
+        <h3>Reservas y agenda</h3>
+        <p>Tus clientes reservan solos, tú ves la agenda del día y nadie se queda sin recordatorio.</p>
+        <ul><li>Reserva desde el móvil, a cualquier hora</li><li>Recordatorio el día antes</li><li>Cambios y cancelaciones sin llamadas</li></ul>
+      </article>
+      <article class="tipo" data-mini="pedidos">
+        <h3>Pedidos y stock</h3>
+        <p>Cada pedido con su estado, y el almacén al día sin hojas de cálculo que nadie actualiza.</p>
+        <ul><li>Estado de cada pedido de un vistazo</li><li>Aviso cuando algo se acaba</li><li>Lo que se vende cada semana</li></ul>
+      </article>
+      <article class="tipo" data-mini="portal">
+        <h3>Portal de clientes</h3>
+        <p>Tus clientes entran con su usuario y ven cómo va su trabajo, sus presupuestos y sus facturas.</p>
+        <ul><li>Menos llamadas preguntando cómo va lo suyo</li><li>Documentos siempre a mano</li><li>Aceptar un presupuesto con un botón</li></ul>
+      </article>
+      <article class="tipo" data-mini="partes">
+        <h3>Partes de trabajo</h3>
+        <p>Tu equipo rellena el parte en el móvil, con fotos y la firma del cliente, y te llega al momento.</p>
+        <ul><li>Adiós a los partes en papel</li><li>Fotos y firma en el mismo sitio</li><li>Horas y materiales listos para facturar</li></ul>
+      </article>
+    </div>
+    <div class="escenario-tipos" aria-hidden="true">
+      <div class="marco-tipo" id="marco-tipo"></div>
+    </div>
+  </div>
+</section>
+
+<section class="casos" id="casos" aria-labelledby="t-casos">
+  <div class="wrap">
+    <div class="cab-sec">
+      <h2 id="t-casos">Apps que ya hemos hecho.</h2>
+      <p class="sub">Son nuestras: las pensamos, las construimos y las mantenemos nosotros.</p>
+    </div>
+
+    <article class="caso">
+      <div class="caso-img">
+        <img src="media/casos/xenda-descubrir.jpg" alt="Pantalla de inicio de la app Xenda con las próximas quedadas" width="540" height="960" loading="lazy">
+        <img src="media/casos/xenda-chat.jpg" alt="Chat de grupo de una quedada en la app Xenda" width="540" height="960" loading="lazy">
+      </div>
+      <div>
+        <h3>Xenda</h3>
+        <p class="que">App móvil de quedadas de senderismo</p>
+        <p>La gente se apunta a salidas a la montaña, sigue la ruta en el mapa y habla con el grupo. Al apuntarse puede contratar un seguro de montaña para ese día.</p>
+        <ul><li>Quedadas y plazas</li><li>Rutas con GPX</li><li>Chat de grupo</li><li>Seguro de un día</li></ul>
+        <a class="ir" href="https://xenda.app/" target="_blank" rel="noopener">Ver xenda.app</a>
+      </div>
+    </article>
+
+    <article class="caso">
+      <div class="caso-img"><figure class="ventana"><div class="barra" aria-hidden="true"><i></i><i></i><i></i></div><img src="media/casos/kontaly-prospectos.jpg" alt="Pantalla de prospectos de KONTALY, con datos de ejemplo" width="1240" height="615" loading="lazy"></figure></div>
+      <div>
+        <h3>KONTALY</h3>
+        <p class="que">CRM y facturación para autónomos y pymes</p>
+        <p>Del presupuesto a la factura en un único lugar: clientes, propuestas, facturas con Verifactu, gastos y control de horas.</p>
+        <ul><li>Clientes y oportunidades</li><li>Presupuestos</li><li>Facturas con Verifactu</li><li>Control de horas</li></ul>
+        <a class="ir" href="https://kontaly.com/" target="_blank" rel="noopener">Ver kontaly.com</a>
+      </div>
+    </article>
+
+    <p class="equipo">Detrás hay un equipo de desarrollo de software: <b>hacemos software para empresas desde 2010 y llevamos 22 proyectos entregados.</b></p>
+  </div>
+</section>
+
+<section id="como" aria-labelledby="t-como">
+  <div class="wrap">
+    <div class="cab-sec">
+      <h2 id="t-como">Así trabajamos.</h2>
+      <p class="sub">Sin sorpresas: ves la app antes de firmar y la ves crecer cada semana.</p>
+    </div>
+    <ol class="pasos">
+      <li><h3>Hablamos 30 minutos</h3><p>Nos cuentas cómo trabajas hoy y qué te quita más tiempo.</p></li>
+      <li><h3>Primero lo ves</h3><p>Antes de firmar, te enseñamos las pantallas principales de tu app, con tus datos.</p></li>
+      <li><h3>La construimos</h3><p>Cada semana te enseñamos lo nuevo para que opines mientras se hace.</p></li>
+      <li><h3>La estrenas</h3><p>La dejamos funcionando con tu dominio (y en las tiendas, si es a medida) y te enseñamos a usarla a ti y a tu equipo.</p></li>
+      <li><h3>La cuidamos</h3><p>Servidor, copias de seguridad, actualizaciones y ajustes pequeños, cada mes.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="precios" id="precios" aria-labelledby="t-precios">
+  <div class="wrap">
+    <div class="cab-sec">
+      <h2 id="t-precios">Dos formas de empezar.</h2>
+      <p class="sub">Precio cerrado por escrito antes de empezar. Si tu app crece, se amplía por partes.</p>
+    </div>
+    <div class="planes">
+      <article class="plan">
+        <h3>App Esencial</h3>
+        <p class="para">Para resolver un proceso concreto.</p>
+        <p class="cifra num"><span class="desde">desde</span> <span class="nw">1.900 €</span> <small>más IVA</small></p>
+        <p class="cuota">+ 79 €/mes de mantenimiento</p>
+        <ul>
+          <li>Un proceso: reservas, pedidos, portal de clientes o partes de trabajo</li>
+          <li>Tus clientes o tu equipo, y tú como administrador</li>
+          <li>Funciona en el móvil y en el ordenador, y se instala desde un enlace, sin pasar por las tiendas</li>
+          <li>Con tu dominio y tu imagen</li>
+        </ul>
+        <p class="plazo">Lista en 3 a 4 semanas</p>
+        <a class="btn btn-pet" href="#pedir" data-plan="esencial" data-track="cta_plan">Quiero la Esencial</a>
+      </article>
+      <article class="plan medida">
+        <h3>App a medida</h3>
+        <p class="para">Para llevar varias partes del negocio en la misma app.</p>
+        <p class="cifra num"><span class="desde">desde</span> <span class="nw">4.900 €</span> <small>más IVA</small></p>
+        <p class="cuota">+ 190 €/mes de mantenimiento</p>
+        <ul>
+          <li>Varios módulos que comparten los mismos datos</li>
+          <li>Distintos usuarios con distintos permisos</li>
+          <li>Conectada con pagos, WhatsApp, tu agenda o tu facturación</li>
+          <li>Panel con los números de tu negocio</li>
+          <li>Publicada en Google Play y en la App Store</li>
+        </ul>
+        <p class="plazo">Lista en 6 a 10 semanas</p>
+        <a class="btn btn-pet" href="#pedir" data-plan="medida" data-track="cta_plan">Quiero una a medida</a>
+      </article>
+    </div>
+    <div class="lanza" id="lanza"><b>Oferta de lanzamiento</b>Los 3 primeros negocios tienen un prototipo funcionando de su app en 7 días, gratis aunque luego no sigan, a cambio de una opinión real y de permiso para enseñar su caso.</div>
+    <div class="incluye">
+      <div><h4>Qué incluye el mantenimiento</h4><p>Servidor, copias de seguridad, actualizaciones de seguridad, soporte y ajustes pequeños de lo que ya existe.</p></div>
+      <div><h4>Qué se presupuesta aparte</h4><p>Lo nuevo: pantallas, módulos o conexiones que no estaban en el proyecto. Siempre con precio por escrito antes de hacerlo.</p></div>
+    </div>
+    <p class="letra">Pago: 50 % al empezar y 50 % a la entrega. Todos los precios, más IVA.</p>
+  </div>
+</section>
+
+<section id="preguntas" aria-labelledby="t-preguntas">
+  <div class="wrap">
+    <div class="cab-sec"><h2 id="t-preguntas">Preguntas que nos hacen.</h2></div>
+    <div class="faq">
+      <details><summary>¿Es una app del móvil o una página web?</summary><p>Las dos cosas. La App Esencial funciona en el navegador del móvil y del ordenador, y se instala en la pantalla de inicio desde un enlace, con su icono, sin pasar por las tiendas. La App a medida, además, la publicamos en Google Play y en la App Store.</p></details>
+      <details><summary>¿Qué hace falta para estar en Google Play y en la App Store?</summary><p>Una cuenta de desarrollador en cada tienda, a nombre de tu negocio, para que la app sea tuya. Sus cuotas las pagas tú: hoy, Google cobra 25 $ una sola vez y Apple 99 $ al año. Te ayudamos a abrirlas y nos encargamos de subir la app. La aprobación y sus plazos dependen de la revisión de Google y de Apple.</p></details>
+      <details><summary>Ya uso un programa. ¿Tengo que dejarlo?</summary><p>No necesariamente. Si te sirve, conectamos la app con él. Si no, la app hace lo que el programa no te resuelve.</p></details>
+      <details><summary>¿Puedo empezar con algo pequeño?</summary><p>Sí, y es lo que te recomendamos. Empieza por el proceso que más tiempo te quita y amplía cuando lo tengas funcionando.</p></details>
+      <details><summary>¿Qué pasa con los datos de mis clientes?</summary><p>La app cumple el RGPD y firmamos contigo el contrato de encargo de tratamiento. Los datos son tuyos.</p></details>
+      <details><summary>¿La app puede llevar inteligencia artificial?</summary><p>Si te ahorra trabajo, sí. Por ejemplo, un asistente que contesta por WhatsApp y reserva en tu app, como los <a data-agentes href="https://miagente360.es/">agentes de mIAgente360</a>.</p></details>
+      <details><summary>¿Y si solo necesito una página web?</summary><p>Entonces no te hace falta una app. Mira nuestras <a data-webs href="https://webs.miagente360.es/">páginas web para negocios</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="pedir" id="pedir" aria-labelledby="t-pedir">
+  <div class="wrap">
+    <div>
+      <h2 id="t-pedir">Cuéntanos qué te quita tiempo.</h2>
+      <p class="sub">Con esto preparamos las pantallas de tu app y te las enseñamos antes de que firmes nada. Te contestamos en un día laborable.</p>
+      <div class="otras">
+        <a class="btn btn-limon" href="#" data-wa data-track="cta_wa">Escribir por WhatsApp</a>
+        <a class="btn btn-linea" href="#" data-agenda data-track="cta_agenda">Reservar una llamada</a>
+      </div>
+    </div>
+    <form class="form" id="form" novalidate>
+      <div class="dos">
+        <label>Tu nombre<input name="nombre" autocomplete="name" required></label>
+        <label>Tu negocio<input name="negocio" autocomplete="organization" required></label>
+      </div>
+      <div class="dos">
+        <label>WhatsApp o teléfono<input name="telefono" type="tel" autocomplete="tel" required></label>
+        <label>Correo (opcional)<input name="email" type="email" autocomplete="email"></label>
+      </div>
+      <label>Qué quieres resolver
+        <select name="proceso">
+          <option>Reservas y agenda</option>
+          <option>Pedidos y stock</option>
+          <option>Portal de clientes</option>
+          <option>Partes de trabajo</option>
+          <option>Otra cosa</option>
+        </select>
+      </label>
+      <label>¿Cómo lo haces hoy?<textarea name="hoy" placeholder="Por ejemplo: apunto las citas en una libreta y las confirmo por WhatsApp una a una." required></textarea></label>
+      <input type="hidden" name="paquete" id="f-paquete">
+      <label class="rgpd"><input type="checkbox" name="acepto" required><span>He leído la <a href="https://miagente360.es/privacidad/" target="_blank" rel="noopener">política de privacidad</a> y acepto que me contactéis para hablar de mi app.</span></label>
+      <button class="btn btn-pet" type="submit" data-track="form_enviar">Enviar</button>
+      <p class="estado-form" id="estado-form" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="mIAgente360 apps, inicio">
+      <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 0A15 15 0 0 1 30 15A15 15 0 0 1 15 30H8A8 8 0 0 1 0 22V15A15 15 0 0 1 15 0Z" fill="#F8F8F4"/><path d="M22 12A3 3 0 1 1 16 12A3 3 0 1 1 22 12Z" fill="#0B4F6C"/></svg>
+      <b>mIAgente360</b><small>apps</small>
+    </a>
+    <nav aria-label="Enlaces">
+      <a href="https://miagente360.es/">Agentes de IA</a>
+      <a href="https://webs.miagente360.es/">Páginas web</a>
+      <a href="https://miagente360.es/aviso-legal/">Aviso legal</a>
+      <a href="https://miagente360.es/privacidad/">Privacidad</a>
+      <a href="https://miagente360.es/cookies/">Cookies</a>
+      <a href="https://miagente360.es/condiciones/">Condiciones</a>
+    </nav>
+    <p>mIAgente360 es un servicio de <a href="https://magiclemons.agency/" target="_blank" rel="noopener" style="color:#fff">Magiclemons Agency</a>, Santibáñez el Bajo (Cáceres).</p>
+  </div>
+</footer>
+<a class="btn btn-limon fab" href="#" data-wa data-track="cta_fab_wa">WhatsApp</a>
+
+<script>
+{
+const CONFIG={
+  whatsapp:'34623788314',
+  agenda:'https://calendar.app.google/FN2w7Wj1vpL2vB9L9',
+  email:'info@magiclemons.es',
+  webhook:'https://n8n.miagente360.es/webhook/ficha-cliente', // el mismo de la ficha; llega con tipo=app
+  mensajeWA:'Hola, vengo de apps.miagente360.es y quiero información sobre una app para mi negocio.',
+  // Oferta de lanzamiento: se enciende sola el 4 de diciembre. Cuando se cubran las 3 plazas, poner agotada:true.
+  // Para verla antes: añadir ?lanzamiento o #lanzamiento a la dirección.
+  lanzamiento:{desde:'2026-12-04T00:00:00+01:00',agotada:false}
+};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const LANZA_ON=!CONFIG.lanzamiento.agotada&&(new URLSearchParams(location.search).has('lanzamiento')||location.hash==='#lanzamiento'||Date.now()>=Date.parse(CONFIG.lanzamiento.desde));
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const miles=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+function track(ev,data){try{(window.dataLayer=window.dataLayer||[]).push(Object.assign({event:ev},data||{}));if(window.fbq)fbq('trackCustom',ev,data||{});}catch(e){}}
+
+// ============ Negocios de ejemplo de la portada ============
+const SEC={
+  clinica:{label:'Clínica',nombre:'Fisio Ribera',dom:'fisioribera',cita:'Citas',
+    serv:[['Fisioterapia','50 min',45],['Osteopatía','60 min',55],['Primera valoración','30 min',30]],
+    gente:['A. Pérez','L. Martín','J. Sánchez','R. Gil','C. Ruiz','M. Díaz']},
+  gimnasio:{label:'Gimnasio',nombre:'Box Sierra',dom:'boxsierra',cita:'Sesiones',
+    serv:[['Clase de prueba','60 min',0],['Entrenamiento personal','60 min',35],['Valoración física','45 min',25]],
+    gente:['S. Romero','D. Navarro','P. Molina','I. Ortega','E. Blanco','N. Castro']},
+  taller:{label:'Taller',nombre:'Taller Luis',dom:'tallerluis',cita:'Citas',
+    serv:[['Cambio de aceite','60 min',69],['Revisión pre-ITV','45 min',35],['Diagnosis','30 min',25]],
+    gente:['F. Serrano','V. Iglesias','T. Lozano','G. Rubio','H. Vega','B. Ramos']}
+};
+const ORDEN=['clinica','gimnasio','taller'];
+const HORAS=['09:00','10:00','11:00','12:00','16:00','17:00','18:00','19:00'];
+const SEM=['dom','lun','mar','mié','jue','vie','sáb'];
+const precio=n=>n?n+' €':'Gratis';
+
+// Próximos 5 días laborables (sin domingos)
+const DIAS=(()=>{const r=[];const d=new Date();d.setHours(12,0,0,0);while(r.length<5){if(d.getDay()!==0)r.push(new Date(d));d.setDate(d.getDate()+1);}return r;})();
+const nombreDia=(i,largo)=>{if(i===0)return largo?'Hoy':'Hoy';const d=DIAS[i];const hoy=new Date();hoy.setHours(12,0,0,0);const man=new Date(hoy);man.setDate(hoy.getDate()+1);if(d.toDateString()===man.toDateString())return 'Mañana';return largo?SEM[d.getDay()]+' '+d.getDate():SEM[d.getDay()];};
+
+// Agenda de ejemplo, siempre la misma para cada negocio y día
+function semilla(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return()=>{h=Math.imul(h^(h>>>15),2246822507);h=Math.imul(h^(h>>>13),3266489909);return((h^=h>>>16)>>>0)/4294967296;};}
+let AG={};
+function agendaBase(k,di){
+  const key=k+di;if(AG[key])return AG[key];
+  const r=semilla(key);const s=SEC[k];const lista=[];
+  HORAS.forEach(h=>{if(r()<.45)lista.push({h,serv:s.serv[Math.floor(r()*s.serv.length)],quien:s.gente[Math.floor(r()*s.gente.length)],nueva:false});});
+  return AG[key]=lista;
+}
+
+const E={sec:'clinica',serv:null,dia:0,hora:null,demo:false};
+function libres(k,di){const ocup=new Set(agendaBase(k,di).map(x=>x.h));const ahora=new Date();return HORAS.filter(h=>!ocup.has(h)&&!(di===0&&+h.slice(0,2)<=ahora.getHours()));}
+const primerDia=k=>{for(let i=0;i<DIAS.length;i++)if(libres(k,i).length)return i;return 1;};
+const escena=$('#escena');
+
+function pintarChips(){
+  $('#sectores').innerHTML=ORDEN.map(k=>'<button type="button" data-k="'+k+'" aria-pressed="'+(k===E.sec)+'">'+esc(SEC[k].label)+'</button>').join('');
+}
+function pintarMovil(){
+  const s=SEC[E.sec];
+  $('#m-nombre').textContent=s.nombre;
+  $('#servs').innerHTML=s.serv.map((v,i)=>'<button type="button" class="serv" data-i="'+i+'" aria-pressed="'+(E.serv===i)+'"><div>'+esc(v[0])+'<small>'+esc(v[1])+'</small></div><span>'+esc(precio(v[2]))+'</span></button>').join('');
+  $('#dias').innerHTML=DIAS.map((d,i)=>'<button type="button" class="dia" data-i="'+i+'" aria-pressed="'+(E.dia===i)+'">'+esc(nombreDia(i))+'<b>'+d.getDate()+'</b></button>').join('');
+  pintarHoras();
+}
+function pintarHoras(){
+  const ocup=new Set(agendaBase(E.sec,E.dia).map(x=>x.h));
+  const ahora=new Date();
+  $('#horas').innerHTML=HORAS.map(h=>{
+    let off=ocup.has(h);
+    if(E.dia===0){const [hh]=h.split(':').map(Number);if(hh<=ahora.getHours())off=true;}
+    return '<button type="button" class="hora" data-h="'+h+'" aria-pressed="'+(E.hora===h)+'"'+(off?' disabled aria-label="'+h+' ocupada"':'')+'>'+h+'</button>';
+  }).join('');
+  botonReservar();
+}
+function botonReservar(){
+  const b=$('#reservar');const ok=E.serv!==null&&E.hora;
+  b.disabled=!ok;
+  b.textContent=ok?'Reservar '+nombreDia(E.dia,true).toLowerCase()+' a las '+E.hora:(E.serv===null?'Elige qué necesitas':'Elige una hora');
+}
+function pintarPanel(resaltar){
+  const s=SEC[E.sec];const lista=agendaBase(E.sec,E.dia).slice().sort((a,b)=>a.h.localeCompare(b.h));
+  $('#p-nombre').textContent=s.nombre;$('#p-url').textContent='panel.'+s.dom+'.es';
+  $('#p-dia').textContent=(E.dia===0?'Hoy, ':'')+SEM[DIAS[E.dia].getDay()]+' '+DIAS[E.dia].getDate();
+  $('#k1-t').textContent=s.cita;
+  const n=lista.length,libres=HORAS.length-n,total=lista.reduce((t,x)=>t+x.serv[2],0);
+  ponerKpi('k1',n,resaltar);ponerKpi('k2',libres,resaltar);ponerKpi('k3',total,resaltar,' €');
+  $('#agenda').innerHTML=lista.length?lista.map(x=>'<div class="fila'+(x.nueva?' nueva':'')+(x.nueva&&resaltar?' oculta':'')+'"'+(x.nueva?' id="fila-nueva"':'')+'><span class="h num">'+x.h+'</span><div>'+esc(x.quien)+'<small>'+esc(x.serv[0])+'</small></div><span class="estado">'+(x.nueva?'Nueva':'Confirmada')+'</span></div>').join(''):'<p class="libre">Sin reservas todavía.</p>';
+}
+function ponerKpi(id,v,anim,suf){const el=$('#'+id+'-v');const txt=miles(v)+(suf||'');if(el.textContent!==txt){el.textContent=txt;if(anim){const k=$('#'+id);k.classList.remove('sube');void k.offsetWidth;k.classList.add('sube');}}}
+
+function setSec(k,usuario){
+  if(!SEC[k])return;E.sec=k;E.serv=null;E.hora=null;E.dia=primerDia(k);
+  $$('#sectores button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+  $('#hecho').classList.remove('ver');
+  pintarMovil();pintarPanel(false);
+  if(usuario)track('demo_sector',{sector:k});
+}
+
+// Reservar: la reserva viaja del móvil al panel
+function reservar(){
+  if(E.serv===null||!E.hora)return;
+  const s=SEC[E.sec];const lista=agendaBase(E.sec,E.dia);
+  lista.forEach(x=>x.nueva=false);
+  lista.push({h:E.hora,serv:s.serv[E.serv],quien:'Tú (desde la app)',nueva:true});
+  const btn=$('#reservar').getBoundingClientRect();
+  $('#hecho-txt').textContent=s.serv[E.serv][0]+', '+nombreDia(E.dia,true).toLowerCase()+' a las '+E.hora+'.';
+  $('#hecho').classList.add('ver');
+  const ambos=getComputedStyle($('.panel')).display!=='none';
+  if(!ambos){setVista('negocio');}
+  pintarPanel(true);
+  const fila=$('#fila-nueva');
+  const fin=()=>{if(fila)fila.classList.remove('oculta');const a=$('#aviso');a.classList.add('ver');setTimeout(()=>a.classList.remove('ver'),2600);};
+  if(reduce||!fila||!ambos){fin();}
+  else{
+    const dst=fila.getBoundingClientRect();
+    const t=document.createElement('div');t.className='ticket';t.textContent=E.hora+' · '+s.serv[E.serv][0];
+    t.style.left=btn.left+'px';t.style.top=btn.top+'px';t.style.width=Math.min(btn.width,240)+'px';
+    document.body.appendChild(t);
+    requestAnimationFrame(()=>{t.style.transform='translate('+(dst.left-btn.left)+'px,'+(dst.top-btn.top)+'px)';});
+    setTimeout(()=>{t.style.opacity='0';fin();},820);setTimeout(()=>t.remove(),1500);
+  }
+  pintarHoras();
+  track('demo_reserva',{sector:E.sec,demo:E.demo});
+}
+
+// Pestañas en móvil
+function setVista(v){escena.dataset.vista=v;$$('.pestanas button').forEach(b=>b.setAttribute('aria-selected',b.dataset.vista===v));}
+$$('.pestanas button').forEach(b=>b.addEventListener('click',()=>{parar();setVista(b.dataset.vista);}));
+
+// Eventos del móvil
+$('#sectores').addEventListener('click',e=>{const b=e.target.closest('button');if(b){parar();setSec(b.dataset.k,true);}});
+$('#servs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;E.serv=+b.dataset.i;$$('#servs .serv').forEach(x=>x.setAttribute('aria-pressed',x===b));botonReservar();});
+$('#dias').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;E.dia=+b.dataset.i;E.hora=null;$$('#dias .dia').forEach(x=>x.setAttribute('aria-pressed',x===b));pintarHoras();pintarPanel(false);});
+$('#horas').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;E.hora=b.dataset.h;$$('#horas .hora').forEach(x=>x.setAttribute('aria-pressed',x===b));botonReservar();});
+$('#reservar').addEventListener('click',()=>{reservar();});
+$('#otra').addEventListener('click',()=>{parar();$('#hecho').classList.remove('ver');E.serv=null;E.hora=null;if(!libres(E.sec,E.dia).length)E.dia=primerDia(E.sec);pintarMovil();pintarPanel(false);});
+['pointerdown','keydown'].forEach(ev=>$('#escena').addEventListener(ev,e=>{if(e.isTrusted)parar();},{capture:true}));
+$('#sectores').addEventListener('pointerdown',()=>parar());
+
+// Demostración automática: hasta que la persona toque algo
+let auto=!reduce,autoT=[],vistaPortada=false,vueltas=0;
+const dedo=$('#dedo');
+function parar(){if(!auto)return;auto=false;autoT.forEach(clearTimeout);autoT=[];dedo.classList.remove('ver');E.demo=false;}
+function apuntar(el){const p=$('#pantalla').getBoundingClientRect(),r=el.getBoundingClientRect();dedo.style.left=(r.left-p.left+r.width/2-15)+'px';dedo.style.top=(r.top-p.top+r.height/2-15)+'px';dedo.classList.add('ver');}
+function paso(ms,fn){autoT.push(setTimeout(()=>{if(auto)fn();},ms));}
+function demo(){
+  if(!auto)return;
+  if(!vistaPortada){autoT=[];return;}E.demo=true;
+  const k=ORDEN[vueltas%ORDEN.length];setSec(k,false);
+  paso(700,()=>{const b=$$('#servs .serv')[1];apuntar(b);});
+  paso(1300,()=>{const b=$$('#servs .serv')[1];b.click();});
+  const dd=Math.min(E.dia+1,DIAS.length-1);
+  paso(2000,()=>{apuntar($$('#dias .dia')[dd]);});
+  paso(2600,()=>{$$('#dias .dia')[dd].click();});
+  paso(3300,()=>{const b=$$('#horas .hora:not(:disabled)')[0];if(b)apuntar(b);});
+  paso(3900,()=>{const b=$$('#horas .hora:not(:disabled)')[0];if(b)b.click();});
+  paso(4600,()=>{apuntar($('#reservar'));});
+  paso(5200,()=>{dedo.classList.remove('ver');reservar();});
+  paso(9200,()=>{AG={};$('#hecho').classList.remove('ver');setVista('cliente');vueltas++;if(vueltas<3)demo();else parar();});
+}
+new IntersectionObserver(es=>{const antes=vistaPortada;vistaPortada=es[0].isIntersecting;if(vistaPortada&&!antes&&auto&&!autoT.length)autoT.push(setTimeout(demo,1400));},{threshold:.45}).observe(escena);
+
+// ============ Qué apps hacemos: el marco cambia al bajar ============
+const MINI={
+  reservas:()=>'<div class="mini-cab p" style="--i:0"><b>Agenda de la semana</b><span>12 citas</span></div>'+
+    '<div class="semana">'+['lun','mar','mié','jue','vie'].map((d,i)=>'<div class="p" style="--i:'+(i+1)+'">'+d+'</div>').join('')+
+    [[['o h','9:00 Ana'],['hh','10:00 Pedro'],['v h','12:00 Nueva']],[['h','9:30 Luis'],['o hh','11:00 Marta']],[['v h','10:00 Nueva'],['h','12:30 Rosa'],['o h','17:00 Iván']],[['o hh','9:00 Clara'],['h','16:00 Sara']],[['h','10:00 Juan'],['o h','11:00 Eva'],['v h','18:00 Nueva']]].map((col,i)=>'<div class="col">'+col.map((b,j)=>'<div class="bloque p '+b[0]+'" style="--i:'+(6+i+j)+'">'+b[1]+'</div>').join('')+'</div>').join('')+'</div>',
+  pedidos:()=>'<div class="mini-cab p" style="--i:0"><b>Pedidos de hoy</b><span>8 abiertos</span></div><div class="tabla">'+
+    [['Pedido 1042','Bar La Plaza','Preparando','a'],['Pedido 1041','Hotel Ribera','Enviado',''],['Pedido 1040','Tienda Sol','Entregado','v'],['Pedido 1039','Casa Pepe','Entregado','v']].map((r,i)=>'<div class="tr p" style="--i:'+(i+1)+'"><b>'+r[0]+'</b><span>'+r[1]+'</span><span class="pill '+r[3]+'">'+r[2]+'</span></div>').join('')+
+    '</div><div class="stock">'+[['Aceite 5 l','82%'],['Filtros','24%']].map((b,i)=>'<div class="barra p" style="--i:'+(6+i)+';--w:'+b[1]+'">'+b[0]+'<i></i></div>').join('')+'</div>',
+  portal:()=>'<div class="mini-cab p" style="--i:0"><b>Hola, Ana</b><span>Tu reforma</span></div>'+
+    '<div class="pasos-estado p" style="--i:1"><span class="ok"></span><span class="ok"></span><span></span><span></span></div>'+
+    [['Presupuesto','Cocina completa','Aceptar'],['Fotos de la obra','Actualizadas hoy','Ver'],['Factura 1ª fase','Pagada','Descargar']].map((d,i)=>'<div class="doc p" style="--i:'+(2+i)+'"><div><b>'+d[0]+'</b><small>'+d[1]+'</small></div><em>'+d[2]+'</em></div>').join(''),
+  partes:()=>'<div class="mini-cab p" style="--i:0"><b>Parte de trabajo</b><span>Hoy</span></div><div class="parte">'+
+    [['Cliente','Comunidad Sol'],['Horas','2 h 30 min']].map((c,i)=>'<div class="campo p" style="--i:'+(1+i)+'">'+c[0]+'<b>'+c[1]+'</b></div>').join('')+
+    '<div class="casillas">'+['Revisión de caldera','Cambio de válvula','Fotos adjuntas'].map((t,i)=>'<div class="casilla p" style="--i:'+(3+i)+'"><i><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>'+t+'</div>').join('')+'</div>'+
+    '<div class="firma p" style="--i:6"><svg viewBox="0 0 150 40" fill="none" stroke="#0B4F6C" stroke-width="2.5" stroke-linecap="round"><path d="M4 30c10-18 18-22 22-10s6 14 12 0 10-14 14 2 8 10 16-4 12-6 18 4 14 4 22-6 20-2 32 2"/></svg></div></div>'
+};
+const marcoTipo=$('#marco-tipo');
+marcoTipo.innerHTML=Object.keys(MINI).map(k=>'<div class="mini" data-k="'+k+'">'+MINI[k]()+'</div>').join('');
+$$('.tipo').forEach(t=>{const d=document.createElement('div');d.className='mini-movil';d.setAttribute('aria-hidden','true');d.innerHTML='<div class="mini">'+MINI[t.dataset.mini]()+'</div>';t.appendChild(d);});
+function activarTipo(k){$$('.tipo').forEach(t=>t.classList.toggle('activo',t.dataset.mini===k));$$('#marco-tipo .mini').forEach(m=>m.classList.toggle('activo',m.dataset.k===k));}
+activarTipo('reservas');
+const tiposIO=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)activarTipo(e.target.dataset.mini);});},{rootMargin:'-45% 0px -45% 0px'});
+$$('.tipo').forEach(t=>tiposIO.observe(t));
+
+// ============ Enlaces ============
+const qs=new URLSearchParams(location.search);
+const utm={};['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','fbclid'].forEach(k=>{if(qs.get(k))utm[k]=qs.get(k);});
+$$('[data-wa]').forEach(a=>{a.href='https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(CONFIG.mensajeWA);a.target='_blank';a.rel='noopener';});
+$$('[data-agenda]').forEach(a=>{a.href=CONFIG.agenda;a.target='_blank';a.rel='noopener';});
+$$('[data-agentes],[data-webs]').forEach(a=>{a.target='_blank';a.rel='noopener';});
+$$('[data-plan]').forEach(a=>a.addEventListener('click',()=>{$('#f-paquete').value=a.dataset.plan==='medida'?'App a medida':'App Esencial';}));
+document.addEventListener('click',e=>{const t=e.target.closest('[data-track]');if(t)track(t.dataset.track,{sector:E.sec,plan:t.dataset.plan||''});});
+
+// ============ Oferta de lanzamiento ============
+if(LANZA_ON){$('#lanza').classList.add('ver');$('#lanza-portada').hidden=false;}
+
+// ============ Formulario ============
+const form=$('#form'),estado=$('#estado-form');
+function textoEncargo(d){
+  const L=['# Encargo de app (apps.miagente360.es)',''];
+  const add=(k,v)=>{if(v)L.push('- '+k+': '+v);};
+  add('Nombre',d.nombre);add('Negocio',d.negocio);add('Teléfono',d.telefono);add('Correo',d.email);
+  add('Quiere resolver',d.proceso);add('Paquete que pulsó',d.paquete);add('Cómo lo hace hoy',d.hoy);
+  if(LANZA_ON)add('Oferta','Lanzamiento (prototipo gratis para los 3 primeros)');
+  const u=Object.entries(utm).map(([k,v])=>k+'='+v).join(' ');add('Anuncio',u);
+  return L.join('\n');
+}
+function waEncargo(d){return 'https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent('Hola, soy '+d.nombre+' de '+d.negocio+'. Quiero una app para: '+d.proceso+'. Hoy lo hago así: '+d.hoy);}
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const d=Object.fromEntries(new FormData(form).entries());
+  const falta=['nombre','negocio','telefono','hoy'].filter(k=>!String(d[k]||'').trim());
+  if(falta.length||!form.acepto.checked){estado.className='estado-form mal';estado.textContent=falta.length?'Falta algún dato: nombre, negocio, teléfono y cómo lo haces hoy.':'Marca la casilla de privacidad para poder enviarlo.';const p=form.querySelector('[name="'+(falta[0]||'acepto')+'"]');if(p)p.focus();return;}
+  if(!CONFIG.webhook){estado.className='estado-form';estado.innerHTML='<a href="'+esc(waEncargo(d))+'" target="_blank" rel="noopener">Enviarlo por WhatsApp</a>';return;}
+  const btn=form.querySelector('button[type=submit]');btn.disabled=true;estado.className='estado-form';estado.textContent='Enviando…';
+  try{
+    const fd=new FormData();fd.append('brief',textoEncargo(d));fd.append('tipo','app');fd.append('pagina',location.href.split('?')[0]);fd.append('origen','apps');fd.append('plan',d.paquete||'');fd.append('anuncio',Object.entries(utm).map(([k,v])=>k+'='+v).join(' '));fd.append('lanzamiento',LANZA_ON?'sí':'no');
+    const r=await fetch(CONFIG.webhook,{method:'POST',body:fd});
+    if(!r.ok)throw new Error(r.status);
+    estado.className='estado-form ok';estado.textContent='¡Recibido! Te escribimos en un día laborable.';form.reset();track('form_ok',{proceso:d.proceso});
+  }catch(err){
+    estado.className='estado-form mal';estado.innerHTML='No se ha podido enviar. <a href="'+esc(waEncargo(d))+'" target="_blank" rel="noopener">Envíalo por WhatsApp</a> y lo vemos igual.';track('form_error');
+  }finally{btn.disabled=false;}
+});
+
+// ============ Arranque ============
+pintarChips();setSec(E.sec,false);
+}
+</script>
+<script src="https://miagente360.es/chat.js" defer></script>
+</body>
+</html>

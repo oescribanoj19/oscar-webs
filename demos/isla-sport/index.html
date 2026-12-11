@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8D96RDQWXB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-8D96RDQWXB');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isla Sport · Estudio de entrenamiento personal en Plasencia</title>
+<meta name="description" content="Estudio de entrenamiento personal de 400 m² en Plasencia: plan individual, readaptación de lesiones, running y trail, opositores y ciclo indoor.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#E9E7E3">
+<style>
+/* VOICE: estudio de entrenamiento de alto nivel; calma, aire y confianza, nada de gimnasio de barrio.
+   IDEA: la portada es una pared de hormigón con «ISLA SPORT» recortado; al bajar, las letras se abren y entras en la sala.
+   PICTURE: las fotos reales del centro a sangre, con profundidad, y un selector «Tu plan en 30 segundos» que responde al tocar.
+   COLOUR/TYPE: hormigón claro, blanco tiza, grafito y acero; el rojo Isla solo en acentos. Archivo Expanded fina y Schibsted Grotesk.
+   LAYOUT: portada con zoom, frase que se ilumina al leer, centro fijo con fotos que cambian, plan interactivo, Teo, precios, contacto. */
+@font-face{font-family:"Archivo";src:url(media/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Schibsted";src:url(media/fonts/schibsted.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{color-scheme:light;--hormigon:#E9E7E3;--tiza:#FAFAF8;--grafito:#1E1F22;--grafito2:#2A2C30;--acero:#8A9099;--acero2:#5B6068;--rojo:#E0284A;--linea:rgba(30,31,34,.14);--curva:cubic-bezier(.7,0,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--hormigon);color:var(--grafito);font:17px/1.6 "Schibsted",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--rojo);outline-offset:3px}
+.display{font-family:"Archivo","Arial",sans-serif;font-stretch:125%;font-weight:300;letter-spacing:-.025em;line-height:.98;margin:0;text-wrap:balance}
+.wrap{width:min(1280px,100% - 2*max(5vw,20px));margin-inline:auto}
+p{margin:0 0 1em;max-width:60ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;background:var(--grafito);color:var(--tiza);text-decoration:none;font-weight:600;font-size:16px;border:0;cursor:pointer;white-space:nowrap;transition:background .3s,color .3s,transform .3s}
+.btn:hover{background:var(--rojo)}
+.btn.claro{background:var(--tiza);color:var(--grafito)}
+.btn.claro:hover{background:var(--rojo);color:#fff}
+.btn.linea{background:transparent;border:1.5px solid currentColor;color:inherit}
+.btn.linea:hover{background:rgba(127,127,127,.16)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+
+/* cabecera */
+.cab{position:fixed;inset:0 0 auto;z-index:40;transition:background .4s,box-shadow .4s}
+.cab.solida{background:rgba(250,250,248,.86);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--linea)}
+.demo{background:var(--grafito);color:#C7C9CE;font-size:13px;text-align:center;padding:6px 16px}
+.demo b{color:#fff;font-weight:600}
+.cab-in{display:flex;align-items:center;gap:28px;min-height:64px}
+.cab-in img{height:38px;width:auto}
+.cab nav{display:flex;gap:4px;margin-left:auto}
+.cab nav a{text-decoration:none;font-size:15px;padding:8px 12px;border-radius:999px;color:var(--acero2);transition:color .2s}
+.cab nav a:hover{color:var(--grafito)}
+.cab .btn{min-height:42px;padding:0 20px;font-size:15px}
+
+/* portada */
+.hero{position:relative;height:300vh;background:var(--hormigon)}
+.hero-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.hero-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 60%}
+.hero-velo{position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,21,24,.78) 0%,rgba(20,21,24,.25) 55%,rgba(20,21,24,.15) 100%)}
+.hero-mask{position:absolute;inset:0;width:100%;height:100%;display:none;will-change:transform}
+.js .hero-mask{display:block}
+.js .hero-titular,.js .hero-velo{opacity:0}
+.hero-mask text{font-family:"Archivo","Arial Black",sans-serif;font-stretch:125%;font-weight:800}
+.hero-pie{position:absolute;left:0;right:0;bottom:clamp(24px,5vh,48px);display:none}
+.js .hero-pie{display:block}
+.hero-pie .wrap{display:flex;justify-content:space-between;align-items:end;gap:20px;font-size:15px;color:var(--acero2)}
+.hero-pie .baja{display:flex;align-items:center;gap:10px}
+.hero-pie .baja i{width:1px;height:38px;background:var(--grafito);display:block;transform-origin:top;animation:linea 2s var(--curva) infinite}
+@keyframes linea{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.hero-titular{position:absolute;left:0;right:0;bottom:clamp(40px,9vh,96px);color:var(--tiza)}
+.hero-titular h1{font-size:clamp(44px,7.6vw,118px);max-width:12ch;margin-bottom:22px}
+.hero-titular p{font-size:clamp(17px,1.5vw,20px);color:rgba(250,250,248,.85);margin-bottom:28px}
+
+/* frase que se ilumina */
+.frase{padding:clamp(110px,16vw,220px) 0}
+.frase p{font-family:"Archivo",sans-serif;font-stretch:112%;font-weight:300;font-size:clamp(28px,3.9vw,58px);line-height:1.18;letter-spacing:-.02em;max-width:22ch;margin:0}
+.frase .w{transition:opacity .25s;opacity:.16}
+.frase .w.on{opacity:1}
+.frase .firma{margin-top:36px;font-size:15px;color:var(--acero2);max-width:60ch;font-family:"Schibsted",sans-serif;letter-spacing:0;line-height:1.5}
+
+/* centro fijo */
+.centro{position:relative;height:320vh;background:var(--tiza)}
+.centro-pin{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,72px);align-items:center;width:min(1280px,100% - 2*max(5vw,20px));margin-inline:auto;padding-top:80px}
+.centro h2{font-size:clamp(40px,5.4vw,84px);margin-bottom:clamp(28px,4vh,48px)}
+.zonas{list-style:none;margin:0;padding:0}
+.zonas li{border-top:1px solid var(--linea);padding:18px 0;transition:color .4s}
+.zonas li:last-child{border-bottom:1px solid var(--linea)}
+.zonas li b{display:block;font-family:"Archivo",sans-serif;font-stretch:115%;font-weight:500;font-size:clamp(19px,1.6vw,23px);color:var(--acero);transition:color .4s}
+.zonas li span{display:block;color:var(--acero);font-size:15px;max-height:0;overflow:hidden;opacity:0;transition:max-height .6s var(--curva),opacity .4s}
+.zonas li.on b{color:var(--grafito)}
+.zonas li.on span{max-height:80px;opacity:1;color:var(--acero2)}
+.centro-fotos{position:relative;height:min(74vh,720px);border-radius:28px;overflow:hidden;background:var(--hormigon)}
+.centro-fotos figure{position:absolute;inset:0;margin:0;clip-path:inset(100% 0 0 0);transition:clip-path 1.1s var(--curva)}
+.centro-fotos figure.on,.centro-fotos figure.pasada{clip-path:inset(0 0 0 0)}
+.centro-fotos img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);transition:transform 1.6s var(--curva)}
+.centro-fotos figure.on img{transform:scale(1)}
+.centro-fotos figcaption{position:absolute;left:20px;bottom:18px;color:#fff;font-size:14px;background:rgba(30,31,34,.55);backdrop-filter:blur(8px);padding:6px 14px;border-radius:999px}
+
+/* banda con profundidad */
+.banda{position:relative;height:clamp(420px,80vh,760px);overflow:hidden;color:var(--tiza);display:flex;align-items:flex-end}
+.banda img{position:absolute;left:0;top:-15%;width:100%;height:130%;object-fit:cover;will-change:transform}
+.banda::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,21,24,.72),rgba(20,21,24,.05) 60%)}
+.banda .wrap{position:relative;z-index:1;padding-bottom:clamp(36px,7vh,80px)}
+.banda p{font-family:"Archivo",sans-serif;font-stretch:118%;font-weight:300;font-size:clamp(30px,4.4vw,66px);line-height:1.05;letter-spacing:-.02em;max-width:18ch;margin:0}
+
+/* plan interactivo */
+.plan{padding:clamp(90px,12vw,170px) 0;background:var(--hormigon)}
+.plan-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-bottom:34px}
+.plan h2{font-size:clamp(40px,5.4vw,84px)}
+.plan-cab p{color:var(--acero2);margin:0}
+.objetivos{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.objetivos button{min-height:48px;padding:0 20px;border-radius:999px;border:1.5px solid var(--linea);background:transparent;cursor:pointer;font-size:16px;transition:background .3s,color .3s,border-color .3s}
+.objetivos button:hover{border-color:var(--grafito)}
+.objetivos button[aria-pressed=true]{background:var(--grafito);color:var(--tiza);border-color:var(--grafito)}
+.resultado{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--tiza);border-radius:28px;overflow:hidden;min-height:440px}
+.res-foto{position:relative;overflow:hidden;min-height:300px}
+.res-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s,transform 1.2s var(--curva)}
+.res-foto img.fuera{opacity:0;transform:scale(1.08)}
+.res-txt{padding:clamp(26px,4vw,52px);display:flex;flex-direction:column}
+.res-k{font-size:14px;color:var(--acero2);margin:0 0 8px}
+.res-txt h3{font-size:clamp(30px,3.4vw,50px);margin-bottom:16px}
+.res-txt .desc{color:var(--acero2)}
+.res-como{list-style:none;padding:0;margin:4px 0 18px;display:grid;gap:8px}
+.res-como li{padding-left:22px;position:relative}
+.res-como li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:1.5px;background:var(--rojo)}
+.res-bono{font-size:15px;border-top:1px solid var(--linea);padding-top:16px;margin-top:auto;color:var(--acero2)}
+.res-bono b{color:var(--grafito)}
+.res-anim{transition:opacity .35s,transform .45s var(--curva)}
+.res-anim.fuera{opacity:0;transform:translateY(12px)}
+
+/* Teo */
+.teo{padding:clamp(80px,10vw,150px) 0;background:var(--hormigon);overflow:hidden}
+.teo-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,80px);align-items:center}
+.teo-foto{position:relative;background:var(--hormigon)}
+.teo-foto img{width:100%;mix-blend-mode:multiply;will-change:transform}
+.teo h2{font-size:clamp(56px,9vw,150px);margin-bottom:28px}
+.teo p{color:var(--acero2);font-size:18px}
+.teo .club{border-top:1px solid var(--linea);padding-top:20px;margin-top:26px;font-size:16px}
+
+/* precios */
+.precios{padding:clamp(90px,12vw,170px) 0;background:var(--tiza)}
+.precios-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.precios h2{font-size:clamp(40px,5.4vw,84px);margin-bottom:20px}
+.precios .intro{color:var(--acero2);margin-bottom:28px}
+.lista-bonos{list-style:none;padding:0;margin:0}
+.lista-bonos li{display:flex;justify-content:space-between;gap:12px;padding:15px 0;border-top:1px solid var(--linea);font-size:17px}
+.lista-bonos li:last-child{border-bottom:1px solid var(--linea)}
+.lista-bonos li span:last-child{color:var(--acero2);white-space:nowrap}
+.calc{background:var(--hormigon);border-radius:28px;padding:clamp(24px,3.5vw,44px)}
+.calc fieldset{border:0;padding:0;margin:0 0 22px}
+.calc legend{font-size:14px;color:var(--acero2);margin-bottom:10px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{min-height:46px;min-width:64px;padding:0 16px;display:flex;align-items:center;justify-content:center;border-radius:999px;border:1.5px solid var(--linea);cursor:pointer;transition:background .3s,color .3s,border-color .3s;font-size:15px}
+.seg input:checked+label{background:var(--grafito);color:var(--tiza);border-color:var(--grafito)}
+.seg input:focus-visible+label{outline:2px solid var(--rojo);outline-offset:2px}
+.calc-res{border-top:1px solid var(--linea);padding-top:22px;margin-top:6px}
+.calc-res .grande{font-family:"Archivo",sans-serif;font-stretch:125%;font-weight:300;font-size:clamp(56px,7vw,96px);line-height:1;white-space:nowrap;letter-spacing:-.03em}
+.calc-res .grande small{font-family:"Schibsted",sans-serif;font-size:17px;letter-spacing:0;color:var(--acero2);margin-left:8px}
+.calc-res p{margin:12px 0 0;color:var(--acero2)}
+.cond{list-style:none;padding:0;margin:22px 0 0;font-size:14px;color:var(--acero2);display:grid;gap:6px}
+
+/* contacto */
+.contacto{padding:clamp(90px,12vw,170px) 0;background:var(--grafito);color:var(--tiza)}
+.contacto-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,96px)}
+.contacto h2{font-size:clamp(40px,5.4vw,84px);margin-bottom:34px}
+form{display:grid;gap:14px}
+.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.campo label{display:block;font-size:14px;color:#B9BCC2;margin-bottom:6px}
+.campo input,.campo select,.campo textarea{width:100%;min-height:52px;padding:12px 16px;border-radius:14px;border:1px solid #3A3D42;background:var(--grafito2);color:var(--tiza);font-size:16px}
+.campo textarea{min-height:100px;resize:vertical}
+.campo input:focus,.campo select:focus,.campo textarea:focus{border-color:var(--tiza);outline:none}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#B9BCC2}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--rojo);flex:none}
+.error{color:#FF8FA3;font-size:14px;min-height:1em;margin:0}
+.ok{display:none;border:1px solid #3A3D42;border-radius:18px;padding:22px}
+.ok.si{display:block}
+.ok p{margin:8px 0 0;color:#B9BCC2}
+.datos dl{margin:0;display:grid;gap:22px}
+.datos dt{font-size:14px;color:#8E9198}
+.datos dd{margin:4px 0 0;font-size:19px}
+.datos dd a{text-underline-offset:4px;text-decoration-thickness:1px}
+
+footer{background:#151618;color:#8E9198;font-size:14px;padding:34px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px 40px}
+footer img{height:34px;width:auto}
+footer ul{list-style:none;margin:0;padding:0;display:flex;gap:18px}
+footer a{color:#C7C9CE}
+
+/* asistente */
+.asis{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:50;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.asis-btn{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 20px 0 16px;border-radius:999px;border:0;background:var(--grafito);color:var(--tiza);cursor:pointer;font-size:15px;box-shadow:0 14px 36px -12px rgba(0,0,0,.45)}
+.asis-btn i{width:9px;height:9px;border-radius:50%;background:var(--rojo);box-shadow:0 0 0 4px rgba(224,40,74,.25)}
+.asis-panel{width:min(320px,calc(100vw - 36px));background:var(--tiza);color:var(--grafito);border-radius:22px;padding:20px;box-shadow:0 26px 60px -18px rgba(0,0,0,.4)}
+.asis-panel[hidden]{display:none}
+.asis-panel p{font-size:15px;color:var(--acero2);margin:0 0 12px}
+.asis-panel a{display:flex;flex-direction:column;padding:13px 15px;border-radius:14px;text-decoration:none;border:1px solid var(--linea);margin-top:8px}
+.asis-panel a:first-of-type{background:var(--grafito);color:var(--tiza);border-color:var(--grafito)}
+.asis-panel a span{font-size:13px;opacity:.75}
+
+/* aparición al bajar */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--curva),transform .9s var(--curva)}
+.js .rv.in{opacity:1;transform:none}
+.js .mascara img{clip-path:inset(0 0 100% 0);transition:clip-path 1.2s var(--curva)}
+.js .mascara.in img{clip-path:inset(0 0 0 0)}
+
+@media(max-width:900px){
+  .cab nav{display:none}.cab .btn{margin-left:auto}
+  .hero{height:240vh}
+  .centro{height:auto;padding:90px 0}
+  .centro-pin{position:static;height:auto;display:block;padding-top:0}
+  .centro-fotos{height:auto;border-radius:0;background:none;overflow:visible;display:grid;gap:14px;margin-top:30px}
+  .centro-fotos figure{position:relative;clip-path:none;border-radius:20px;overflow:hidden;aspect-ratio:4/3}
+  .centro-fotos img{transform:none}
+  .zonas li span{max-height:none;opacity:1;color:var(--acero2)}
+  .zonas li b{color:var(--grafito)}
+  .resultado,.teo-grid,.precios-grid,.contacto-grid{grid-template-columns:minmax(0,1fr)}
+  .res-foto{min-height:240px}
+  .teo-foto{max-width:420px}
+}
+@media(max-width:560px){
+  .demo{font-size:12px}
+  .dos{grid-template-columns:minmax(0,1fr)}
+  .cab-in img{height:32px}
+  .asis-btn span{display:none}.asis-btn{padding:0 18px}
+  .hero-pie .wrap{padding-right:84px}.hero-pie .baja{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero{height:auto}.hero-pin{position:relative}.js .hero-mask,.js .hero-pie{display:none}.js .hero-titular,.js .hero-velo{opacity:1}
+  .centro{height:auto}.centro-pin{position:relative;height:auto;padding:90px 0}
+  .js .rv,.js .mascara img{opacity:1;transform:none;clip-path:none}
+  .hero-pie .baja i{animation:none}
+}
+</style>
+</head>
+<body>
+
+<header class="cab" id="cab">
+  <div class="demo"><b>Propuesta de web para Isla Sport</b>, preparada por mIAgente360. Es una demo: no es la web oficial y el formulario no envía nada.</div>
+  <div class="wrap cab-in">
+    <a href="#inicio" aria-label="Isla Sport, inicio"><img src="media/logo-oscuro.png" alt="Isla Sport" width="55" height="38"></a>
+    <nav aria-label="Secciones"><a href="#centro">El centro</a><a href="#plan">Tu plan</a><a href="#teo">Teo</a><a href="#precios">Precios</a><a href="#contacto">Contacto</a></nav>
+    <a class="btn" href="https://app.islasport.es">Reservar</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio" aria-label="Portada">
+  <div class="hero-pin">
+    <img class="hero-foto" id="h-foto" src="media/sala.jpg" alt="Sala de musculación de Isla Sport">
+    <div class="hero-velo" id="h-velo"></div>
+    <svg class="hero-mask" id="h-mask" aria-hidden="true">
+      <defs><mask id="corte" maskUnits="userSpaceOnUse"><rect id="m-fondo" width="100%" height="100%" fill="#fff"/><text id="t1" fill="#000" text-anchor="middle" lengthAdjust="spacingAndGlyphs">ISLA</text><text id="t2" fill="#000" text-anchor="middle" lengthAdjust="spacingAndGlyphs">SPORT</text></mask></defs>
+      <rect id="m-capa" width="100%" height="100%" fill="#E9E7E3" mask="url(#corte)"/>
+      <text id="t1m" visibility="hidden" text-anchor="middle" lengthAdjust="spacingAndGlyphs">ISLA</text>
+    </svg>
+    <div class="hero-pie" id="h-pie"><div class="wrap"><span>Estudio de entrenamiento personal en Plasencia</span><span class="baja">Baja para entrar <i></i></span></div></div>
+    <div class="hero-titular" id="h-tit">
+      <div class="wrap">
+        <h1 class="display">Cada sesión, preparada para ti.</h1>
+        <p>Un estudio de entrenamiento personal de 400 m² en Plasencia.</p>
+        <div class="ctas"><a class="btn claro" href="#contacto">Pide tu primera sesión</a><a class="btn linea" href="https://app.islasport.es"><span>Ya soy cliente: reservar</span></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="frase" aria-label="Qué es Isla Sport">
+  <div class="wrap">
+    <p id="frase">Isla Sport no es un gimnasio de cuota. Es un estudio de entrenamiento personal donde Teo prepara cada sesión según tu objetivo, tu punto de partida y el tiempo que tienes.</p>
+    <p class="firma rv">Entrenamiento individual, en pareja, en grupo reducido o en tu casa.</p>
+  </div>
+</section>
+
+<section class="centro" id="centro">
+  <div class="centro-pin" id="c-pin">
+    <div>
+      <h2 class="display">400 m² pensados para entrenar</h2>
+      <ul class="zonas" id="zonas">
+        <li class="on"><div><b>Musculación y cardio</b><span>Máquinas, peso libre y cardio para tu plan de fuerza.</span></div></li>
+        <li><div><b>Zona funcional</b><span>Espacio abierto para circuitos, movilidad y readaptación.</span></div></li>
+        <li><div><b>Sala de ciclo indoor</b><span>Una sala solo para el ciclo, también para grupos cerrados.</span></div></li>
+      </ul>
+    </div>
+    <div class="centro-fotos" id="c-fotos">
+      <figure class="on"><img src="media/sala.jpg" alt="Sala de musculación y cardio" loading="lazy"><figcaption>Musculación y cardio</figcaption></figure>
+      <figure><img src="media/funcional.jpg" alt="Zona funcional" loading="lazy"><figcaption>Zona funcional</figcaption></figure>
+      <figure><img src="media/ciclo.jpg" alt="Sala de ciclo indoor" loading="lazy"><figcaption>Sala de ciclo indoor</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="banda" aria-label="Formas de entrenar">
+  <img src="media/funcional.jpg" alt="" data-speed="0.18" loading="lazy">
+  <div class="wrap"><p class="rv">Un plan para ti, con alguien que sabe tu nombre.</p></div>
+</section>
+
+<section class="plan" id="plan">
+  <div class="wrap">
+    <div class="plan-cab">
+      <h2 class="display rv">Tu plan en 30 segundos</h2>
+      <p class="rv">Toca lo que quieres conseguir.</p>
+    </div>
+    <div class="objetivos" id="objetivos" role="group" aria-label="Tu objetivo"></div>
+    <div class="resultado" aria-live="polite">
+      <div class="res-foto"><img id="r-img" src="media/sala.jpg" alt=""></div>
+      <div class="res-txt res-anim" id="r-txt">
+        <p class="res-k">Lo tuyo es</p>
+        <h3 class="display" id="r-serv">Entrenamiento personal</h3>
+        <p class="desc" id="r-desc"></p>
+        <ul class="res-como" id="r-como"></ul>
+        <p class="res-bono" id="r-bono"></p>
+        <div class="ctas"><a class="btn" href="#contacto" id="r-cta">Pedir mi primera sesión</a><a class="btn linea" href="https://demos.miagente360.es/agente/?c=isla-sport"><span>Preguntar al asistente</span></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="teo" id="teo">
+  <div class="wrap teo-grid">
+    <div class="teo-foto mascara"><img src="media/teo.jpg" alt="Teo Clemente, entrenador de Isla Sport" data-speed="-0.06"></div>
+    <div>
+      <h2 class="display rv">Teo<br>Clemente</h2>
+      <p class="rv">Detrás de Isla Sport está Teo. Antes de la primera sesión quiere saber qué buscas, de dónde partes y cuánto tiempo tienes, y con eso prepara tu plan.</p>
+      <p class="rv">Si vienes de una lesión, se coordina con tu médico o tu fisio. Si preparas una carrera o una oposición, el plan va hacia esa fecha.</p>
+      <p class="club rv"><b>Team Isla Sport</b> es el club de running y trail del centro. <a href="https://www.instagram.com/teamislasport/">Síguelo en Instagram</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="precios" id="precios">
+  <div class="wrap precios-grid">
+    <div>
+      <h2 class="display rv">Desde 12&nbsp;€ la sesión</h2>
+      <p class="intro rv">Bonos mensuales. Con pago trimestral, un 10 % menos; con semestral, un 15 %.</p>
+      <ul class="lista-bonos rv" id="lista-bonos"></ul>
+      <ul class="cond">
+        <li>El bono dura un mes y las sesiones no pasan al siguiente.</li>
+        <li>Cancela con 24 horas de antelación o la sesión se descuenta.</li>
+        <li>Todos los bonos se pagan por adelantado. Ciclo indoor, grupos y domicilio: pregunta el precio.</li>
+      </ul>
+    </div>
+    <form class="calc rv" id="calc" onsubmit="return false" aria-label="Calcula tu bono">
+      <fieldset><legend>Sesiones al mes</legend><div class="seg" id="seg-ses"></div></fieldset>
+      <fieldset><legend>Forma de pago</legend><div class="seg">
+        <input type="radio" name="pago" id="p-m" value="1" checked><label for="p-m">Mensual</label>
+        <input type="radio" name="pago" id="p-t" value="3"><label for="p-t">Trimestral, −10 %</label>
+        <input type="radio" name="pago" id="p-s" value="6"><label for="p-s">Semestral, −15 %</label>
+      </div></fieldset>
+      <div class="calc-res" aria-live="polite">
+        <div class="grande"><span id="c-ses">15 €</span><small>la sesión</small></div>
+        <p id="c-det">120 € al mes.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="contacto" id="contacto">
+  <div class="wrap contacto-grid">
+    <div>
+      <h2 class="display rv">Tu primera sesión empieza aquí.</h2>
+      <form id="form" novalidate>
+        <div class="dos">
+          <div class="campo"><label for="f-nombre">Nombre</label><input id="f-nombre" autocomplete="given-name"></div>
+          <div class="campo"><label for="f-tel">Teléfono</label><input id="f-tel" type="tel" autocomplete="tel" inputmode="tel"></div>
+        </div>
+        <div class="dos">
+          <div class="campo"><label for="f-obj">Qué quieres conseguir</label><select id="f-obj"></select></div>
+          <div class="campo"><label for="f-modo">Cómo prefieres entrenar</label><select id="f-modo"><option>Solo</option><option>En pareja</option><option>En grupo reducido</option><option>En mi casa</option><option>Aún no lo sé</option></select></div>
+        </div>
+        <div class="campo"><label for="f-msg">Algo más (opcional)</label><textarea id="f-msg" placeholder="Días que te vienen bien, una lesión, la fecha de tu carrera…"></textarea></div>
+        <label class="check"><input type="checkbox" id="f-priv"><span>Acepto que Isla Sport use estos datos para contestarme.</span></label>
+        <div><button class="btn claro" type="submit">Enviar a Teo</button></div>
+        <p class="error" id="f-error" role="alert"></p>
+      </form>
+      <div class="ok" id="ok" role="status" tabindex="-1"><b id="ok-t">Recibido.</b><p>En la web real, Teo recibiría tu mensaje al momento y te escribiría para cuadrar tu primera sesión. En esta demo no se ha enviado nada.</p></div>
+    </div>
+    <div class="datos">
+      <dl>
+        <div><dt>Dónde</dt><dd>Calle Santa Elena, 27<br>10600 Plasencia (Cáceres)<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Isla%20Sport%20Calle%20Santa%20Elena%2027%20Plasencia">Cómo llegar</a></dd></div>
+        <div><dt>Teléfono</dt><dd><a href="tel:+34675975261">675 97 52 61</a></dd></div>
+        <div><dt>Reservas</dt><dd><a href="https://app.islasport.es">app.islasport.es</a></dd></div>
+        <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/isla.sport.personal.trainer/">@isla.sport.personal.trainer</a></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="media/logo-claro.png" alt="Isla Sport" width="49" height="34">
+    <span>Colaboran: Joma Plasencia, Nurturex, Clínica Podológica Juan José Fuentes y JF Equipaciones.</span>
+    <ul><li><a href="#">Aviso legal</a></li><li><a href="#">Privacidad</a></li><li><a href="#">Cookies</a></li></ul>
+  </div>
+</footer>
+
+<div class="asis">
+  <div class="asis-panel" id="asis-panel" hidden>
+    <p>Pregunta por precios, bonos o cómo empezar. Te contesta al momento.</p>
+    <a href="https://demos.miagente360.es/agente/?c=isla-sport"><b>Asistente de Isla Sport</b><span>Responde a cualquier hora</span></a>
+    <a href="tel:+34675975261"><b>Llamar</b><span>675 97 52 61</span></a>
+  </div>
+  <button class="asis-btn" id="asis-btn" type="button" aria-expanded="false" aria-controls="asis-panel"><i></i><span>Pregunta lo que quieras</span></button>
+</div>
+
+<script src="media/lenis.min.js"></script>
+<script>
+{
+  document.documentElement.classList.add('js');
+  const $=id=>document.getElementById(id);
+  const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+  const tramo=(p,a,b)=>clamp((p-a)/(b-a));
+
+  /* objetivos del plan */
+  const OBJ=[
+    {k:'Ganar fuerza',serv:'Entrenamiento personal',img:'media/sala.jpg',desc:'Un plan de fuerza hecho para tu punto de partida, con Teo a tu lado en cada sesión.',como:['Individual, en pareja o en grupo reducido','En la sala de musculación y la zona funcional']},
+    {k:'Volver de una lesión',serv:'Readaptación de lesiones',img:'media/funcional.jpg',desc:'Recuperación física después de una lesión, en coordinación con tu médico o tu fisioterapeuta.',como:['Teo valora tu caso en la primera sesión','A tu ritmo, en la zona funcional']},
+    {k:'Preparar una carrera',serv:'Running y trail',img:'media/funcional.jpg',desc:'Planificación hacia tu carrera para mejorar tu marca en asfalto o en montaña.',como:['Fuerza y técnica en el centro','Y Team Isla Sport, el club del centro, para entrenar acompañado']},
+    {k:'Aprobar la prueba física',serv:'Preparación para opositores',img:'media/sala.jpg',desc:'Preparación física específica para las pruebas de policía, bomberos, guardia civil y bombero forestal.',como:['Un plan hacia la fecha de tu prueba','Individual o en grupo reducido']},
+    {k:'Perder peso',serv:'Entrenamiento personal y circuitos',img:'media/funcional.jpg',desc:'Sesiones personalizadas y circuitos funcionales de alta intensidad, con un plan que se ajusta a ti.',como:['Entrenamiento personal para tu plan','Circuitos funcionales en grupo para sumar']},
+    {k:'Entrenar en grupo',serv:'Ciclo indoor y circuitos',img:'media/ciclo.jpg',desc:'Una sala exclusiva de ciclo indoor y circuitos funcionales en grupo, también para grupos cerrados de amigos o de empresa.',como:['Sala de ciclo indoor','Circuitos funcionales de alta intensidad'],grupo:true}
+  ];
+  const BONO_TXT='Para empezar: <b>bono de 8 sesiones al mes</b>, dos a la semana. 120 €, 15 € la sesión. Teo lo ajusta contigo.';
+  $('objetivos').innerHTML=OBJ.map((o,i)=>`<button type="button" aria-pressed="${i===0}" data-i="${i}">${o.k}</button>`).join('');
+  $('f-obj').innerHTML=OBJ.map(o=>`<option>${o.k}</option>`).join('')+'<option>Otra cosa</option>';
+  let actual=-1;
+  const pintarPlan=(i,anim)=>{
+    if(i===actual) return; actual=i; const o=OBJ[i];
+    document.querySelectorAll('#objetivos button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===i)));
+    const poner=()=>{
+      $('r-serv').textContent=o.serv; $('r-desc').textContent=o.desc;
+      $('r-como').innerHTML=o.como.map(c=>`<li>${c}</li>`).join('');
+      $('r-bono').innerHTML=o.grupo?'El precio de los grupos y del ciclo indoor te lo confirma Teo.':BONO_TXT;
+      $('r-txt').classList.remove('fuera');
+    };
+    const img=$('r-img');
+    if(anim&&!quieto){
+      $('r-txt').classList.add('fuera'); img.classList.add('fuera');
+      setTimeout(()=>{poner(); if(img.getAttribute('src')!==o.img) img.src=o.img; img.alt=o.serv; requestAnimationFrame(()=>img.classList.remove('fuera'));},320);
+    } else { poner(); img.src=o.img; img.alt=o.serv; }
+  };
+  $('objetivos').addEventListener('click',e=>{const b=e.target.closest('button'); if(b) pintarPlan(+b.dataset.i,true)});
+  $('r-cta').addEventListener('click',()=>{ $('f-obj').selectedIndex=actual; });
+  pintarPlan(0,false);
+
+  /* precios */
+  const BONOS=[[8,120],[12,168],[16,208],[20,240]];
+  const r2=v=>Math.round(v*100)/100;
+  const eur=v=>{v=r2(v);return (Number.isInteger(v)?String(v):v.toFixed(2).replace('.',',')).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' €'};
+  $('lista-bonos').innerHTML=BONOS.map(([n,p])=>`<li><span>Bono de ${n} sesiones</span><span>${eur(p)}, ${eur(p/n)} la sesión</span></li>`).join('')+'<li><span>Sesión suelta</span><span>16 €</span></li>';
+  $('seg-ses').innerHTML=BONOS.map(([n],i)=>`<input type="radio" name="ses" id="s${n}" value="${n}"${i===0?' checked':''}><label for="s${n}">${n}</label>`).join('');
+  const calc=()=>{
+    const f=$('calc'); const n=+f.querySelector('[name=ses]:checked').value; const m=+f.querySelector('[name=pago]:checked').value;
+    const dto=m===3?.1:m===6?.15:0; const alMes=r2(BONOS.find(b=>b[0]===n)[1]*(1-dto));
+    $('c-ses').textContent=eur(alMes/n);
+    $('c-det').textContent=m===1?`${eur(alMes)} al mes.`:`${eur(alMes)} al mes. Pagas ${eur(alMes*m)} por adelantado.`;
+  };
+  $('calc').addEventListener('change',calc); calc();
+
+  /* formulario */
+  $('form').addEventListener('submit',e=>{
+    e.preventDefault();
+    const nombre=$('f-nombre').value.trim(), tel=$('f-tel').value.replace(/\s/g,'');
+    let err='';
+    if(!nombre) err='Escribe tu nombre.'; else if(!/^\+?\d{9,13}$/.test(tel)) err='Escribe un teléfono de 9 cifras para que Teo pueda contestarte.'; else if(!$('f-priv').checked) err='Marca la casilla de privacidad para enviarlo.';
+    $('f-error').textContent=err; if(err) return;
+    $('ok-t').textContent=`Recibido, ${nombre}.`; $('form').style.display='none'; const ok=$('ok'); ok.classList.add('si'); ok.focus();
+  });
+
+  /* asistente */
+  $('asis-btn').addEventListener('click',()=>{const p=$('asis-panel');const abrir=p.hidden;p.hidden=!abrir;$('asis-btn').setAttribute('aria-expanded',String(abrir))});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('asis-panel').hidden){$('asis-panel').hidden=true;$('asis-btn').setAttribute('aria-expanded','false')}});
+
+  /* frase palabra a palabra */
+  const frase=$('frase');
+  const palabras=frase.textContent.trim().split(/\s+/);
+  frase.innerHTML=palabras.map(w=>`<span class="w">${w}</span> `).join('');
+  const ws=[...frase.querySelectorAll('.w')];
+  if(quieto) ws.forEach(w=>w.classList.add('on'));
+
+  /* aparición */
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18});
+  document.querySelectorAll('.rv,.mascara').forEach(el=>io.observe(el));
+
+  /* portada: letras que se abren */
+  const svg=$('h-mask'), t1=$('t1'), t2=$('t2'), fondo=$('m-fondo'), capa=$('m-capa');
+  const hero=document.querySelector('.hero');
+  let origen=[0,0];
+  const montar=()=>{
+    const W=innerWidth, H=document.querySelector('.hero-pin').clientHeight;
+    svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+    [fondo,capa].forEach(r=>{r.setAttribute('width',W);r.setAttribute('height',H)});
+    const vertical=W<H;
+    const ancho=W*(vertical?.86:.84);
+    const fs=vertical?Math.min(W*.36,H*.2):Math.min(H*.34,W*.2);
+    const y1=H*(vertical?.45:.47)-fs*.1;
+    const t1m=$('t1m');
+    [[t1,y1],[t1m,y1],[t2,y1+fs*.9]].forEach(([t,y])=>{t.setAttribute('x',W/2);t.setAttribute('y',y);t.setAttribute('font-size',fs);t.setAttribute('textLength',ancho)});
+    origen=[W/2-ancho/2+ancho*.06,y1-fs*.36];
+    try{const b=t1m.getExtentOfChar(0);if(b&&b.width>0)origen=[b.x+b.width/2,y1-fs*.36];}catch(e){}
+    svg.style.transformOrigin=`${origen[0]}px ${origen[1]}px`;
+  };
+
+  /* centro fijo */
+  const cPin=document.querySelector('.centro'), figs=[...document.querySelectorAll('#c-fotos figure')], zonas=[...document.querySelectorAll('#zonas li')];
+  let zonaAct=0;
+  const banda=document.querySelector('.banda img'), teoImg=document.querySelector('.teo-foto img');
+  const cab=$('cab');
+
+  const tick=()=>{
+    const vh=innerHeight;
+    cab.classList.toggle('solida',scrollY>40);
+    if(!quieto){
+      const r=hero.getBoundingClientRect(); const p=clamp(-r.top/(r.height-vh));
+      const s=1+Math.pow(tramo(p,0,.62),2.4)*70;
+      svg.style.transform=`scale(${s})`; svg.style.opacity=p>.6?0:1;
+      $('h-foto').style.transform=`scale(${1.18-.18*tramo(p,0,.8)})`;
+      $('h-velo').style.opacity=tramo(p,.5,.8);
+      $('h-pie').style.opacity=1-tramo(p,0,.12);
+      const t=tramo(p,.62,.88); const tit=$('h-tit'); tit.style.opacity=t; tit.style.transform=`translateY(${(1-t)*40}px)`; tit.style.pointerEvents=t>.5?'auto':'none';
+      // frase
+      const fr=frase.getBoundingClientRect(); const fp=tramo(vh*.85-fr.top,0,fr.height+vh*.25);
+      const on=Math.round(fp*ws.length); ws.forEach((w,i)=>w.classList.toggle('on',i<on));
+      // centro
+      if(innerWidth>900){
+        const cr=cPin.getBoundingClientRect(); const cp=clamp(-cr.top/(cr.height-vh));
+        const z=Math.min(2,Math.floor(cp*3));
+        if(z!==zonaAct){zonaAct=z;figs.forEach((f,i)=>{f.classList.toggle('on',i===z);f.classList.toggle('pasada',i<z)});zonas.forEach((l,i)=>l.classList.toggle('on',i===z));}
+      }
+      // profundidad
+      [banda,teoImg].forEach(el=>{if(!el)return;const b=el.parentElement.getBoundingClientRect();if(b.bottom<0||b.top>vh)return;const sp=+el.dataset.speed;el.style.transform=`translateY(${(b.top+b.height/2-vh/2)*sp}px)`});
+    }
+  };
+
+  const iniciar=()=>{ montar(); tick(); };
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(iniciar);
+  addEventListener('resize',()=>{montar();tick()});
+
+  if(!quieto&&window.Lenis){
+    const lenis=new Lenis({lerp:.1,smoothWheel:true});
+    lenis.on('scroll',tick);
+    const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)}; requestAnimationFrame(raf);
+    document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length>1&&document.querySelector(id)){e.preventDefault();lenis.scrollTo(id,{offset:-70})}}));
+  }
+  addEventListener('scroll',tick,{passive:true});
+  if(quieto){ document.querySelectorAll('.zonas li').forEach(l=>l.classList.add('on')); }
+}
+</script>
+</body>
+</html>

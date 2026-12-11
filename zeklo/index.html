@@ -1,0 +1,1146 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google tag (gtag.js): zeklo.es G-FYTVRLB5VW; clubes.miagente360.es G-0PFRE6YHNZ -->
+<script>
+(function(){var id=location.hostname.indexOf('clubes.')===0?'G-0PFRE6YHNZ':'G-FYTVRLB5VW';var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config',id);})();
+</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Zeklo — Tu club, en orden. Socios, cuotas, equipación, calendario, avisos y liga interna en un solo lugar, para clubes, academias, escuelas, peñas, asociaciones y federaciones." />
+<link rel="icon" href="data:," />
+<title>Zeklo — Tu club, en orden</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  button, [role="button"], a.btn, .demo-tab, .club-switch button { min-height: 2.75rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+</style>
+<style>
+:root{
+  --teal-950:#06231f;
+  --teal-900:#08332d;
+  --teal-800:#0b453e;
+  --teal-700:#0f5a50;
+  --teal-600:#147065;
+  --lime:#c8f542;
+  --lime-strong:#b8e62e;
+  --lime-soft:#eefbc0;
+  --ink:#0a0f0e;
+  --ink-2:#2a3431;
+  --paper:#ffffff;
+  --paper-soft:#f2f7f4;
+  --paper-teal:#e8f2ed;
+  --line:#d9e6df;
+  --muted:#5a6b66;
+  --radius:20px;
+  --font-display:"Poppins", system-ui, -apple-system, Segoe UI, sans-serif;
+  --font-body:"Inter", system-ui, -apple-system, Segoe UI, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#071a17;
+    --paper-soft:#0a2420;
+    --paper-teal:#0d2f2a;
+    --ink:#f2f7f3;
+    --ink-2:#d6e2dc;
+    --muted:#9db3ab;
+    --line:#1e3f38;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none !important; animation:none !important} }
+body{margin:0;font-family:var(--font-body);background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+@media(max-width:560px){.wrap{width:calc(100% - 32px)}}
+
+/* ---------- header ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb, var(--paper) 92%, transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.mark{width:40px;height:40px;border-radius:11px;background:var(--teal-900);display:grid;place-items:center;flex:none}
+.mark svg{width:22px;height:22px}
+.word{font-family:var(--font-display);font-weight:700;font-size:1.55rem;letter-spacing:-.04em;line-height:1;color:var(--ink)}
+.nav{display:flex;align-items:center;gap:4px}
+.nav a{text-decoration:none;font-size:.92rem;font-weight:500;color:var(--ink-2);padding:10px 12px;border-radius:999px}
+.nav a:hover{background:var(--paper-soft)}
+.nav .btn{margin-left:8px}
+.nav a.btn-teal{color:#fff}
+.nav a.btn-teal:hover{background:var(--teal-700);color:#fff}
+@media(max-width:820px){.nav a:not(.btn){display:none}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-family:var(--font-display);font-weight:600;font-size:.95rem;padding:12px 20px;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:transform .15s ease, background .15s ease;white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn-lime{background:var(--lime);color:#0a1f1b}
+.btn-lime:hover{background:var(--lime-strong)}
+.btn-teal{background:var(--teal-900);color:#fff}
+.btn-teal:hover{background:var(--teal-800)}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.btn-ghost:hover{border-color:#fff}
+.btn-outline{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-outline:hover{background:var(--paper-soft)}
+
+/* ---------- hero ---------- */
+.hero{background:var(--teal-950);color:#eef6f1;overflow:hidden;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:64px 0 72px}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;padding:44px 0 56px;gap:40px}}
+.hero h1{font-family:var(--font-display);font-weight:800;font-size:clamp(2.6rem,6vw,4.4rem);line-height:.98;letter-spacing:-.03em;margin:18px 0 20px;color:#fff}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero-lead{font-size:1.13rem;line-height:1.65;color:#c9ddd4;max-width:34rem;margin:0 0 14px}
+.hero-lead strong{color:#fff;font-weight:600}
+.hero-sub{font-size:.98rem;color:#9fc0b2;max-width:32rem;margin:0 0 28px}
+.hero-es{font-size:1rem;font-weight:500;color:#e7f2ec;max-width:32rem;margin:0 0 12px}
+.hero-es strong{color:var(--lime);font-weight:700}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero-note{margin-top:18px;font-size:.88rem;color:#8fb3a4;display:flex;align-items:flex-start;gap:8px}
+.hero-note::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime);flex:none;margin-top:7px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(200,245,66,.12);border:1px solid rgba(200,245,66,.35);color:var(--lime);font-family:var(--font-display);font-weight:600;font-size:.82rem;padding:7px 13px;border-radius:999px}
+
+/* phone mock */
+.phone-stage{display:flex;justify-content:center}
+.phone{width:min(340px,88vw);background:#0a0f0e;border:1px solid rgba(255,255,255,.14);border-radius:38px;padding:10px;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.phone-screen{background:#f6f8f6;border-radius:30px;overflow:hidden;color:#0a0f0e;min-height:560px;display:flex;flex-direction:column}
+.phone-top{background:var(--teal-900);color:#fff;padding:18px 18px 16px}
+.phone-top-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.phone-club{display:flex;align-items:center;gap:9px;font-family:var(--font-display);font-weight:600;font-size:.92rem}
+.phone-club-badge{width:30px;height:30px;border-radius:9px;background:var(--lime);color:var(--teal-950);display:grid;place-items:center;font-weight:800;font-size:.8rem;font-family:var(--font-display)}
+.phone-role{font-size:.68rem;font-weight:600;background:rgba(255,255,255,.16);padding:4px 8px;border-radius:999px;letter-spacing:.02em}
+.phone-hello{margin:14px 0 2px;font-family:var(--font-display);font-weight:700;font-size:1.15rem;line-height:1.25}
+.phone-date{font-size:.8rem;color:#b9d2c7;margin:0}
+.phone-body{padding:16px;display:flex;flex-direction:column;gap:12px;flex:1}
+.stat-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.stat{background:#fff;border:1px solid #e2ebe6;border-radius:14px;padding:10px 8px;text-align:center}
+.stat b{font-family:var(--font-display);font-size:1.05rem;display:block;line-height:1.1}
+.stat span{font-size:.68rem;color:#5a6b66;font-weight:500}
+.mini-card{background:#fff;border:1px solid #e2ebe6;border-radius:16px;padding:14px}
+.mini-card h4{margin:0 0 8px;font-family:var(--font-display);font-size:.82rem;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.mini-card h4 span{font-size:.7rem;color:#147065;font-weight:600}
+.notice{background:var(--lime-soft);border:1px solid #d9eda0;border-radius:16px;padding:13px 14px;font-size:.84rem;line-height:1.5}
+.notice b{font-family:var(--font-display);font-size:.8rem;display:block;margin-bottom:2px}
+.event-row{display:flex;gap:11px;align-items:flex-start;padding:9px 0;border-top:1px solid #eef2ef}
+.event-row:first-of-type{border-top:0;padding-top:2px}
+.event-date{flex:none;width:44px;text-align:center;background:var(--paper-teal);border-radius:10px;padding:6px 2px}
+.event-date b{font-family:var(--font-display);display:block;font-size:.95rem;line-height:1}
+.event-date span{font-size:.62rem;font-weight:600;color:#40665c;text-transform:uppercase}
+.event-row p{margin:0;font-size:.84rem;line-height:1.45}
+.event-row p b{font-family:var(--font-display);font-weight:600;font-size:.85rem;display:block}
+.event-row p span{color:#5a6b66;font-size:.78rem}
+.phone-nav{margin-top:auto;display:flex;justify-content:space-around;border-top:1px solid #e6ede9;padding:10px 6px 12px;background:#fff}
+.phone-nav span{font-size:.62rem;font-weight:600;color:#7a8a84;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px}
+.phone-nav span.on{color:var(--teal-800)}
+.phone-nav svg{width:19px;height:19px}
+
+/* strip */
+.strip{background:var(--lime);color:var(--teal-950)}
+.strip-in{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between;padding:18px 0}
+.strip strong{font-family:var(--font-display);font-weight:700;font-size:1.05rem}
+.strip ul{display:flex;flex-wrap:wrap;gap:6px 20px;list-style:none;margin:0;padding:0;font-size:.9rem;font-weight:500}
+.strip li{display:flex;align-items:center;gap:7px}
+.strip li::before{content:"";width:6px;height:6px;background:var(--teal-950);border-radius:50%;flex:none}
+
+/* sections */
+section.block{padding:72px 0}
+@media(max-width:640px){section.block{padding:52px 0}}
+.sec-head{max-width:42rem;margin-bottom:40px}
+.sec-head h2{font-family:var(--font-display);font-weight:700;font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.08;letter-spacing:-.02em;margin:0 0 12px}
+.sec-head p{margin:0;color:var(--muted);font-size:1.05rem}
+.sec-head p strong{color:var(--ink)}
+
+/* features — editorial rows, not a card grid */
+.feat-list{border-top:1px solid var(--line)}
+.feat{display:grid;grid-template-columns:52px 1fr 1.1fr;gap:20px;padding:28px 4px;border-bottom:1px solid var(--line);align-items:start}
+@media(max-width:760px){.feat{grid-template-columns:44px 1fr}.feat-desc{grid-column:2}}
+.feat-num{font-family:var(--font-display);font-weight:700;font-size:.9rem;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--teal-700);color:var(--teal-700);display:grid;place-items:center}
+@media (prefers-color-scheme: dark){.feat-num{border-color:var(--lime);color:var(--lime)}}
+.feat h3{font-family:var(--font-display);font-weight:600;font-size:1.3rem;margin:4px 0 0;display:flex;align-items:center;gap:10px}
+.feat h3 svg{width:22px;height:22px;color:var(--teal-700);flex:none}
+@media (prefers-color-scheme: dark){.feat h3 svg{color:var(--lime)}}
+.feat-desc{margin:0;color:var(--muted);font-size:.99rem;padding-top:5px}
+.feat-desc strong{color:var(--ink);font-weight:600}
+
+/* views */
+.views-sec{background:var(--paper-soft);border-block:1px solid var(--line)}
+.views-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:820px){.views-grid{grid-template-columns:1fr}}
+.view-panel{border-radius:24px;padding:30px 28px}
+.view-junta{background:var(--teal-900);color:#e7f2ec}
+.view-socio{background:var(--paper);border:1px solid var(--line)}
+.view-tag{display:inline-block;font-family:var(--font-display);font-weight:600;font-size:.78rem;padding:6px 12px;border-radius:999px;margin-bottom:16px}
+.view-junta .view-tag{background:var(--lime);color:var(--teal-950)}
+.view-socio .view-tag{background:var(--paper-teal);color:var(--teal-800)}
+@media (prefers-color-scheme: dark){.view-socio .view-tag{background:var(--teal-800);color:var(--lime)}}
+.view-panel h3{font-family:var(--font-display);font-size:1.45rem;font-weight:700;margin:0 0 8px;line-height:1.2}
+.view-junta h3{color:#fff}
+.view-panel>p{margin:0 0 18px;font-size:.97rem}
+.view-junta>p{color:#bcd4c9}
+.view-socio>p{color:var(--muted)}
+.view-panel ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px;font-size:.95rem}
+.view-panel li{display:flex;gap:10px;align-items:flex-start}
+.view-panel li svg{width:19px;height:19px;flex:none;margin-top:3px}
+.view-junta li svg{color:var(--lime)}
+.view-socio li svg{color:var(--teal-700)}
+@media (prefers-color-scheme: dark){.view-socio li svg{color:var(--lime)}}
+.views-note{margin:22px 0 0;text-align:center;color:var(--muted);font-size:.95rem}
+.views-note strong{color:var(--ink)}
+
+/* demo */
+.demo-sec{background:var(--ink);color:#eef3f0}
+@media (prefers-color-scheme: dark){.demo-sec{background:#04100e}}
+.demo-sec .sec-head p{color:#a9bcb3}
+.demo-sec .sec-head p strong{color:#fff}
+.example-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(200,245,66,.14);border:1px solid rgba(200,245,66,.4);color:var(--lime);border-radius:999px;padding:7px 14px;font-size:.83rem;font-weight:600;font-family:var(--font-display)}
+.demo-layout{display:grid;grid-template-columns:1fr 380px;gap:44px;align-items:start}
+@media(max-width:920px){.demo-layout{grid-template-columns:1fr;justify-items:center}.demo-copy{order:2;justify-self:stretch}}
+.club-switch{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.club-switch button{font-family:var(--font-display);font-weight:600;font-size:.88rem;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:transparent;color:#dbe8e1;cursor:pointer}
+.club-switch button[aria-pressed="true"]{background:var(--lime);color:var(--teal-950);border-color:var(--lime)}
+.club-meta{margin:0 0 20px;font-size:.92rem;line-height:1.55;color:#b9cec3;max-width:34rem}
+.club-meta strong{color:#fff;font-family:var(--font-display);font-weight:600}
+.demo-tabs{display:flex;flex-direction:column;gap:8px}
+@media(max-width:920px){.demo-tabs{display:grid;grid-template-columns:1fr 1fr}}
+.demo-tab{display:flex;align-items:center;gap:13px;text-align:left;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#e7f0ea;border-radius:16px;padding:14px 16px;cursor:pointer;font-family:var(--font-body)}
+.demo-tab svg{width:21px;height:21px;flex:none;color:#9fc0b2}
+.demo-tab b{font-family:var(--font-display);font-weight:600;font-size:.96rem;display:block;line-height:1.3}
+.demo-tab span{font-size:.8rem;color:#93aca0;display:block}
+.demo-tab[aria-selected="true"]{background:#fff;color:#0a0f0e;border-color:#fff}
+.demo-tab[aria-selected="true"] svg{color:var(--teal-700)}
+.demo-tab[aria-selected="true"] span{color:#5a6b66}
+.demo-phone .phone-screen{min-height:600px}
+.member-row{display:flex;align-items:center;gap:11px;padding:9px 0;border-top:1px solid #eef2ef}
+.member-row:first-of-type{border-top:0}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--teal-800);color:#fff;display:grid;place-items:center;font-family:var(--font-display);font-weight:600;font-size:.78rem;flex:none}
+.avatar.lime{background:var(--lime);color:var(--teal-950)}
+.avatar.light{background:#dcebe2;color:var(--teal-800)}
+.member-row p{margin:0;font-size:.84rem;line-height:1.4;flex:1}
+.member-row p b{font-family:var(--font-display);font-weight:600;display:block;font-size:.85rem}
+.member-row p span{color:#5a6b66;font-size:.76rem}
+.tag{font-size:.68rem;font-weight:700;padding:4px 9px;border-radius:999px;flex:none}
+.tag-paid{background:#e2f5cf;color:#3d6b12}
+.tag-pending{background:#fdeecd;color:#8a5b00}
+.tag-size{background:#eef2ef;color:#40665c}
+.kit-table{width:100%;border-collapse:collapse;font-size:.84rem}
+.kit-table th{font-family:var(--font-display);font-size:.72rem;text-align:left;color:#5a6b66;padding:6px 4px;border-bottom:1px solid #e2ebe6}
+.kit-table td{padding:8px 4px;border-bottom:1px solid #f0f4f1}
+.kit-table tr:last-child td{border-bottom:0;font-weight:600}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:10px;padding:8px 0 4px;text-align:center}
+.podium div{flex:1}
+.podium .bar{border-radius:10px 10px 0 0;margin-top:8px}
+.podium b{font-family:var(--font-display);font-size:.8rem;display:block;line-height:1.3}
+.podium span{font-size:.72rem;color:#5a6b66}
+.podium .p1 .bar{height:56px;background:var(--lime)}
+.podium .p2 .bar{height:38px;background:#cfe3d8}
+.podium .p3 .bar{height:28px;background:#e3eee8}
+.league-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #eef2ef;font-size:.84rem}
+.league-row:first-of-type{border-top:0}
+.league-pos{font-family:var(--font-display);font-weight:700;width:22px;text-align:center;color:var(--teal-700)}
+.league-row p{margin:0;flex:1}
+.league-row p b{font-family:var(--font-display);font-weight:600}
+.league-pts{font-family:var(--font-display);font-weight:700}
+
+/* por qué zeklo */
+.why-sec{background:var(--paper-soft);border-bottom:1px solid var(--line)}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:980px){.why-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.why-grid{grid-template-columns:1fr}}
+.why-card{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:26px 24px;display:flex;flex-direction:column}
+.why-icon{width:46px;height:46px;border-radius:14px;background:var(--teal-900);display:grid;place-items:center;margin-bottom:16px;flex:none}
+.why-icon svg{width:23px;height:23px;color:var(--lime)}
+.why-card h3{font-family:var(--font-display);font-weight:700;font-size:1.18rem;line-height:1.25;margin:0 0 8px}
+.why-card>p{margin:0 0 18px;font-size:.95rem;color:var(--muted)}
+.why-card>p strong{color:var(--ink);font-weight:600}
+.why-key{margin-top:auto;background:var(--lime-soft);border-radius:12px;padding:11px 13px;font-family:var(--font-display);font-weight:600;font-size:.9rem;line-height:1.45;color:#1d332b}
+.why-key span{background:var(--lime);color:#0a1f1b;padding:1px 6px;border-radius:5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+/* how it works */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:24px;overflow:hidden}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+.step{padding:26px 24px;border-right:1px solid var(--line);background:var(--paper)}
+.step:last-child{border-right:0}
+@media(max-width:900px){.step{border-bottom:1px solid var(--line)}}
+.step-num{font-family:var(--font-display);font-weight:800;font-size:2rem;color:var(--lime-strong);line-height:1;margin-bottom:12px}
+@media (prefers-color-scheme: dark){.step-num{color:var(--lime)}}
+.step h3{font-family:var(--font-display);font-weight:600;font-size:1.05rem;margin:0 0 7px}
+.step p{margin:0;font-size:.92rem;color:var(--muted)}
+.honest{margin-top:20px;display:flex;gap:16px;align-items:flex-start;background:var(--paper-teal);border-radius:20px;padding:22px 24px}
+.honest svg{width:26px;height:26px;flex:none;color:var(--teal-800);margin-top:2px}
+@media (prefers-color-scheme: dark){.honest svg{color:var(--lime)}}
+.honest p{margin:0;font-size:.97rem}
+.honest p strong{font-family:var(--font-display)}
+
+/* pricing */
+.pricing-sec{background:var(--paper-soft);border-block:1px solid var(--line)}
+.pricing-grid{display:grid;grid-template-columns:1fr 1.08fr 1fr;gap:20px;align-items:stretch}
+@media(max-width:900px){.pricing-grid{grid-template-columns:1fr}}
+.price-card{border-radius:24px;padding:30px 28px;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line)}
+.price-card--featured{background:var(--teal-900);color:#e7f2ec;border-color:var(--teal-900);box-shadow:0 18px 40px rgba(6,35,31,.18)}
+.price-card--premium{background:var(--paper);border:2px solid var(--teal-800)}
+@media (prefers-color-scheme: dark){.price-card--premium{border-color:var(--lime)}}
+.price-eyebrow{font-family:var(--font-display);font-weight:700;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;margin:0 0 10px;color:var(--teal-700)}
+.price-card--featured .price-eyebrow{color:var(--lime)}
+.price-card--premium .price-eyebrow{color:var(--teal-700)}
+@media (prefers-color-scheme: dark){.price-eyebrow,.price-card--premium .price-eyebrow{color:var(--lime)}}
+.price-amount{font-family:var(--font-display);font-weight:800;font-size:2.6rem;line-height:1;letter-spacing:-.03em;margin:0}
+.price-amount span{font-size:1rem;font-weight:600;letter-spacing:0}
+.price-card--featured .price-amount{color:#fff}
+.price-desc{margin:12px 0 20px;font-size:.95rem;color:var(--muted)}
+.price-card--featured .price-desc{color:#bcd4c9}
+.price-list{list-style:none;margin:0 0 26px;padding:0;display:flex;flex-direction:column;gap:11px;font-size:.95rem}
+.price-list li{display:flex;gap:10px;align-items:flex-start}
+.price-list li svg{width:19px;height:19px;flex:none;margin-top:3px;color:var(--teal-700)}
+@media (prefers-color-scheme: dark){.price-list li svg{color:var(--lime)}}
+.price-card--featured .price-list li svg{color:var(--lime)}
+.price-list li.muted{color:var(--muted)}
+.price-card--featured .price-list li.muted{color:#9fc0b2}
+.price-cta{margin-top:auto}
+.price-cta .btn{width:100%}
+.price-badge{display:inline-flex;align-self:flex-start;background:var(--lime);color:var(--teal-950);font-family:var(--font-display);font-weight:700;font-size:.75rem;padding:6px 11px;border-radius:999px;margin-bottom:16px}
+.pricing-note{margin:22px 0 0;text-align:center;color:var(--muted);font-size:.95rem;max-width:44rem;margin-inline:auto}
+.pricing-note strong{color:var(--ink)}
+.access-note{display:flex;gap:12px;align-items:flex-start;background:var(--paper-teal);border:1px solid var(--line);border-radius:16px;padding:16px 18px;font-size:.95rem;line-height:1.55;text-align:left}
+.access-note svg{width:22px;height:22px;flex:none;color:var(--teal-800);margin-top:2px}
+@media (prefers-color-scheme: dark){.access-note svg{color:var(--lime)}}
+.access-note p{margin:0}
+.access-note strong{font-family:var(--font-display);color:var(--ink)}
+.pricing-access-note{margin:0 0 22px}
+.pilot-access-note{margin:20px 0 0}
+
+/* piloto */
+.pilot-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:36px;align-items:start}
+@media(max-width:900px){.pilot-grid{grid-template-columns:1fr;gap:28px}}
+.pilot-copy h2{font-family:var(--font-display);font-weight:700;font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px}
+.pilot-copy p{margin:0 0 14px;color:var(--muted);font-size:1.02rem}
+.pilot-copy p strong{color:var(--ink)}
+.pilot-points{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.pilot-points li{display:flex;gap:11px;align-items:flex-start;font-size:.97rem}
+.pilot-points li svg{width:20px;height:20px;flex:none;margin-top:2px;color:var(--teal-700)}
+@media (prefers-color-scheme: dark){.pilot-points li svg{color:var(--lime)}}
+.pilot-dm{margin-top:22px;background:var(--paper-teal);border-radius:16px;padding:16px 18px;font-size:.95rem}
+.pilot-dm a{color:var(--teal-800);font-weight:700;text-decoration:none}
+@media (prefers-color-scheme: dark){.pilot-dm a{color:var(--lime)}}
+.pilot-dm a:hover{text-decoration:underline}
+.pilot-form-card{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:28px}
+@media (prefers-color-scheme: dark){.pilot-form-card{background:var(--paper-soft)}}
+.pilot-form-card h3{font-family:var(--font-display);font-weight:700;font-size:1.25rem;margin:0 0 6px}
+.pilot-form-card>p{margin:0 0 20px;color:var(--muted);font-size:.93rem}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.form-grid{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:6px}
+.field--full{grid-column:1 / -1}
+.field label{font-family:var(--font-display);font-weight:600;font-size:.86rem}
+.field input{font-family:var(--font-body);font-size:1rem;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
+@media (prefers-color-scheme: dark){.field input{background:var(--paper);border-color:var(--line)}}
+.field input:focus{outline:2px solid var(--teal-700);outline-offset:1px;border-color:var(--teal-700)}
+.pilot-submit{width:100%;margin-top:18px;font-size:1rem;padding:14px 20px}
+.form-note{margin:14px 0 0;font-size:.85rem;color:var(--muted);text-align:center}
+.form-note strong{color:var(--ink)}
+
+/* cta */
+.cta{background:var(--lime);color:var(--teal-950)}
+.cta-in{padding:64px 0;text-align:center}
+.cta h2{font-family:var(--font-display);font-weight:800;font-size:clamp(1.9rem,5vw,3rem);line-height:1.05;letter-spacing:-.02em;margin:0 auto 14px;max-width:22ch}
+.cta p{margin:0 auto 26px;max-width:36rem;font-size:1.05rem;color:#23443c}
+.cta .btn{background:var(--teal-950);color:#fff;font-size:1rem;padding:15px 26px}
+.cta .btn:hover{background:var(--teal-800)}
+.cta small{display:block;margin-top:16px;font-size:.87rem;color:#3c5f55}
+
+/* footer */
+footer{background:var(--teal-950);color:#c9ddd4;padding:36px 0 calc(36px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
+.foot-in{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.foot-brand{display:flex;align-items:center;gap:10px;color:#fff;font-family:var(--font-display);font-weight:600}
+.foot-in p{margin:0;font-size:.9rem}
+.foot-in a{color:var(--lime);font-weight:600;text-decoration:none;padding:10px 4px;display:inline-block}
+.foot-in a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top" aria-label="Zeklo, inicio">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16l-9.2 9.2H20V19H4l9.2-9.2H4V5Z" fill="#c8f542"/></svg></span>
+      <span class="word">zeklo</span>
+    </a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#que-hace">Qué hace</a>
+      <a href="#vistas">Las dos vistas</a>
+      <a href="#demo">Demo</a>
+      <a href="#por-que">Por qué Zeklo</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#precios">Precios</a>
+      <a href="#piloto">Club piloto</a>
+      <a class="btn btn-teal" href="#piloto">Quiero ser club piloto</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill">Para clubes, academias, escuelas, peñas, asociaciones y federaciones</span>
+        <h1>Tu club,<br>en <em>orden.</em></h1>
+        <p class="hero-lead">Zeklo junta en un solo lugar lo que hoy tienes repartido entre hojas de cálculo, notas del móvil y mensajes sueltos: <strong>socios, cuotas, equipación, calendario, avisos y liga interna.</strong></p>
+        <p class="hero-es">Hecho para clubes españoles: con <strong>LOPIVI</strong> y <strong>Bizum</strong>.</p>
+        <p class="hero-sub">Da igual el deporte o la disciplina. Si gestionas socios o alumnos, Zeklo está pensado para ti.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-lime" href="#demo">Ver la demo por dentro</a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/zekloapp/" target="_blank" rel="noopener">DM a @zekloapp</a>
+        </div>
+        <p class="hero-note">Suscripción por club. Escríbenos por DM y te contamos, sin compromiso.</p>
+      </div>
+      <div class="phone-stage" aria-hidden="true">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-top">
+              <div class="phone-top-row">
+                <div class="phone-club"><span class="phone-club-badge">TI</span> Team Isla Sport</div>
+                <span class="phone-role">JUNTA</span>
+              </div>
+              <p class="phone-hello">Hola, todo bajo control</p>
+              <p class="phone-date">Esto es lo que ve la junta al abrir Zeklo</p>
+            </div>
+            <div class="phone-body">
+              <div class="stat-row">
+                <div class="stat"><b>48</b><span>socios</span></div>
+                <div class="stat"><b>41</b><span>cuotas al día</span></div>
+                <div class="stat"><b>7</b><span>pendientes</span></div>
+              </div>
+              <div class="notice"><b>Aviso enviado hoy</b>El entreno del jueves pasa a las 19:30 por lluvia. Lo han recibido todos los socios.</div>
+              <div class="mini-card">
+                <h4>Próximos eventos <span>Calendario</span></h4>
+                <div class="event-row">
+                  <div class="event-date"><b>14</b><span>dic</span></div>
+                  <p><b>Salida larga — Sierra</b><span>08:00 · 18 apuntados</span></p>
+                </div>
+                <div class="event-row">
+                  <div class="event-date"><b>19</b><span>dic</span></div>
+                  <p><b>Entreno de series</b><span>19:30 · Pista municipal</span></p>
+                </div>
+              </div>
+              <div class="phone-nav">
+                <span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Inicio</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5M16 5.5a3.5 3.5 0 0 1 0 6.5M17.5 15.3c2 .6 3.5 2.1 4 4.7"/></svg>Socios</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendario</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10.3 21a2 2 0 0 0 3.4 0"/></svg>Avisos</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="strip">
+    <div class="wrap strip-in">
+      <strong>Todo tu club. Un solo lugar.</strong>
+      <ul>
+        <li>Sin listas en papel</li>
+        <li>Sin contar tallas a mano</li>
+        <li>Sin perseguir cuotas por WhatsApp</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- QUÉ HACE -->
+  <section class="block" id="que-hace">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Lo que hace Zeklo, sin rodeos</h2>
+        <p>Seis cosas que todo club hace cada mes, reunidas en la misma app. <strong>Nada de menús eternos ni funciones que no vas a tocar.</strong></p>
+      </div>
+      <div class="feat-list">
+        <article class="feat">
+          <span class="feat-num">1</span>
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5M16 5.5a3.5 3.5 0 0 1 0 6.5M17.5 15.3c2 .6 3.5 2.1 4 4.7"/></svg>Socios</h3>
+          <p class="feat-desc">La ficha de cada socio o alumno: datos de contacto, talla, notas y su estado en el club. <strong>Buscas un nombre y lo tienes</strong>, sin abrir tres archivos distintos.</p>
+        </article>
+        <article class="feat">
+          <span class="feat-num">2</span>
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>Cuotas</h3>
+          <p class="feat-desc">Marcas la cuota como pagada y la app lleva la cuenta: <strong>quién ha pagado y quién falta</strong>, de un vistazo. Se acabó revisar transferencias una a una contra una lista.</p>
+        </article>
+        <article class="feat">
+          <span class="feat-num">3</span>
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3L3 7l2 3 2-1v12h10V9l2 1 2-3-5-4a4 4 0 0 1-8 0z"/></svg>Equipación</h3>
+          <p class="feat-desc">Cada socio tiene su talla guardada, así que el pedido sale solo: <strong>cuántas S, cuántas M, cuántas L</strong>. El pedido completo por tallas, listo para enviar al proveedor.</p>
+        </article>
+        <article class="feat">
+          <span class="feat-num">4</span>
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendario</h3>
+          <p class="feat-desc">Entrenos, partidos, salidas, comidas del club… Cada evento con su fecha y <strong>la lista de quién se apunta</strong>. Así sabes cuántos vais antes de salir de casa.</p>
+        </article>
+        <article class="feat">
+          <span class="feat-num">5</span>
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10.3 21a2 2 0 0 0 3.4 0"/></svg>Avisos</h3>
+          <p class="feat-desc">Un cambio de hora, una cancelación por lluvia, un recordatorio de cuota. <strong>El aviso llega al móvil de los socios</strong>, sin depender de que lean el grupo a tiempo.</p>
+        </article>
+        <article class="feat">
+          <span class="feat-num">6</span>
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 4h10v5a5 5 0 0 1-10 0V4zM7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4M12 14v3M8 21h8M12 17l-1.5 4h3L12 17z"/></svg>Liga interna</h3>
+          <p class="feat-desc">Vuestra liga de siempre, con sus puntos en orden: <strong>clasificación actualizada y podio</strong> para que haya pique sano todo el año, sin que nadie tenga que llevar la tabla a mano.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOS VISTAS -->
+  <section class="block views-sec" id="vistas">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Dos vistas: cada uno ve lo suyo</h2>
+        <p>La misma app, dos maneras de entrar. <strong>La junta gestiona; el socio consulta.</strong> Nadie ve pantallas que no le tocan.</p>
+      </div>
+      <div class="views-grid">
+        <article class="view-panel view-junta">
+          <span class="view-tag">JUNTA DIRECTIVA</span>
+          <h3>Tú mandas, tú lo llevas al día</h3>
+          <p>La vista completa para quien organiza el club: presidencia, secretaría, tesorería o entrenadores con permiso.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Dar de alta socios y editar sus fichas</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Marcar cuotas como pagadas y ver quién falta</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Sacar el pedido de equipación por tallas</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Crear eventos y ver quién se ha apuntado</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Enviar avisos y actualizar la liga interna</span></li>
+          </ul>
+        </article>
+        <article class="view-panel view-socio">
+          <span class="view-tag">SOCIO</span>
+          <h3>Entrar, mirar y listo</h3>
+          <p>La vista sencilla para socios y alumnos. Sin opciones de gestión, sin líos: solo la información de su club.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Ver si su cuota está marcada como pagada</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Consultar el calendario y apuntarse a eventos</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Recibir los avisos del club en su móvil</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Seguir la clasificación de la liga interna</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Tener a mano su ficha y su talla de equipación</span></li>
+          </ul>
+        </article>
+      </div>
+      <p class="views-note">Un solo acceso por club. <strong>La junta entra como junta y cada socio entra como socio.</strong></p>
+    </div>
+  </section>
+
+  <!-- DEMO -->
+  <section class="block demo-sec" id="demo">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="example-badge">Demo con datos de ejemplo</span>
+        <h2 style="margin-top:16px">Zeklo por dentro, pantalla a pantalla</h2>
+        <p>Así se ve la app trabajando, sea cual sea tu deporte. Prueba con un club de trail, uno de running, un equipo de fútbol y uno de voleibol: <strong>la misma app se adapta a cada club</strong>, con socios y cifras de ejemplo. Elige un club, toca cada pantalla y mira el móvil.</p>
+      </div>
+      <div class="demo-layout">
+        <div class="demo-copy">
+          <div class="club-switch" role="group" aria-label="Club de ejemplo">
+            <button type="button" id="club-isla" aria-pressed="true">Team Isla Sport · Trail</button>
+            <button type="button" id="club-getafe" aria-pressed="false">Getafe Runner · Running</button>
+            <button type="button" id="club-futbol" aria-pressed="false">C.D. Tierras de Granadilla · Fútbol</button>
+            <button type="button" id="club-voleibol" aria-pressed="false">CV Móstoles · Voleibol</button>
+          </div>
+          <p class="club-meta" id="club-meta" aria-live="polite"></p>
+          <div class="demo-tabs" role="tablist" aria-label="Pantallas de la demo">
+            <button type="button" class="demo-tab" role="tab" data-screen="inicio" aria-selected="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+              <span><b>Inicio</b><span>El resumen del club al abrir la app</span></span>
+            </button>
+            <button type="button" class="demo-tab" role="tab" data-screen="socios" aria-selected="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5M16 5.5a3.5 3.5 0 0 1 0 6.5M17.5 15.3c2 .6 3.5 2.1 4 4.7"/></svg>
+              <span><b>Socios</b><span>Fichas, contacto y talla de cada uno</span></span>
+            </button>
+            <button type="button" class="demo-tab" role="tab" data-screen="cuotas" aria-selected="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>
+              <span><b>Cuotas</b><span>Quién ha pagado y quién falta</span></span>
+            </button>
+            <button type="button" class="demo-tab" role="tab" data-screen="equipacion" aria-selected="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3L3 7l2 3 2-1v12h10V9l2 1 2-3-5-4a4 4 0 0 1-8 0z"/></svg>
+              <span><b>Equipación</b><span>El pedido completo, sumado por tallas</span></span>
+            </button>
+            <button type="button" class="demo-tab" role="tab" data-screen="calendario" aria-selected="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+              <span><b>Calendario</b><span>Eventos y quién se apunta a cada uno</span></span>
+            </button>
+            <button type="button" class="demo-tab" role="tab" data-screen="avisos" aria-selected="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10.3 21a2 2 0 0 0 3.4 0"/></svg>
+              <span><b>Avisos</b><span>Lo importante, directo al móvil de cada socio</span></span>
+            </button>
+            <button type="button" class="demo-tab" role="tab" data-screen="liga" aria-selected="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 4h10v5a5 5 0 0 1-10 0V4zM7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4M12 14v3M8 21h8M12 17l-1.5 4h3L12 17z"/></svg>
+              <span><b>Liga interna</b><span>Puntos, clasificación y podio</span></span>
+            </button>
+          </div>
+        </div>
+        <div class="phone-stage demo-phone">
+          <div class="phone">
+            <div class="phone-screen" id="demo-screen" aria-live="polite"><!-- JS renders the selected screen --></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POR QUÉ ZEKLO -->
+  <section class="block why-sec" id="por-que">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Por qué Zeklo</h2>
+        <p>Lo que los demás no hacen. Hemos mirado las aplicaciones de gestión de clubes que se venden en España y estas seis cosas, juntas, <strong>solo las trae Zeklo</strong>.</p>
+      </div>
+      <div class="why-grid">
+        <article class="why-card">
+          <span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <h3>LOPIVI incluido</h3>
+          <p>Si tu club trabaja con menores, la protección no es un extra: <strong>delegado de protección, protocolo, certificados y canal confidencial</strong> vienen dentro de Zeklo, pensados para clubes con menores.</p>
+          <p class="why-key"><span>La protección de menores, incluida</span> — no un módulo aparte ni un PDF perdido.</p>
+        </article>
+        <article class="why-card">
+          <span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span>
+          <h3>Cuotas también por Bizum</h3>
+          <p>Cobra las cuotas <strong>por Bizum, además de tarjeta y transferencia</strong>. Y si un socio paga en efectivo o por Bizum fuera de la app, la junta lo apunta a mano en segundos y queda registrado igual.</p>
+          <p class="why-key"><span>Bizum, tarjeta, transferencia o en mano:</span> todo pago queda apuntado.</p>
+        </article>
+        <article class="why-card">
+          <span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 4h10v5a5 5 0 0 1-10 0V4zM7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4M12 14v3M8 21h8M12 17l-1.5 4h3L12 17z"/></svg></span>
+          <h3>Liga y equipación en el Básico</h3>
+          <p><strong>Clasificaciones, jornadas y tienda de equipación</strong> están incluidas en el plan Básico de 29,90 €/mes. En otras apps, eso suele estar escondido en los planes caros.</p>
+          <p class="why-key"><span>Liga y equipación desde el Básico,</span> no solo en el Premium.</p>
+        </article>
+        <article class="why-card">
+          <span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M12 9h9M12 15h9"/></svg></span>
+          <h3>Junta y Socio, por separado</h3>
+          <p>La Junta directiva tiene su propia vista, con <strong>actas, asambleas, votaciones y documentos solo para la Junta</strong>. El socio entra a la suya y ve lo suyo, nada más.</p>
+          <p class="why-key"><span>Lo de la Junta no lo ve el socio.</span> Cada uno, en su vista.</p>
+        </article>
+        <article class="why-card">
+          <span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.8"/></svg></span>
+          <h3>Acompañamiento en persona</h3>
+          <p>En <strong>Madrid y Cáceres</strong> te acompañamos en persona: <strong>te migramos tu Excel de socios</strong> y te dejamos el club configurado y funcionando.</p>
+          <p class="why-key"><span>No es un centro de ayuda:</span> es una persona que te lo deja montado.</p>
+        </article>
+        <article class="why-card">
+          <span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8V4a1 1 0 0 1 1-1h4l13 13-5 5L3 8z"/><circle cx="8" cy="8" r="1.8"/></svg></span>
+          <h3>Precios claros, con IVA</h3>
+          <p>Precios <strong>con IVA y sin sorpresas</strong>: se dice qué paga el club y qué paga el socio, sin letra pequeña ni comisiones escondidas por pago.</p>
+          <p class="why-key"><span>Subir la cuota 1 € por socio</span> cubre de sobra el plan Básico.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO FUNCIONA -->
+  <section class="block" id="como-funciona">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Cómo funciona: sin instalar nada raro</h2>
+        <p>Zeklo es una <strong>app web</strong>. No hay que ir a ninguna tienda de aplicaciones ni descargar nada pesado: se abre en el navegador del móvil o del ordenador.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Abres el enlace</h3>
+          <p>Tu club tiene su acceso. Lo abres en el navegador, como cualquier página web.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Entras con tu vista</h3>
+          <p>La junta entra con la vista de gestión y cada socio con la suya. Cada uno ve lo que le toca.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Lo dejas en la pantalla de inicio</h3>
+          <p>Lo añades a la pantalla de inicio y queda como una app más del móvil, a un toque.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <h3>A funcionar</h3>
+          <p>La junta lo lleva al día y los socios lo consultan. Sin instalaciones por cada móvil ni actualizaciones que perseguir.</p>
+        </div>
+      </div>
+      <div class="honest">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 11v5"/></svg>
+        <p><strong>Y lo decimos claro: pagos con tarjeta, todavía no.</strong> De momento, cuando un socio abona su cuota por el medio que ya uséis — transferencia, Bizum o en mano — la junta la marca como pagada en Zeklo. La app lleva el control; el cobro sigue siendo el de siempre.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRECIOS -->
+  <section class="block pricing-sec" id="precios">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Precios claros, por club</h2>
+        <p>Empiezas gratis y solo pagas cuando Zeklo te hace falta de verdad. <strong>Sin inventos: estos son los tres planes.</strong></p>
+      </div>
+      <div class="access-note pricing-access-note" role="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 11v5"/></svg>
+        <p><strong>De momento no hay registro directo ni acceso gratuito por cuenta propia.</strong> El acceso es solo para clubes piloto y hay que contactar primero con Óscar. Si te interesa, rellena el formulario de club piloto de abajo y hablamos.</p>
+      </div>
+      <div class="pricing-grid">
+        <article class="price-card">
+          <p class="price-eyebrow">Gratis</p>
+          <p class="price-amount">0 €</p>
+          <p class="price-desc">Para empezar a ordenar tu club sin pagar nada.</p>
+          <ul class="price-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>Hasta 50 socios</strong></span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Solo control de socios: fichas y contacto</span></li>
+            <li class="muted"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Al llegar al socio 51 o al abrir una función bloqueada, pasas al Básico</span></li>
+          </ul>
+          <div class="price-cta"><a class="btn btn-outline" href="#piloto">Quiero ser club piloto</a></div>
+        </article>
+
+        <article class="price-card price-card--featured">
+          <span class="price-badge">El plan completo</span>
+          <p class="price-eyebrow">Básico</p>
+          <p class="price-amount">29,90 €<span> / mes</span></p>
+          <p class="price-desc">Todo Zeklo para el día a día de tu club.</p>
+          <ul class="price-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Socios</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Cuotas</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Equipación</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Calendario</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Avisos</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Liga interna</span></li>
+          </ul>
+          <div class="price-cta"><a class="btn btn-lime" href="#piloto">Quiero ser club piloto</a></div>
+        </article>
+
+        <article class="price-card price-card--premium">
+          <p class="price-eyebrow">Premium</p>
+          <p class="price-amount">99 €<span> / mes</span></p>
+          <p class="price-desc">Zeklo hecho a medida de tu club.</p>
+          <ul class="price-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Todo lo del Básico</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>Personalización completa:</strong> sus colores, sus funciones, su nombre</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Con pasarela de pago</span></li>
+            <li class="muted"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Agente de WhatsApp aparte, contratado por separado</span></li>
+          </ul>
+          <div class="price-cta"><a class="btn btn-teal" href="#piloto">Hablar del Premium</a></div>
+        </article>
+      </div>
+      <p class="pricing-note">En muchos clubes, <strong>subir la cuota 1 € por socio cubre de sobra el plan Básico</strong> — y a cambio dejáis de perseguir pagos, tallas y avisos a mano.</p>
+    </div>
+  </section>
+
+  <!-- CLUBES PILOTO -->
+  <section class="block" id="piloto">
+    <div class="wrap">
+      <div class="pilot-grid">
+        <div class="pilot-copy">
+          <h2>Quiero ser club piloto</h2>
+          <p>Estamos buscando <strong>clubes piloto de 50 a 200 socios en Madrid y Cáceres</strong> para probar Zeklo antes del lanzamiento.</p>
+          <p>Si encajas, serás de los primeros en usarlo con tu club de verdad: tus socios, tus cuotas y tu calendario. A cambio, nos cuentas qué funciona y qué falta, para pulirlo con clubes reales antes de abrirlo a todo el mundo.</p>
+          <div class="access-note pilot-access-note" role="note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 11v5"/></svg>
+            <p><strong>De momento no hay registro directo ni acceso gratuito por cuenta propia.</strong> El acceso es solo para clubes piloto y hay que contactar primero con Óscar: rellena el formulario y él te responde.</p>
+          </div>
+          <ul class="pilot-points">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Club de <strong>50 a 200 socios</strong></span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12.5l5 5L20 6.5"/></svg><span>En <strong>Madrid o Cáceres</strong></span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Cualquier deporte o disciplina: clubes, academias, escuelas, peñas y asociaciones</span></li>
+          </ul>
+          <div class="pilot-dm">
+            ¿Prefieres escribirnos directamente? Mándanos un DM a <a href="https://www.instagram.com/zekloapp/" target="_blank" rel="noopener">@zekloapp en Instagram</a> con el nombre de tu club.
+          </div>
+        </div>
+        <div class="pilot-form-card">
+          <h3>Cuéntanos cómo es tu club</h3>
+          <p>Al enviar, se abrirá tu correo con el mensaje ya rellenado, listo para enviar.</p>
+          <form id="pilot-form" novalidate>
+            <div class="form-grid">
+              <div class="field field--full">
+                <label for="f-club">Nombre del club</label>
+                <input id="f-club" name="club" type="text" autocomplete="organization" required placeholder="Ej.: Club Deportivo Ejemplo">
+              </div>
+              <div class="field">
+                <label for="f-deporte">Deporte</label>
+                <input id="f-deporte" name="deporte" type="text" required placeholder="Ej.: fútbol, voleibol, trail…">
+              </div>
+              <div class="field">
+                <label for="f-ciudad">Ciudad</label>
+                <input id="f-ciudad" name="ciudad" type="text" autocomplete="address-level2" required placeholder="Ej.: Madrid, Cáceres…">
+              </div>
+              <div class="field">
+                <label for="f-socios">Número de socios</label>
+                <input id="f-socios" name="socios" type="number" min="1" inputmode="numeric" required placeholder="Ej.: 120">
+              </div>
+              <div class="field">
+                <label for="f-contacto">Nombre de contacto</label>
+                <input id="f-contacto" name="contacto" type="text" autocomplete="name" required placeholder="Tu nombre">
+              </div>
+              <div class="field">
+                <label for="f-email">Correo electrónico</label>
+                <input id="f-email" name="email" type="email" autocomplete="email" required placeholder="tu@correo.es">
+              </div>
+              <div class="field">
+                <label for="f-telefono">Teléfono</label>
+                <input id="f-telefono" name="telefono" type="tel" autocomplete="tel" required placeholder="Ej.: 600 000 000">
+              </div>
+            </div>
+            <button type="submit" class="btn btn-teal pilot-submit">Enviar solicitud de club piloto</button>
+            <p class="form-note">Se enviará a <strong>oescribanoj@gmail.com</strong> desde tu correo. También puedes escribir por DM a <strong>@zekloapp</strong>.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta">
+    <div class="wrap cta-in">
+      <h2>¿Llevas un club? Cuéntanos cómo es.</h2>
+      <p>Si tu club tiene entre 50 y 200 socios y está en Madrid o Cáceres, apúntate como club piloto y pruébalo antes del lanzamiento.</p>
+      <a class="btn" href="#piloto">Quiero ser club piloto</a>
+      <small>También puedes escribirnos por DM a @zekloapp en Instagram.</small>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M4 5h16l-9.2 9.2H20V19H4l9.2-9.2H4V5Z" fill="#c8f542"/></svg></span>
+      <span>zeklo — Tu club, en orden.</span>
+    </div>
+    <p>Para clubes, academias, escuelas, peñas, asociaciones y federaciones.</p>
+    <a href="https://www.instagram.com/zekloapp/" target="_blank" rel="noopener">Instagram · @zekloapp</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var clubs = {
+    isla: {
+      name: "Team Isla Sport", initials: "TI", members: 48, paid: 41, pending: 7,
+      unit: "socios", headerBg: "#08332d", badgeBg: "#c8f542", badgeColor: "#06231f",
+      meta: "<strong>Trail · 48 socios.</strong> Club de trail con salidas, entrenos de series y liga interna por puntos.",
+      noticeTitle: "Aviso enviado hoy",
+      notice: "El entreno del jueves pasa a las 19:30 por lluvia. Lo han recibido todos los socios.",
+      events: [
+        {d:"14", m:"dic", t:"Salida larga — Sierra", s:"08:00 · 18 apuntados"},
+        {d:"19", m:"dic", t:"Entreno de series", s:"19:30 · Pista municipal"},
+        {d:"21", m:"dic", t:"Comida de Navidad del club", s:"14:00 · 32 apuntados"}
+      ],
+      socios: [
+        {n:"Lucía Martín", s:"Socia desde 2023 · Talla M", ini:"LM", cls:""},
+        {n:"Diego Ferrer", s:"Socio desde 2024 · Talla L", ini:"DF", cls:"light"},
+        {n:"Carmen Ruiz", s:"Socia desde 2022 · Talla S", ini:"CR", cls:"lime"},
+        {n:"Pablo Ortiz", s:"Socio desde 2025 · Talla XL", ini:"PO", cls:"light"},
+        {n:"Marta Gil", s:"Socia desde 2023 · Talla M", ini:"MG", cls:""}
+      ],
+      cuotas: [
+        {n:"Lucía Martín", s:"Cuota diciembre", ok:true},
+        {n:"Diego Ferrer", s:"Cuota diciembre", ok:true},
+        {n:"Carmen Ruiz", s:"Cuota diciembre", ok:false},
+        {n:"Pablo Ortiz", s:"Cuota diciembre", ok:true},
+        {n:"Marta Gil", s:"Cuota diciembre", ok:false}
+      ],
+      kit: [["XS","3"],["S","9"],["M","17"],["L","12"],["XL","6"],["XXL","1"]],
+      kitTotal: 48,
+      avisos: [
+        {t:"Cambio de hora por lluvia", s:"Hoy · Lo han recibido 48 socios", b:"El entreno del jueves pasa a las 19:30. La pista cubierta está reservada por si sigue lloviendo."},
+        {t:"Recordatorio de cuota", s:"Lunes · Enviado a los 7 pendientes", b:"Quien tenga la cuota de diciembre pendiente puede abonarla esta semana por el medio habitual."},
+        {t:"Comida de Navidad", s:"La semana pasada · 32 apuntados", b:"Ya está abierta la lista para la comida del día 21. Apúntate en el calendario."}
+      ],
+      league: [
+        {n:"Diego Ferrer", pts:128},{n:"Lucía Martín", pts:121},{n:"Pablo Ortiz", pts:114},{n:"Marta Gil", pts:102},{n:"Carmen Ruiz", pts:97}
+      ]
+    },
+    getafe: {
+      name: "Getafe Runner", initials: "GR", members: 36, paid: 30, pending: 6,
+      unit: "socios", headerBg: "#08332d", badgeBg: "#c8f542", badgeColor: "#06231f",
+      meta: "<strong>Running · Getafe · 36 socios.</strong> Rodajes en grupo, cuestas y la San Silvestre, con la misma app que el resto de clubes.",
+      noticeTitle: "Aviso enviado ayer",
+      notice: "El domingo hay foto de equipo antes de la salida. Venid con la equipación nueva.",
+      events: [
+        {d:"13", m:"dic", t:"Rodaje suave — Parque", s:"09:00 · 14 apuntados"},
+        {d:"17", m:"dic", t:"Cuestas en el cerro", s:"19:00 · 11 apuntados"},
+        {d:"28", m:"dic", t:"San Silvestre en grupo", s:"18:00 · 25 apuntados"}
+      ],
+      socios: [
+        {n:"Andrés Vega", s:"Socio desde 2021 · Talla L", ini:"AV", cls:""},
+        {n:"Sara Nieto", s:"Socia desde 2024 · Talla S", ini:"SN", cls:"lime"},
+        {n:"Javier Molina", s:"Socio desde 2022 · Talla M", ini:"JM", cls:"light"},
+        {n:"Elena Bravo", s:"Socia desde 2023 · Talla M", ini:"EB", cls:""},
+        {n:"Rubén Castro", s:"Socio desde 2025 · Talla XL", ini:"RC", cls:"light"}
+      ],
+      cuotas: [
+        {n:"Andrés Vega", s:"Cuota diciembre", ok:true},
+        {n:"Sara Nieto", s:"Cuota diciembre", ok:false},
+        {n:"Javier Molina", s:"Cuota diciembre", ok:true},
+        {n:"Elena Bravo", s:"Cuota diciembre", ok:true},
+        {n:"Rubén Castro", s:"Cuota diciembre", ok:false}
+      ],
+      kit: [["XS","1"],["S","7"],["M","13"],["L","9"],["XL","5"],["XXL","1"]],
+      kitTotal: 36,
+      avisos: [
+        {t:"Foto de equipo el domingo", s:"Ayer · Lo han recibido 36 socios", b:"El domingo, antes de la salida, hacemos la foto oficial. Venid con la equipación nueva."},
+        {t:"Recordatorio de cuota", s:"El martes · Enviado a los 6 pendientes", b:"Quien tenga la cuota de diciembre pendiente puede abonarla esta semana por el medio habitual."},
+        {t:"San Silvestre en grupo", s:"La semana pasada · 25 apuntados", b:"Corremos la San Silvestre juntos y luego chocolate. Apúntate en el calendario."}
+      ],
+      league: [
+        {n:"Sara Nieto", pts:112},{n:"Andrés Vega", pts:108},{n:"Elena Bravo", pts:99},{n:"Javier Molina", pts:91},{n:"Rubén Castro", pts:84}
+      ]
+    },
+    granadilla: {
+      name: "C.D. Tierras de Granadilla", initials: "TG", members: 95, paid: 82, pending: 13,
+      unit: "jugadores", kitName: "Chándal y equipación", headerBg: "#0E0E0E", badgeBg: "#1A8A3F", badgeColor: "#ffffff",
+      meta: "<strong>Fútbol · Zarza de Granadilla · 95 jugadores.</strong> Club con cantera en seis categorías: prebenjamín, benjamín, alevín, infantil, cadete y juvenil. Juegan en el Pabellón Municipal de Zarza de Granadilla.",
+      noticeTitle: "Aviso enviado hoy",
+      notice: "Jornada de liga con 7 partidos, del viernes al domingo, en el Pabellón Municipal. Tierras nunca se rinde.",
+      events: [
+        {d:"14", m:"nov", t:"Jornada de liga · 7 partidos", s:"Del vie 13 al dom 15 · Pabellón Municipal"},
+        {d:"20", m:"nov", t:"Cierre del pedido de chándal", s:"Talla, nombre y dorsal · Zarza de Granadilla"},
+        {d:"22", m:"dic", t:"Torneo de Navidad de la cantera", s:"Pabellón Municipal · Todas las categorías"}
+      ],
+      socios: [
+        {n:"Hugo Sánchez", s:"Juvenil · Talla L", ini:"HS", cls:""},
+        {n:"Lucía Martín", s:"Infantil · Talla M", ini:"LM", cls:"lime"},
+        {n:"Mateo García", s:"Cadete · Talla M", ini:"MG", cls:"light"},
+        {n:"Noa Hernández", s:"Alevín · Talla 12", ini:"NH", cls:""},
+        {n:"Leo Domínguez", s:"Prebenjamín · Talla 8", ini:"LD", cls:"light"}
+      ],
+      cuotas: [
+        {n:"Hugo Sánchez", s:"Cuota diciembre", ok:true},
+        {n:"Lucía Martín", s:"Cuota diciembre", ok:true},
+        {n:"Mateo García", s:"Cuota diciembre", ok:false},
+        {n:"Noa Hernández", s:"Cuota diciembre", ok:true},
+        {n:"Leo Domínguez", s:"Cuota diciembre", ok:true}
+      ],
+      kit: [["6","8"],["8","11"],["10","13"],["12","14"],["S","18"],["M","17"],["L","9"],["XL","5"]],
+      kitTotal: 95,
+      avisos: [
+        {t:"Pedido de chándal y equipación hasta el 20 de noviembre", s:"Hace 2 días · Lo han recibido 95 jugadores", b:"Elige talla, nombre y dorsal desde la app. Se entrega en el pabellón."},
+        {t:"Tierras nunca se rinde: resultados de la jornada", s:"Hoy · Jornada del 6 y 7 de noviembre", b:"Subid los resultados del fin de semana y los publicamos en la app y en redes."},
+        {t:"Fichas federativas pendientes", s:"Hace 1 semana · Revisión de cantera", b:"Revisa que la ficha de tu hijo o hija está tramitada antes de la próxima jornada."}
+      ],
+      league: [
+        {n:"Juvenil", pts:24},{n:"Cadete", pts:21},{n:"Infantil", pts:19},{n:"Benjamín", pts:17},{n:"Alevín", pts:15}
+      ]
+    },
+    mostoles: {
+      name: "CV Móstoles", initials: "CV", members: 230, paid: 192, pending: 38,
+      unit: "jugadores", kitName: "Equipación de juego", headerBg: "#001477", badgeBg: "#ED262B", badgeColor: "#ffffff",
+      meta: "<strong>Voleibol · Móstoles · 230 jugadores.</strong> 20 equipos: 10 femeninos y 10 masculinos, de alevín a senior. Pabellón en Calle Perseo 95, Móstoles.",
+      noticeTitle: "Aviso enviado hoy",
+      notice: "Jornada del 14 y 15 de noviembre: 20 partidos entre casa y fuera. En casa, en el pabellón de Calle Perseo 95.",
+      events: [
+        {d:"14", m:"nov", t:"Jornada de liga · 20 partidos", s:"Sáb y dom · Calle Perseo 95, Móstoles"},
+        {d:"20", m:"nov", t:"Cierre del pedido de equipación", s:"Camiseta, pantalón y camiseta de líbero"},
+        {d:"20", m:"dic", t:"Torneo de Navidad del club", s:"Todas las categorías · Familias invitadas"}
+      ],
+      socios: [
+        {n:"Lucía García", s:"Cadete A femenino · Talla M", ini:"LG", cls:""},
+        {n:"Hugo Martín", s:"Infantil A masculino · Talla S", ini:"HM", cls:"light"},
+        {n:"Sofía López", s:"Juvenil A femenino · Talla M", ini:"SL", cls:"lime"},
+        {n:"Mateo Pérez", s:"Junior masculino · Talla L", ini:"MP", cls:"light"},
+        {n:"Paula Sánchez", s:"Senior femenino · Talla S", ini:"PS", cls:""}
+      ],
+      cuotas: [
+        {n:"Lucía García", s:"Cuota diciembre", ok:true},
+        {n:"Hugo Martín", s:"Cuota diciembre", ok:true},
+        {n:"Sofía López", s:"Cuota diciembre", ok:false},
+        {n:"Mateo Pérez", s:"Cuota diciembre", ok:true},
+        {n:"Paula Sánchez", s:"Cuota diciembre", ok:true}
+      ],
+      kit: [["XS","18"],["S","52"],["M","78"],["L","54"],["XL","28"]],
+      kitTotal: 230,
+      avisos: [
+        {t:"Pedido de equipación hasta el 20 de noviembre", s:"Hace 2 días · Lo han recibido 230 jugadores", b:"Elige talla y dorsal desde la app. Los líberos llevan camiseta de otro color."},
+        {t:"Resultados del finde", s:"Hoy · Jornada del 7 y 8 de noviembre", b:"Subid los resultados de los 20 partidos y los publicamos en la app y en redes."},
+        {t:"Licencias: DNI propio desde alevín", s:"Hace 1 semana · Todas las categorías", b:"La federación exige DNI, NIE o pasaporte del propio jugador; no vale el de los padres."}
+      ],
+      league: [
+        {n:"Lucía García", pts:86},{n:"Mateo López", pts:81},{n:"Sofía Martín", pts:77},{n:"Daniel Pérez", pts:72},{n:"Paula Sánchez", pts:68}
+      ]
+    }
+  };
+
+  var currentClub = "isla";
+  var currentScreen = "inicio";
+  var screenEl = document.getElementById("demo-screen");
+
+  var navItems = [
+    ["inicio","Inicio"], ["socios","Socios"], ["cuotas","Cuotas"], ["avisos","Avisos"], ["liga","Liga"]
+  ];
+  var navSvg = {
+    inicio: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="19" height="19"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>',
+    socios: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="19" height="19"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/></svg>',
+    cuotas: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="19" height="19"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>',
+    avisos: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="19" height="19"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10.3 21a2 2 0 0 0 3.4 0"/></svg>',
+    liga: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="19" height="19"><path d="M7 4h10v5a5 5 0 0 1-10 0V4zM12 14v3M8 21h8"/></svg>'
+  };
+  function nav(active){
+    var h = '<div class="phone-nav">';
+    navItems.forEach(function(it){
+      h += '<span class="'+(it[0]===active?'on':'')+'">'+navSvg[it[0]]+it[1]+'</span>';
+    });
+    return h + '</div>';
+  }
+  function top(c, title, sub){
+    return '<div class="phone-top" style="background:'+c.headerBg+'"><div class="phone-top-row"><div class="phone-club"><span class="phone-club-badge" style="background:'+c.badgeBg+';color:'+c.badgeColor+'">'+c.initials+'</span> '+c.name+'</div><span class="phone-role">JUNTA</span></div>'
+      + '<p class="phone-hello">'+title+'</p><p class="phone-date">'+sub+'</p></div>';
+  }
+  function esc(s){ return String(s); }
+
+  function render(){
+    var c = clubs[currentClub];
+    var h = "";
+    if(currentScreen === "inicio"){
+      h += top(c, "Hola, todo bajo control", "Resumen del club · Datos de ejemplo");
+      h += '<div class="phone-body"><div class="stat-row">'
+        + '<div class="stat"><b>'+c.members+'</b><span>'+c.unit+'</span></div>'
+        + '<div class="stat"><b>'+c.paid+'</b><span>cuotas al día</span></div>'
+        + '<div class="stat"><b>'+c.pending+'</b><span>pendientes</span></div></div>'
+        + '<div class="notice"><b>'+esc(c.noticeTitle)+'</b>'+esc(c.notice)+'</div>'
+        + '<div class="mini-card"><h4>Próximos eventos <span>Calendario</span></h4>';
+      c.events.slice(0,2).forEach(function(e){
+        h += '<div class="event-row"><div class="event-date"><b>'+e.d+'</b><span>'+e.m+'</span></div><p><b>'+esc(e.t)+'</b><span>'+esc(e.s)+'</span></p></div>';
+      });
+      h += '</div>' + nav("inicio") + '</div>';
+    }
+    else if(currentScreen === "socios"){
+      h += top(c, c.unit === "jugadores" ? "Jugadores" : "Socios", c.members + " fichas · Datos de ejemplo");
+      h += '<div class="phone-body"><div class="mini-card"><h4>Lista de socios <span>Buscar…</span></h4>';
+      c.socios.forEach(function(m){
+        h += '<div class="member-row"><span class="avatar '+m.cls+'">'+m.ini+'</span><p><b>'+esc(m.n)+'</b><span>'+esc(m.s)+'</span></p></div>';
+      });
+      h += '</div><p style="margin:0;font-size:.78rem;color:#5a6b66;text-align:center">Cada ficha guarda contacto, talla y notas del socio.</p>' + nav("socios") + '</div>';
+    }
+    else if(currentScreen === "cuotas"){
+      h += top(c, "Cuotas de diciembre", c.paid + " pagadas · " + c.pending + " pendientes");
+      h += '<div class="phone-body"><div class="stat-row" style="grid-template-columns:1fr 1fr">'
+        + '<div class="stat"><b>'+c.paid+'</b><span>pagadas</span></div>'
+        + '<div class="stat"><b>'+c.pending+'</b><span>faltan</span></div></div>'
+        + '<div class="mini-card"><h4>Estado por socio <span>Marcar pagada</span></h4>';
+      c.cuotas.forEach(function(q){
+        h += '<div class="member-row"><p><b>'+esc(q.n)+'</b><span>'+esc(q.s)+'</span></p>'
+          + (q.ok ? '<span class="tag tag-paid">Pagada</span>' : '<span class="tag tag-pending">Pendiente</span>') + '</div>';
+      });
+      h += '</div><p style="margin:0;font-size:.78rem;color:#5a6b66;text-align:center">La cuota se marca como pagada cuando el socio la abona.</p>' + nav("cuotas") + '</div>';
+    }
+    else if(currentScreen === "equipacion"){
+      h += top(c, "Equipación", "Pedido por tallas · Datos de ejemplo");
+      h += '<div class="phone-body"><div class="mini-card"><h4>'+(c.kitName || "Camiseta oficial")+' <span>Pedido completo</span></h4>'
+        + '<table class="kit-table"><tr><th>Talla</th><th>Unidades</th><th></th></tr>';
+      c.kit.forEach(function(k){
+        h += '<tr><td><span class="tag tag-size">'+k[0]+'</span></td><td>'+k[1]+'</td><td></td></tr>';
+      });
+      h += '<tr><td>Total</td><td>'+c.kitTotal+'</td><td></td></tr></table></div>'
+        + '<p style="margin:0;font-size:.78rem;color:#5a6b66;text-align:center">Sale solo de las tallas guardadas en cada ficha. Sin contar a mano.</p>' + nav("socios") + '</div>';
+    }
+    else if(currentScreen === "calendario"){
+      h += top(c, "Calendario", "Eventos del club · Datos de ejemplo");
+      h += '<div class="phone-body"><div class="mini-card"><h4>Próximos eventos <span>Apuntarse</span></h4>';
+      c.events.forEach(function(e){
+        h += '<div class="event-row"><div class="event-date"><b>'+e.d+'</b><span>'+e.m+'</span></div><p><b>'+esc(e.t)+'</b><span>'+esc(e.s)+'</span></p></div>';
+      });
+      h += '</div><div class="notice"><b>'+esc(c.noticeTitle)+'</b>'+esc(c.notice)+'</div>' + nav("inicio") + '</div>';
+    }
+    else if(currentScreen === "avisos"){
+      h += top(c, "Avisos", "Llegan al móvil · Datos de ejemplo");
+      h += '<div class="phone-body">';
+      c.avisos.forEach(function(a, i){
+        h += '<div class="'+(i===0 ? 'notice' : 'mini-card')+'"><b style="display:block;font-family:var(--font-display);font-size:.85rem;margin-bottom:2px">'+esc(a.t)+'</b>'
+          + (i===0 ? '' : '<span style="display:block;font-size:.72rem;color:#5a6b66;font-weight:600;margin-bottom:3px">'+esc(a.s)+'</span>')
+          + '<span style="font-size:.84rem;line-height:1.5">'+esc(a.b)+'</span>'
+          + (i===0 ? '<span style="display:block;font-size:.72rem;color:#5a6b66;font-weight:600;margin-top:5px">'+esc(a.s)+'</span>' : '')
+          + '</div>';
+      });
+      h += '<p style="margin:0;font-size:.78rem;color:#5a6b66;text-align:center">La junta escribe el aviso una vez y llega a todos los socios.</p>' + nav("avisos") + '</div>';
+    }
+    else if(currentScreen === "liga"){
+      var L = c.league;
+      h += top(c, "Liga interna", "Clasificación · Datos de ejemplo");
+      h += '<div class="phone-body"><div class="mini-card"><h4>Podio <span>Esta temporada</span></h4>'
+        + '<div class="podium">'
+        + '<div class="p2"><b>'+esc(L[1].n.split(" ")[0])+'</b><span>'+L[1].pts+' pts</span><div class="bar"></div></div>'
+        + '<div class="p1"><b>'+esc(L[0].n.split(" ")[0])+'</b><span>'+L[0].pts+' pts</span><div class="bar"></div></div>'
+        + '<div class="p3"><b>'+esc(L[2].n.split(" ")[0])+'</b><span>'+L[2].pts+' pts</span><div class="bar"></div></div>'
+        + '</div></div><div class="mini-card"><h4>Clasificación</h4>';
+      L.forEach(function(r, i){
+        h += '<div class="league-row"><span class="league-pos">'+(i+1)+'</span><p><b>'+esc(r.n)+'</b></p><span class="league-pts">'+r.pts+' pts</span></div>';
+      });
+      h += '</div>' + nav("liga") + '</div>';
+    }
+    screenEl.innerHTML = h;
+  }
+
+  var tabs = document.querySelectorAll(".demo-tab");
+  tabs.forEach(function(tab){
+    tab.addEventListener("click", function(){
+      tabs.forEach(function(t){ t.setAttribute("aria-selected","false"); });
+      tab.setAttribute("aria-selected","true");
+      currentScreen = tab.getAttribute("data-screen");
+      render();
+    });
+  });
+
+  var clubBtns = {
+    isla: document.getElementById("club-isla"),
+    getafe: document.getElementById("club-getafe"),
+    granadilla: document.getElementById("club-futbol"),
+    mostoles: document.getElementById("club-voleibol")
+  };
+  var metaEl = document.getElementById("club-meta");
+  function setClub(key){
+    currentClub = key;
+    Object.keys(clubBtns).forEach(function(k){
+      clubBtns[k].setAttribute("aria-pressed", k===key ? "true" : "false");
+    });
+    metaEl.innerHTML = clubs[key].meta;
+    render();
+  }
+  Object.keys(clubBtns).forEach(function(k){
+    clubBtns[k].addEventListener("click", function(){ setClub(k); });
+  });
+  metaEl.innerHTML = clubs[currentClub].meta;
+
+  render();
+})();
+</script>
+<script>
+(function(){
+  var form = document.getElementById("pilot-form");
+  if(!form) return;
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    if(!form.checkValidity()){
+      form.reportValidity();
+      return;
+    }
+    function val(id){ var el = document.getElementById(id); return el ? el.value.trim() : ""; }
+    var club = val("f-club");
+    var deporte = val("f-deporte");
+    var ciudad = val("f-ciudad");
+    var socios = val("f-socios");
+    var contacto = val("f-contacto");
+    var email = val("f-email");
+    var telefono = val("f-telefono");
+    var subject = "Club piloto Zeklo - " + club;
+    var lines = [
+      "Quiero ser club piloto de Zeklo.",
+      "",
+      "Nombre del club: " + club,
+      "Deporte: " + deporte,
+      "Ciudad: " + ciudad,
+      "Número de socios: " + socios,
+      "Nombre de contacto: " + contacto,
+      "Correo electrónico: " + email,
+      "Teléfono: " + telefono
+    ];
+    var body = lines.join("\n");
+    var href = "mailto:oescribanoj@gmail.com"
+      + "?subject=" + encodeURIComponent(subject)
+      + "&body=" + encodeURIComponent(body);
+    window.location.href = href;
+  });
+})();
+</script>
+</body>
+</html>

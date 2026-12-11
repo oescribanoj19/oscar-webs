@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Solicita tu reto outdoor con Tu Modo Avión: seis preguntas para que Óscar diseñe tu salida.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#24362e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2324362e'/%3E%3Cpath fill='%23c8f031' transform='rotate(45 12 12)' d='M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z'/%3E%3C/svg%3E">
+<title>Solicitud Tu Modo Avión</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<style>
+/* Formulario de cualificación en 6 tramos de subida: una pregunta por pantalla, la altitud marca el progreso */
+:root{
+  --niebla:#e6ebe8;--papel:#f6f8f5;--tinta:#18222a;--granito:#5e6a66;--linea:#c9d1cd;
+  --lima:#c8f031;--lima-o:#9fc40c;--sierra:#24362e;--aviso:#b3261e;
+  --f:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--niebla);color:var(--tinta);font:400 1.0625rem/1.55 var(--f);font-variation-settings:"wdth" 100;-webkit-font-smoothing:antialiased;min-height:100%}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+.proto{background:var(--sierra);color:#dfe7e1;font-size:.86rem;text-align:center;padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:760px;margin:0 auto;padding-block:20px 8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.1rem;font-variation-settings:"wdth" 116;text-decoration:none;color:var(--tinta)}
+.logo svg{width:22px;height:22px;transform:rotate(45deg)}
+.top a.back{font-size:.92rem;color:var(--granito)}
+main{max-width:760px;margin:0 auto;padding-block:8px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* progreso: perfil de subida */
+.alt{margin:14px 0 30px}
+.alt svg{display:block;width:100%;height:58px;overflow:visible}
+.alt .ruta{fill:none;stroke:var(--linea);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.alt .hecho{fill:none;stroke:var(--tinta);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:stroke-dashoffset .5s ease}
+.alt circle{fill:var(--niebla);stroke:var(--linea);stroke-width:3;transition:fill .3s,stroke .3s}
+.alt circle.on{fill:var(--tinta);stroke:var(--tinta)}
+.alt circle.cima{stroke:var(--lima-o)}
+.alt circle.cima.on{fill:var(--lima);stroke:var(--lima-o)}
+.alt__t{display:flex;justify-content:space-between;font-size:.84rem;color:var(--granito);margin-top:6px;font-variant-numeric:tabular-nums}
+
+h1{margin:0 0 .35em;font-weight:800;font-variation-settings:"wdth" 116;font-size:clamp(1.9rem,5.4vw,2.9rem);line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
+.sub{color:#36424a;margin:0 0 26px;max-width:36em}
+.step[hidden]{display:none}
+.step{animation:in .35s ease both}
+@keyframes in{from{opacity:.0;transform:translateY(8px)}to{opacity:1;transform:none}}
+fieldset{border:0;margin:0 0 26px;padding:0;min-width:0}
+legend{font-weight:700;font-size:1.08rem;margin-bottom:12px;padding:0}
+.hint{font-size:.9rem;color:var(--granito);margin:-6px 0 12px}
+
+/* opciones */
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts--1{grid-template-columns:1fr}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opt span{display:block;height:100%;padding:16px 18px 16px 50px;background:var(--papel);border:2px solid transparent;border-radius:14px;cursor:pointer;transition:border-color .15s,background .15s;position:relative}
+.opt span::before{content:"";position:absolute;left:16px;top:18px;width:20px;height:20px;border-radius:50%;border:2px solid var(--granito);background:var(--papel)}
+.opt input[type=checkbox]+span::before{border-radius:6px}
+.opt b{display:block;font-weight:700}
+.opt small{display:block;color:var(--granito);font-size:.9rem;margin-top:2px}
+.opt:hover span{border-color:var(--linea)}
+.opt input:focus-visible+span{outline:3px solid var(--tinta);outline-offset:2px}
+.opt input:checked+span{border-color:var(--tinta);background:#fff}
+.opt input:checked+span::before{border-color:var(--tinta);background:var(--tinta);box-shadow:inset 0 0 0 4px #fff}
+.opt input[type=checkbox]:checked+span::before{background:var(--tinta) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/14px no-repeat;box-shadow:none}
+.opt input:disabled+span{opacity:.45;cursor:not-allowed}
+
+/* campos */
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 14px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field--full{grid-column:1/-1}
+.field label{font-weight:600;font-size:.96rem}
+.field label i{font-style:normal;font-weight:400;color:var(--granito)}
+input[type=text],input[type=email],input[type=tel],textarea{font:inherit;color:var(--tinta);background:var(--papel);border:2px solid var(--linea);border-radius:12px;padding:13px 14px;width:100%}
+textarea{min-height:96px;resize:vertical}
+input[type=text]:focus,input[type=email]:focus,input[type=tel]:focus,textarea:focus{outline:none;border-color:var(--tinta);background:#fff}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:.93rem;color:#36424a;margin-top:6px}
+.check input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--tinta);flex:none}
+.err{color:var(--aviso);font-weight:600;font-size:.95rem;margin:0 0 14px}
+.err[hidden]{display:none}
+
+/* navegación */
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;padding-top:20px;border-top:1px solid var(--linea)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;font:700 1.02rem/1 var(--f);font-variation-settings:"wdth" 108;border:2px solid var(--tinta);background:var(--tinta);color:#fff;cursor:pointer;text-decoration:none}
+.btn--lima{background:var(--lima);border-color:var(--lima);color:var(--tinta)}
+.btn--ghost{background:transparent;color:var(--tinta);border-color:transparent;padding:0 8px}
+.btn--ghost[hidden]{visibility:hidden;display:inline-flex}
+.btn--line{background:transparent;color:var(--tinta)}
+.btn svg{width:20px;height:20px}
+
+/* resultado */
+.res h1{font-size:clamp(2rem,6vw,3.2rem)}
+.ticket{background:var(--papel);border-radius:16px;padding:22px 22px 8px;margin:22px 0 26px;position:relative}
+.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:var(--niebla);transform:translateY(-50%)}
+.ticket::before{left:-11px}.ticket::after{right:-11px}
+.ticket dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:0 0 14px}
+.ticket dt{color:var(--granito);font-size:.92rem}
+.ticket dd{margin:0;font-weight:600;min-width:0}
+.next{list-style:none;padding:0;margin:0 0 24px;counter-reset:n}
+.next li{counter-increment:n;position:relative;padding:10px 0 10px 42px;border-top:1px solid var(--linea)}
+.next li::before{content:counter(n);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:var(--tinta);color:#fff;font-weight:800;font-size:.9rem;display:grid;place-items:center}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.oscar{margin-top:34px;background:var(--sierra);color:#dfe7e1;border-radius:16px;padding:20px 22px}
+.oscar h2{margin:0 0 6px;font-size:1.1rem;font-variation-settings:"wdth" 110}
+.oscar p{margin:0 0 6px;font-size:.93rem;color:#b9c7be}
+.oscar code{font:600 .9rem/1.4 ui-monospace,Menlo,monospace;color:var(--lima)}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:800;font-size:.85rem;margin-left:6px}
+.pill--A{background:var(--lima);color:var(--tinta)}.pill--B{background:#f2d36b;color:var(--tinta)}.pill--C{background:#cfd6d2;color:var(--tinta)}
+
+@media (max-width:560px){
+  .opts,.fields{grid-template-columns:1fr}
+  .btn{min-height:52px}
+  .nav .btn:not(.btn--ghost){flex:1}
+}
+@media (prefers-reduced-motion:reduce){.step{animation:none}.alt .hecho{transition:none}}
+</style>
+
+
+<style>body{min-height:100vh}.check a{color:inherit}</style>
+</head><body>
+<div class="proto" id="proto">Prototipo para revisar. Las respuestas no se envían a ningún sitio.</div>
+<header class="top">
+  <a class="logo" href="./"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>Tu Modo Avión</a>
+  <a class="back" href="./">Volver a la web</a>
+</header>
+
+<main>
+  <div class="alt" aria-hidden="true">
+    <svg viewBox="0 0 600 58" preserveAspectRatio="none">
+      <polyline class="ruta" points="8,50 120,42 240,34 360,24 480,14 592,6"/>
+      <polyline class="hecho" id="hecho" points="8,50 120,42 240,34 360,24 480,14 592,6"/>
+    </svg>
+    <div class="alt__t"><span>Despacho · 600 m</span><span id="altTxt">Tramo 1 de 6</span><span>Cima · 2.000 m</span></div>
+  </div>
+
+  <form id="f" novalidate>
+    <!-- 1 -->
+    <section class="step" data-step="1">
+      <h1>¿Qué te gustaría hacer?</h1>
+      <p class="sub">Seis preguntas cortas para que Óscar llegue a la llamada sabiendo de qué va tu caso. Son unos 2 minutos.</p>
+      <fieldset><legend>Formato</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="formato" value="One & One" id="fm1"><span><b>One &amp; One</b><small>Un reto solo para ti, con Óscar</small></span></label>
+          <label class="opt"><input type="radio" name="formato" value="Membership" id="fm2"><span><b>Membership</b><small>Grupo de empresarios, retos trimestrales</small></span></label>
+          <label class="opt"><input type="radio" name="formato" value="Desconecta por un día" id="fm3"><span><b>Desconecta por un día</b><small>Media jornada o día completo</small></span></label>
+          <label class="opt"><input type="radio" name="formato" value="Aún no lo sé" id="fm4"><span><b>Aún no lo sé</b><small>Que Óscar me oriente</small></span></label>
+        </div>
+      </fieldset>
+    </section>
+
+    <!-- 2 -->
+    <section class="step" data-step="2" hidden>
+      <h1>Cuéntanos de dónde vienes</h1>
+      <p class="sub">El reto cambia mucho si llevas un equipo de cuarenta personas o si lo haces todo tú.</p>
+      <fieldset><legend>¿Qué te describe mejor?</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="rol" value="Empresario con equipo" id="r1"><span><b>Empresario o empresaria</b><small>Con equipo a tu cargo</small></span></label>
+          <label class="opt"><input type="radio" name="rol" value="Directivo" id="r2"><span><b>Directivo o directiva</b><small>En una empresa que no es tuya</small></span></label>
+          <label class="opt"><input type="radio" name="rol" value="Emprendedor" id="r3"><span><b>Emprendedor o emprendedora</b><small>Arrancando un proyecto</small></span></label>
+          <label class="opt"><input type="radio" name="rol" value="Autónomo" id="r4"><span><b>Autónomo o autónoma</b><small>Trabajas por tu cuenta</small></span></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>¿Cuántas personas dependen de ti en el trabajo?</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="equipo" value="Solo yo" id="e1"><span><b>Solo yo</b></span></label>
+          <label class="opt"><input type="radio" name="equipo" value="2 a 10" id="e2"><span><b>De 2 a 10</b></span></label>
+          <label class="opt"><input type="radio" name="equipo" value="11 a 50" id="e3"><span><b>De 11 a 50</b></span></label>
+          <label class="opt"><input type="radio" name="equipo" value="Más de 50" id="e4"><span><b>Más de 50</b></span></label>
+        </div>
+      </fieldset>
+    </section>
+
+    <!-- 3 -->
+    <section class="step" data-step="3" hidden>
+      <h1>¿Qué es lo que más te pesa ahora?</h1>
+      <p class="sub">Marca una o dos. Es lo que usamos para elegir el tipo de reto, como en Farmocio.</p>
+      <fieldset><legend>Lo que más te pesa</legend>
+        <p class="hint">Hasta 2 opciones</p>
+        <div class="opts opts--1" id="sintomas">
+          <label class="opt"><input type="checkbox" name="sintoma" value="Insomnio y rumiación" id="s1"><span><b>Duermo mal</b><small>La cabeza no se apaga por la noche</small></span></label>
+          <label class="opt"><input type="checkbox" name="sintoma" value="Bloqueo al decidir" id="s2"><span><b>Me cuesta decidir</b><small>Aplazo las decisiones importantes</small></span></label>
+          <label class="opt"><input type="checkbox" name="sintoma" value="Necesidad de controlarlo todo" id="s3"><span><b>No consigo delegar</b><small>Todo pasa por mí</small></span></label>
+          <label class="opt"><input type="checkbox" name="sintoma" value="Soledad del líder" id="s4"><span><b>Me siento solo con el negocio</b><small>No tengo con quién hablar de lo que pesa</small></span></label>
+          <label class="opt"><input type="checkbox" name="sintoma" value="Cabeza saturada" id="s5"><span><b>Voy saturado</b><small>Necesito cortar en seco</small></span></label>
+        </div>
+      </fieldset>
+      <div class="field field--full"><label for="otro">Si quieres, cuéntalo con tus palabras <i>(opcional)</i></label><textarea id="otro" name="otro" maxlength="400" placeholder="Por ejemplo: llevo un año sin vacaciones y tengo que decidir si vendo una parte de la empresa."></textarea></div>
+    </section>
+
+    <!-- 4 -->
+    <section class="step" data-step="4" hidden>
+      <h1>¿Cómo te mueves ahora mismo?</h1>
+      <p class="sub">No hace falta estar en forma: el nivel físico se adapta a ti. Esto solo sirve para elegir el punto de partida.</p>
+      <fieldset><legend>Tu actividad habitual</legend>
+        <div class="opts opts--1">
+          <label class="opt"><input type="radio" name="actividad" value="Poca actividad" id="a1"><span><b>Poca actividad</b><small>Del coche a la oficina y de la oficina al sofá</small></span></label>
+          <label class="opt"><input type="radio" name="actividad" value="Camino a veces" id="a2"><span><b>Camino o salgo en bici de vez en cuando</b></span></label>
+          <label class="opt"><input type="radio" name="actividad" value="Deporte regular" id="a3"><span><b>Hago deporte 2 o 3 veces por semana</b></span></label>
+          <label class="opt"><input type="radio" name="actividad" value="Montaña habitual" id="a4"><span><b>Voy a la montaña a menudo</b><small>Trekking, carreras, escalada…</small></span></label>
+        </div>
+      </fieldset>
+      <p class="hint">Si hay algo de tu salud que Óscar deba tener en cuenta, coméntaselo en la llamada. Aquí no lo pedimos.</p>
+    </section>
+
+    <!-- 5 -->
+    <section class="step" data-step="5" hidden>
+      <h1>¿Cuándo y con qué inversión?</h1>
+      <p class="sub">Así Óscar te propone algo que puedas hacer de verdad, sin perder el tiempo ninguno de los dos.</p>
+      <fieldset><legend>¿Cuándo te gustaría hacerlo?</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="plazo" value="Este mes" id="p1"><span><b>Este mes</b></span></label>
+          <label class="opt"><input type="radio" name="plazo" value="En 1 a 3 meses" id="p2"><span><b>En 1 a 3 meses</b></span></label>
+          <label class="opt"><input type="radio" name="plazo" value="En 3 a 6 meses" id="p3"><span><b>En 3 a 6 meses</b></span></label>
+          <label class="opt"><input type="radio" name="plazo" value="Solo estoy mirando" id="p4"><span><b>Solo estoy mirando</b></span></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>¿Qué inversión tienes en mente?</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="inversion" value="Menos de 300 €" id="i1"><span><b>Menos de 300 €</b></span></label>
+          <label class="opt"><input type="radio" name="inversion" value="300 a 800 €" id="i2"><span><b>De 300 a 800 €</b></span></label>
+          <label class="opt"><input type="radio" name="inversion" value="800 a 2.000 €" id="i3"><span><b>De 800 a 2.000 €</b></span></label>
+          <label class="opt"><input type="radio" name="inversion" value="Más de 2.000 €" id="i4"><span><b>Más de 2.000 €</b></span></label>
+          <label class="opt field--full"><input type="radio" name="inversion" value="Prefiero hablarlo" id="i5"><span><b>Prefiero hablarlo con Óscar</b></span></label>
+        </div>
+      </fieldset>
+    </section>
+
+    <!-- 6 -->
+    <section class="step" data-step="6" hidden>
+      <h1>¿Dónde te encuentra Óscar?</h1>
+      <p class="sub">Último tramo. Óscar revisa cada solicitud personalmente y te contesta en un día laborable.</p>
+      <div class="fields">
+        <div class="field"><label for="nombre">Nombre</label><input type="text" id="nombre" name="nombre" autocomplete="given-name"></div>
+        <div class="field"><label for="empresa">Empresa <i>(opcional)</i></label><input type="text" id="empresa" name="empresa" autocomplete="organization"></div>
+        <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" inputmode="email"></div>
+        <div class="field"><label for="tel">Teléfono</label><input type="tel" id="tel" name="tel" autocomplete="tel" inputmode="tel" placeholder="600 000 000"></div>
+      </div>
+      <fieldset style="margin-top:22px"><legend>¿Cómo prefieres que te contacte?</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="via" value="WhatsApp" id="v1"><span><b>WhatsApp</b></span></label>
+          <label class="opt"><input type="radio" name="via" value="Llamada" id="v2"><span><b>Llamada</b></span></label>
+          <label class="opt"><input type="radio" name="via" value="Email" id="v3"><span><b>Email</b></span></label>
+          <label class="opt"><input type="radio" name="via" value="Videollamada" id="v4"><span><b>Videollamada</b></span></label>
+        </div>
+      </fieldset>
+      <label class="check" for="ok"><input type="checkbox" id="ok" name="ok">He leído la <a href="legal.html#privacidad" target="_blank" rel="noopener">política de privacidad</a> y acepto que Óscar Escribano use estos datos para responder a mi solicitud.</label>
+      <label class="check" for="nl"><input type="checkbox" id="nl" name="nl">También quiero recibir la newsletter quincenal de Desconecta.</label>
+    </section>
+
+    <p class="err" id="err" role="alert" hidden></p>
+    <div class="nav" id="nav">
+      <button class="btn btn--ghost" type="button" id="prev" hidden>Atrás</button>
+      <button class="btn" type="submit" id="next">Siguiente</button>
+    </div>
+  </form>
+
+  <!-- resultado -->
+  <section class="res" id="res" hidden>
+    <h1 id="resT">Solicitud recibida</h1>
+    <p class="sub" id="resP"></p>
+    <div class="ticket"><dl id="resumen"></dl></div>
+    <ol class="next" id="pasos"></ol>
+    <div class="btns" id="resBtns"></div>
+    <div class="oscar" id="oscar">
+      <h2>Lo que le llega a Óscar <span class="pill" id="pill"></span></h2>
+      <p id="oscarTxt"></p>
+      <p>Esta caja solo sale en el prototipo. En la web real, la persona no ve su puntuación.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+var CFG = {
+  prototipo: false,                 // en la web real: false
+  brevoAction: '',                 // URL del formulario de Brevo "Solicitudes Tu Modo Avión"
+  whatsapp: '34636499798'
+};
+var d=document, f=d.getElementById('f'), steps=[].slice.call(d.querySelectorAll('.step')), N=steps.length, cur=1;
+var prev=d.getElementById('prev'), next=d.getElementById('next'), err=d.getElementById('err');
+var hecho=d.getElementById('hecho'), L=hecho.getTotalLength ? hecho.getTotalLength() : 600;
+var PTS=[[8,50],[120,42],[240,34],[360,24],[480,14],[592,6]], NS='http://www.w3.org/2000/svg', svg=hecho.ownerSVGElement, dots=[];
+PTS.forEach(function(p,i){var c=d.createElementNS(NS,'circle');c.setAttribute('cx',p[0]);c.setAttribute('cy',p[1]);c.setAttribute('r',6);if(i===5)c.setAttribute('class','cima');svg.appendChild(c);dots.push(c);});
+hecho.style.strokeDasharray=L;
+if(!CFG.prototipo){d.getElementById('proto').hidden=true;d.getElementById('oscar').hidden=true;}
+
+function val(n){var el=f.querySelector('input[name="'+n+'"]:checked');return el?el.value:'';}
+function vals(n){return [].map.call(f.querySelectorAll('input[name="'+n+'"]:checked'),function(e){return e.value;});}
+function show(n,init){
+  steps.forEach(function(s){s.hidden=+s.dataset.step!==n;});
+  prev.hidden=n===1; next.textContent=n===N?'Enviar solicitud':'Siguiente';
+  if(n===N){next.classList.add('btn--lima');}else{next.classList.remove('btn--lima');}
+  var segs=[0,.18,.37,.58,.79,1][n-1]; hecho.style.strokeDashoffset=L*(1-segs);
+  dots.forEach(function(c,i){c.classList.toggle('on',i<n);});
+  d.getElementById('altTxt').textContent='Tramo '+n+' de '+N;
+  err.hidden=true; cur=n;
+  if(init)return;
+  var h=steps[n-1].querySelector('h1'); h.setAttribute('tabindex','-1'); h.focus({preventScroll:true});
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function check(n){
+  if(n===1&&!val('formato'))return 'Elige un formato, o «Aún no lo sé».';
+  if(n===2&&!val('rol'))return 'Elige la opción que mejor te describe.';
+  if(n===2&&!val('equipo'))return 'Indica cuántas personas dependen de ti.';
+  if(n===3&&!vals('sintoma').length&&!f.otro.value.trim())return 'Marca al menos una opción o escríbelo con tus palabras.';
+  if(n===4&&!val('actividad'))return 'Elige tu nivel de actividad.';
+  if(n===5&&!val('plazo'))return 'Indica cuándo te gustaría hacerlo.';
+  if(n===5&&!val('inversion'))return 'Elige una inversión o «Prefiero hablarlo».';
+  if(n===6){
+    if(!f.nombre.value.trim())return 'Escribe tu nombre.';
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim()))return 'Revisa el email: le falta algo.';
+    if(f.tel.value.replace(/\D/g,'').length<9)return 'Escribe un teléfono de al menos 9 cifras.';
+    if(!val('via'))return 'Elige cómo prefieres que te contacte.';
+    if(!f.ok.checked)return 'Marca la casilla de privacidad para enviar la solicitud.';
+  }
+  return '';
+}
+// máximo 2 síntomas
+d.getElementById('sintomas').addEventListener('change',function(){
+  var on=vals('sintoma').length>=2;
+  [].forEach.call(f.querySelectorAll('input[name=sintoma]'),function(c){c.disabled=on&&!c.checked;});
+});
+prev.addEventListener('click',function(){if(cur>1)show(cur-1);});
+f.addEventListener('submit',function(e){
+  e.preventDefault();
+  var m=check(cur); if(m){err.textContent=m;err.hidden=false;return;}
+  if(cur<N){show(cur+1);return;}
+  finish();
+});
+
+// puntuación interna (0 a 9)
+function score(r){
+  var s=0;
+  s+={'Este mes':3,'En 1 a 3 meses':2,'En 3 a 6 meses':1}[r.plazo]||0;
+  s+={'Más de 2.000 €':3,'800 a 2.000 €':2,'300 a 800 €':1,'Prefiero hablarlo':1}[r.inversion]||0;
+  s+={'Empresario con equipo':2,'Directivo':2,'Emprendedor':1,'Autónomo':1}[r.rol]||0;
+  s+={'One & One':1,'Membership':1}[r.formato]||0;
+  return s;
+}
+function finish(){
+  var r={formato:val('formato'),rol:val('rol'),equipo:val('equipo'),sintomas:vals('sintoma').join(', '),otro:f.otro.value.trim(),
+    actividad:val('actividad'),plazo:val('plazo'),inversion:val('inversion'),nombre:f.nombre.value.trim(),empresa:f.empresa.value.trim(),
+    email:f.email.value.trim(),tel:f.tel.value.trim(),via:val('via'),nl:f.nl.checked};
+  var s=score(r), nivel=s>=6?'A':s>=3?'B':'C';
+  if(r.formato==='Aún no lo sé'){r.recomendado=nivel==='C'?'Desconecta por un día':'One & One';}
+  // envío real (Brevo). En el prototipo no se envía nada.
+  if(!CFG.prototipo&&CFG.brevoAction){
+    var b=new URLSearchParams({EMAIL:r.email,NOMBRE:r.nombre,SMS:r.tel,EMPRESA:r.empresa,FORMATO:r.formato,ROL:r.rol,EQUIPO:r.equipo,
+      SINTOMAS:r.sintomas+(r.otro?' · '+r.otro:''),ACTIVIDAD:r.actividad,PLAZO:r.plazo,INVERSION:r.inversion,CONTACTO:r.via,
+      PUNTUACION:String(s),NIVEL:nivel,NEWSLETTER:r.nl?'Sí':'No',email_address_check:'',locale:'es',html_type:'simple'});
+    fetch(CFG.brevoAction,{method:'POST',mode:'no-cors',body:b}).catch(function(){});
+  }
+  var nom=r.nombre.split(' ')[0];
+  var por={'WhatsApp':'WhatsApp','Llamada':'teléfono','Email':'email','Videollamada':'videollamada'}[r.via];
+  var formato=r.formato==='Aún no lo sé'?r.recomendado+' (recomendado)':r.formato;
+  var T,P,P2,B;
+  var waMsg='Hola Óscar, soy '+r.nombre+'. Acabo de enviar la solicitud de Tu Modo Avión ('+formato+'). Me pasa: '+(r.sintomas||r.otro)+'. Plazo: '+r.plazo+'.';
+  var wa='https://wa.me/'+CFG.whatsapp+'?text='+encodeURIComponent(waMsg);
+  if(nivel==='A'){
+    T='Gracias, '+nom+'. Óscar ya tiene tu solicitud.';
+    P='Por lo que nos cuentas, encajas con lo que hacemos. Óscar la revisa hoy mismo y te contacta por '+por+' en un día laborable como mucho.';
+    P2=['Óscar te contacta por '+por+' para una llamada de 20 minutos.','Te envía una propuesta de reto con fechas y precio cerrado.','Reservas y empezáis a preparar la salida.'];
+    B='<a class="btn btn--lima" href="'+wa+'" target="_blank" rel="noopener">Adelantarme por WhatsApp</a><a class="btn btn--line" href="./">Volver a la web</a>';
+  }else if(nivel==='B'){
+    T='Gracias, '+nom+'. Solicitud recibida.';
+    P='Óscar la revisa personalmente y te escribe en uno o dos días laborables para ver qué formato te encaja mejor.';
+    P2=['Óscar te escribe por '+por+' con un par de preguntas.','Te propone el formato y las fechas que mejor te encajan.','Si te convence, reservas.'];
+    B='<a class="btn btn--lima" href="'+wa+'" target="_blank" rel="noopener">Escribir a Óscar por WhatsApp</a><a class="btn btn--line" href="./">Volver a la web</a>';
+  }else{
+    T='Gracias, '+nom+'. Te leemos.';
+    P='Si todavía estás mirando, la mejor forma de empezar es un Desconecta por un día: media jornada en la sierra para probar sin comprometerte. Óscar te escribe con las próximas fechas.';
+    P2=['Te enviamos las próximas fechas de Desconecta por un día.','Mientras, la newsletter te trae una salida y un consejo cada dos semanas.','Cuando quieras dar el paso, escribes y lo diseñáis juntos.'];
+    B='<a class="btn btn--lima" href="https://desconectatrail.com/#newsletter" target="_blank" rel="noopener">Apuntarme a la newsletter</a><a class="btn btn--line" href="./">Volver a la web</a>';
+  }
+  // Sin formulario de Brevo conectado: la solicitud se envía por WhatsApp con todas las respuestas
+  if(!CFG.prototipo&&!CFG.brevoAction){
+    var L=['Hola Óscar, quiero hacer una solicitud de Tu Modo Avión.','',
+      'Nombre: '+r.nombre+(r.empresa?' ('+r.empresa+')':''),
+      'Formato: '+r.formato,
+      'Perfil: '+r.rol+', '+r.equipo.toLowerCase()+' en el equipo',
+      'Lo que me pesa: '+(r.sintomas||'-')];
+    if(r.otro)L.push('Con mis palabras: '+r.otro);
+    L.push('Actividad: '+r.actividad,'Cuándo: '+r.plazo,'Inversión: '+r.inversion,'Contacto preferido: '+r.via,'Teléfono: '+r.tel,'Email: '+r.email);
+    if(r.nl)L.push('También quiero la newsletter de Desconecta.');
+    var full='https://wa.me/'+CFG.whatsapp+'?text='+encodeURIComponent(L.join('\n'));
+    window.open(full,'_blank');
+    T='Último paso, '+nom+': envía el WhatsApp';
+    P='Se ha abierto WhatsApp con tu solicitud ya escrita. Pulsa enviar y Óscar la revisará personalmente. Si no se ha abierto, usa el botón de abajo.';
+    P2=['Envías el WhatsApp con tu solicitud.'].concat(P2);
+    B='<a class="btn btn--lima" href="'+full+'" target="_blank" rel="noopener">Abrir WhatsApp con mi solicitud</a><a class="btn btn--line" href="./">Volver a la web</a>';
+  }
+  d.getElementById('resT').textContent=T; d.getElementById('resP').textContent=P;
+  var rows=[['Formato',formato],['Perfil',r.rol+', '+r.equipo.toLowerCase()],['Lo que te pesa',r.sintomas||r.otro],['Cuándo',r.plazo],['Contacto',r.via+', '+r.tel]];
+  d.getElementById('resumen').innerHTML='';
+  rows.forEach(function(x){var dt=d.createElement('dt'),dd=d.createElement('dd');dt.textContent=x[0];dd.textContent=x[1];d.getElementById('resumen').append(dt,dd);});
+  var ol=d.getElementById('pasos');ol.innerHTML='';P2.forEach(function(t){var li=d.createElement('li');li.textContent=t;ol.appendChild(li);});
+  d.getElementById('resBtns').innerHTML=B;
+  var pill=d.getElementById('pill');pill.textContent='Nivel '+nivel+' · '+s+' de 9';pill.className='pill pill--'+nivel;
+  d.getElementById('oscarTxt').innerHTML='Email de aviso: <code>Nueva solicitud '+nivel+' · '+r.nombre.replace(/[<&]/g,'')+' · '+formato.replace(/[<&]/g,'')+'</code>. '+
+    (nivel==='A'?'Prioridad alta: llamar hoy.':nivel==='B'?'Responder en 48 h.':'Enviar fechas de Desconecta por un día y dejar en la newsletter.');
+  f.hidden=true; d.querySelector('.alt').hidden=true;
+  var res=d.getElementById('res'); res.hidden=false; window.scrollTo({top:0,behavior:'smooth'});
+  var h=d.getElementById('resT'); h.setAttribute('tabindex','-1'); h.focus({preventScroll:true});
+}
+// preselección desde la landing: solicitud.html#oneone | #membership | #dia
+var pre={oneone:'fm1',membership:'fm2',dia:'fm3'}[location.hash.slice(1)]; if(pre){d.getElementById(pre).checked=true;}
+show(1,true);
+})();
+</script>
+
+</body></html>

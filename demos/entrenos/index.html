@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8D96RDQWXB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-8D96RDQWXB');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Entrenos DesconectaTrail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: app de entreno real, cercana y clara, sin adornos
+   IDEA: la hoja de la semana pegada en la nevera, que se recoloca sola
+   PICTURE: el propio móvil con la app funcionando
+   COLOUR and TYPE: pizarra, liquen y rescate de DesconectaTrail; Big Shoulders + Atkinson Hyperlegible
+   LAYOUT: texto corto a la izquierda, el móvil a la derecha; en pantalla estrecha, uno debajo del otro */
+:root{color-scheme:light dark;--bg:light-dark(#e7eae1,#141c1a);--ink:light-dark(#1f2b29,#e7eae1);--soft:light-dark(#55625f,#a9b3ad);--card:light-dark(#ffffff,#1f2b29);--line:light-dark(#d3d8cc,#33413e);--acc:#ff5b14;--blue:light-dark(#0b4f9c,#7fb2ee);--ok:light-dark(#2e6b3f,#8fd3a2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(24px,4vw,56px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(28px,5vw,72px);align-items:start}
+.intro h1{font-size:clamp(40px,5.4vw,64px);font-weight:800}
+.intro .lead{font-size:18px;max-width:34em;margin:18px 0 26px}
+.steps{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:14px;max-width:34em}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+.steps b{font-family:"Big Shoulders Display",sans-serif;font-size:30px;line-height:1;color:var(--acc)}
+.price{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.price span{background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;font-weight:700;white-space:nowrap}
+.price span.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.note{font-size:14px;color:var(--soft);max-width:34em;border-left:3px solid var(--acc);padding-left:12px}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);padding:0;gap:0}.intro{padding:28px 16px 40px}.intro h1{font-size:40px}}
+</style>
+<div class="wrap">
+<section class="intro">
+<h1>Tu plan de trail, semana a semana</h1>
+<p class="lead">Entrenos pensados para tu carrera y para tu semana de verdad. Si un día no puedes, el plan se recoloca solo y la sesión importante no se pierde.</p>
+<ol class="steps">
+<li><b>1</b><span>Rellenas tu ficha: carrera objetivo, días que tienes libres y cómo quieres afrontarla.</span></li>
+<li><b>2</b><span>Cada lunes tienes tu semana. Marcas lo que haces y, si surge algo, pulsas «hoy no puedo».</span></li>
+<li><b>3</b><span>El domingo haces el repaso en un minuto y la semana siguiente se ajusta a cómo estás.</span></li>
+</ol>
+<div class="price"><span>10 € al mes</span><span class="alt">Nutrición: 10 € más</span></div>
+<p class="note">Demo privada para los socios de Team Isla Sport. Todos los datos son de ejemplo. Los planes los firmará un entrenador titulado y los menús un dietista-nutricionista colegiado, los dos por confirmar.</p>
+</section>
+
+<style>
+.phone{background:var(--ink);border-radius:42px;padding:12px;box-shadow:0 30px 60px -30px rgba(20,28,26,.55)}
+.screen{background:var(--bg);border-radius:32px;height:min(780px,86vh);display:flex;flex-direction:column;overflow:hidden;position:relative}
+.top{padding:18px 18px 10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:22px;letter-spacing:.5px}
+.brand i{font-style:normal;color:var(--acc)}
+.who{font-size:13px;color:var(--soft);text-align:right}
+.view{flex:1;overflow-y:auto;padding:4px 16px 20px}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);background:var(--card)}
+.tabs button{border:0;background:none;padding:10px 2px 12px;min-height:56px;font-size:13px;color:var(--soft);cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--acc);font-weight:700;box-shadow:inset 0 3px 0 var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px}
+.h2{font-size:30px;font-weight:800;margin:6px 0 2px}
+.sub{color:var(--soft);font-size:14px;margin:0}
+.btn{border:0;border-radius:12px;min-height:44px;padding:10px 14px;font-weight:700;cursor:pointer;background:var(--ink);color:var(--bg)}
+.btn.acc{background:var(--acc);color:#fff}.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.toast{position:absolute;left:12px;right:12px;bottom:70px;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 14px;display:none;gap:10px;align-items:center;justify-content:space-between;font-size:14px;z-index:5}
+.toast.on{display:flex}
+@media(max-width:860px){.phone{order:-1;background:none;border-radius:0;padding:0;box-shadow:none}.screen{border-radius:0;height:100vh;height:100dvh}}.toast button{background:none;border:2px solid currentColor;color:inherit;border-radius:10px;padding:6px 10px;font-weight:700;cursor:pointer;min-height:40px}
+</style>
+<div class="phone"><div class="screen" id="scr">
+<div class="top"><div class="brand">Desconecta<i>Trail</i></div><div class="who" id="who">Laura · semana 6 de 19</div></div>
+<div class="view" id="view" aria-live="polite"></div>
+<div class="toast" id="toast"><span id="tmsg"></span><button id="tundo" type="button">Deshacer</button></div>
+<nav class="tabs" role="tablist" id="tabs">
+<button role="tab" data-v="semana" aria-selected="true">Semana</button>
+<button role="tab" data-v="repaso" aria-selected="false">Repaso</button>
+<button role="tab" data-v="carrera" aria-selected="false">Carrera</button>
+<button role="tab" data-v="nutri" aria-selected="false">Nutrición</button>
+<button role="tab" data-v="ficha" aria-selected="false">Ficha</button>
+</nav>
+</div></div>
+</div>
+
+<style>
+.meter{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0 4px}.meter i{display:block;height:100%;background:var(--acc)}
+.day{display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.day:last-child{border-bottom:0}
+.dl{font-family:"Big Shoulders Display",sans-serif;font-size:24px;font-weight:800;line-height:1}
+.dl small{display:block;font:13px "Atkinson Hyperlegible",sans-serif;color:var(--soft)}
+.dl.today{color:var(--acc)}
+.ses{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.ses.main{border-left:5px solid var(--acc)}.ses.done{opacity:.7}
+.ses h3{font-size:22px;font-weight:600}.ses p{margin:2px 0 10px;font-size:14px;color:var(--soft)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:8px;background:var(--bg);margin-right:6px}
+.tag.m{background:var(--acc);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.free{color:var(--soft);font-size:14px;align-self:center}
+.next{margin-top:8px;font-size:14px}
+.seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.seg button{min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+label{display:block;font-weight:700;font-size:15px;margin-top:10px}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;min-height:44px;font-size:16px;border:2px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card);margin-top:4px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px}
+.chk input{width:22px;height:22px;margin-top:2px;flex:none}
+.res{border:2px solid var(--acc)}
+.big{font-family:"Big Shoulders Display",sans-serif;font-size:clamp(44px,12vw,64px);font-weight:800;line-height:1}
+.fig{position:relative;height:150px;margin-top:8px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.phases{display:grid;grid-template-columns:7fr 6fr 3fr 3fr;gap:3px;margin:10px 0 4px}
+.phases div{background:var(--line);border-radius:6px;padding:6px;font-size:13px;font-weight:700;text-align:center;overflow:hidden;white-space:nowrap}
+.phases .now{background:var(--blue);color:#fff}
+.bar{display:grid;grid-template-columns:30px minmax(0,1fr) 62px;gap:8px;align-items:center;font-size:13px;margin:5px 0}
+.bar span:last-child{text-align:right;white-space:nowrap}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--blue)}
+ul.list{margin:6px 0 0;padding-left:18px;font-size:14px}
+.chips{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:6px}
+.chips button{min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);font-weight:700;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.small{font-size:13px;color:var(--soft)}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.up{display:inline-flex;align-items:center;margin-top:8px;font-weight:700}
+.vh:focus-visible+label{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+
+<script>
+{
+const D=['L','M','X','J','V','S','D'],DN=['lunes','martes','miércoles','jueves','viernes','sábado','domingo'],HOY=2;
+const st={perfil:'acabar',nombre:'Laura',dias:[1,0,1,1,1,1,1],peso:62,
+ carrera:{nombre:'Trail de ejemplo',fecha:'2027-03-07',km:25,dmas:1200},
+ ses:[
+  {id:1,d:0,t:'Rodaje suave',min:40,z:'Ritmo cómodo, puedes hablar',m:false,k:'run',ok:true},
+  {id:2,d:2,t:'Cuestas',min:50,z:'8 subidas de 2 min fuerte, bajada andando',m:true,k:'run',ok:false},
+  {id:3,d:3,t:'Fuerza',min:30,z:'Piernas y tronco, en casa',m:false,k:'fza',ok:false},
+  {id:4,d:5,t:'Tirada larga',min:100,z:'1 h 40 min con unos 600 m de desnivel',m:true,k:'run',ok:false},
+  {id:5,d:6,t:'Regenerativo',min:30,z:'Muy suave o caminar rápido',m:false,k:'run',ok:false}],
+ prox:[],quitadas:[],rep:null,prof:null,undo:null,view:'semana'};
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tt=null;
+function toast(msg,undo){$('#tmsg').textContent=msg;st.undo=undo||null;$('#tundo').style.display=undo?'':'none';$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),6000)}
+function snap(){return JSON.stringify({ses:st.ses,prox:st.prox,quitadas:st.quitadas})}
+function restore(s){const o=JSON.parse(s);st.ses=o.ses;st.prox=o.prox;st.quitadas=o.quitadas}
+
+function noPuedo(id){
+ const s=st.ses.find(x=>x.id===id),antes=snap(),from=Math.max(s.d,HOY);
+ const en=d=>st.ses.filter(x=>x.d===d&&x.id!==id);
+ const libre=d=>st.dias[d]&&!en(d).length;
+ const juntoPrincipal=d=>st.ses.some(x=>x.m&&x.id!==id&&Math.abs(x.d-d)===1);
+ const huecos=[];for(let d=from+1;d<7;d++)huecos.push(d);
+ let dest=huecos.find(d=>libre(d)&&!(s.m&&juntoPrincipal(d)));
+ if(dest!==undefined){s.d=dest;toast(`${s.t} pasa al ${DN[dest]}.`,antes);render();return}
+ if(s.m){
+  const cambio=huecos.find(d=>st.dias[d]&&en(d).length===1&&!en(d)[0].m&&!juntoPrincipal(d));
+  if(cambio!==undefined){
+   const suave=en(cambio)[0];s.d=cambio;
+   const otro=huecos.find(d=>d!==cambio&&libre(d));
+   if(otro!==undefined){suave.d=otro;toast(`${s.t} pasa al ${DN[cambio]} y ${suave.t.toLowerCase()}, al ${DN[otro]}.`,antes)}
+   else{st.ses=st.ses.filter(x=>x.id!==suave.id);st.quitadas.push(suave);toast(`${s.t} pasa al ${DN[cambio]}. ${suave.t} se quita esta semana.`,antes)}
+   render();return}
+  st.ses=st.ses.filter(x=>x.id!==id);st.prox.push(s);toast(`No cabe esta semana sin juntarla con otra sesión dura: ${s.t.toLowerCase()} pasa a la semana que viene.`,antes)}
+ else{st.ses=st.ses.filter(x=>x.id!==id);st.quitadas.push(s);toast(`${s.t} se quita esta semana. Es una sesión suave, no pasa nada.`,antes)}
+ render()}
+
+function semana(){
+ const plan=st.ses.reduce((a,s)=>a+s.min,0),hecho=st.ses.filter(s=>s.ok).reduce((a,s)=>a+s.min,0),pct=plan?Math.round(hecho/plan*100):0;
+ let h=`<h2 class="h2">Esta semana</h2><p class="sub">Fase base · ${st.perfil==='puesto'?'a por puesto':'acabar bien'}</p>
+ <div class="card"><div class="row" style="justify-content:space-between"><b>Hecho ${hecho} de ${plan} min</b><span class="small">${pct} %</span></div><div class="meter"><i style="width:${pct}%"></i></div><span class="small">Las sesiones con borde naranja son las importantes de la semana.</span></div><div class="card">`;
+ for(let d=0;d<7;d++){
+  const ss=st.ses.filter(s=>s.d===d);
+  h+=`<div class="day"><div class="dl ${d===HOY?'today':''}">${D[d]}<small>${d===HOY?'hoy':st.dias[d]?'':'sin entreno'}</small></div><div>`;
+  if(!ss.length)h+=`<span class="free">${st.dias[d]?'Libre':'No tienes este día'}</span>`;
+  for(const s of ss){
+   const pasado=d<HOY&&!s.ok;
+   h+=`<div class="ses ${s.m?'main':''} ${s.ok?'done':''}"><h3>${esc(s.t)}</h3><p>${s.min} min · ${esc(s.z)}</p>
+   <span class="tag ${s.m?'m':''}">${s.m?'Importante':'Suave'}</span>${s.ok?'<span class="tag">Hecho</span>':''}
+   <div class="row" style="margin-top:10px">${s.ok?`<button class="btn ghost" data-a="des" data-id="${s.id}">Desmarcar</button>`:`<button class="btn" data-a="ok" data-id="${s.id}">Hecho</button>${pasado?'':`<button class="btn ghost" data-a="no" data-id="${s.id}">Hoy no puedo</button>`}`}</div></div>`}
+  h+=`</div></div>`}
+ h+=`</div>`;
+ if(st.prox.length||st.quitadas.length)h+=`<div class="card"><b>Cambios de esta semana</b>${st.prox.map(s=>`<p class="next">→ ${esc(s.t)} pasa a la semana que viene.</p>`).join('')}${st.quitadas.map(s=>`<p class="next">· ${esc(s.t)} se ha quitado.</p>`).join('')}</div>`;
+ return h}
+
+function repaso(){
+ const done=st.ses.filter(s=>s.ok).length,tot=st.ses.length+st.prox.length+st.quitadas.length;
+ const v=st.rep||{cans:2,sueno:3,mol:'no',zona:'',txt:''};
+ const seg=(k,val)=>`<div class="seg" data-k="${k}">${[1,2,3,4,5].map(n=>`<button type="button" aria-pressed="${n===val}" data-n="${n}">${n}</button>`).join('')}</div>`;
+ let h=`<h2 class="h2">Repaso del domingo</h2><p class="sub">Un minuto. Con esto se ajusta la semana que viene.</p>
+ <div class="card"><b>Has hecho ${done} de ${tot} sesiones</b><p class="small">Se cuenta solo con lo que marcas en «Semana».</p></div>
+ <form class="card" id="frep"><label>Cansancio general (1 fresco, 5 muy cansado)</label>${seg('cans',v.cans)}
+ <label>Cómo has dormido (1 mal, 5 muy bien)</label>${seg('sueno',v.sueno)}
+ <label for="mol">¿Alguna molestia?</label><select id="mol"><option value="no">No</option><option value="si"${v.mol==='si'?' selected':''}>Sí</option></select>
+ <label for="zona">Dónde (si la hay)</label><input type="text" id="zona" value="${esc(v.zona)}" placeholder="Por ejemplo: gemelo derecho">
+ <label for="txt">Algo que quieras contar</label><textarea id="txt" rows="2">${esc(v.txt)}</textarea>
+ <button class="btn acc" style="margin-top:14px;width:100%">Enviar repaso</button></form>`;
+ if(st.prof)h+=`<div class="card res"><b>Tu semana que viene</b><p>${esc(st.prof)}</p><p class="small">Lo revisa tu entrenador antes del lunes. La app no diagnostica lesiones: si la molestia sigue, consulta con un profesional sanitario.</p></div>`;
+ return h}
+
+function perfilAlt(arr){const W=320,H=140,max=Math.max(...arr),min=Math.min(...arr);const pts=arr.map((e,i)=>[i/(arr.length-1)*W,H-8-(e-min)/((max-min)||1)*(H-28)]);
+ return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="Perfil de la carrera"><path d="M0 ${H} ${pts.map(p=>'L'+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')} L${W} ${H} Z" fill="var(--acc)" opacity=".22"/><path d="M${pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L')}" fill="none" stroke="var(--acc)" stroke-width="2.5"/></svg>`}
+const ejemplo=Array.from({length:60},(_,i)=>420+260*Math.sin(i/9)+140*Math.sin(i/3.3)+i*6);
+let perfil=ejemplo,gpxNota='Perfil de ejemplo.';
+function carrera(){
+ const c=st.carrera,[y,m,d]=c.fecha.split('-').map(Number),hoy=new Date();hoy.setHours(0,0,0,0);
+ const dias=Math.max(0,Math.round((new Date(y,m-1,d)-hoy)/864e5));
+ return `<h2 class="h2">${esc(c.nombre)}</h2><p class="sub">${d}/${m}/${y} · ${c.km} km · ${c.dmas} m de desnivel positivo</p>
+ <div class="card"><div class="big">${dias}</div><span class="small">días para la carrera</span>
+ <div class="phases"><div class="now">Base</div><div>Específico</div><div>Afinado</div><div>Carrera</div></div><span class="small">Vas en la semana 6 de ${totalSem()}.</span></div>
+ <div class="card"><b>El recorrido</b><div class="fig">${perfilAlt(perfil)}</div><p class="small">${esc(gpxNota)}</p>
+ <input type="file" id="gpx" class="vh" accept=".gpx,application/gpx+xml"><label for="gpx" class="btn ghost up">Subir el GPX de tu carrera</label></div>`}
+
+function kcalSes(s){return s.k==='fza'?s.min*5:Math.round(s.min*st.peso*0.17)}
+function nutri(){
+ const base=1850;let h=`<h2 class="h2">Nutrición</h2><p class="sub">Extra de 10 € al mes · datos de ejemplo</p>
+ <div class="card"><b>Lo que gastas cada día esta semana</b><p class="small">Estimación: gasto de base más lo que suma cada entreno.</p>`;
+ const tot=d=>base+st.ses.filter(s=>s.d===d).reduce((a,s)=>a+kcalSes(s),0),mx=Math.max(...D.map((_,d)=>tot(d)));
+ h+=D.map((l,d)=>`<div class="bar"><span>${l}</span><i style="width:${Math.round(tot(d)/mx*100)}%"></i><span>${tot(d)} kcal</span></div>`).join('');
+ h+=`</div><div class="card"><b>Menú del sábado, día de tirada</b><ul class="list"><li>Desayuno: tostadas con aceite, tomate y huevo; fruta.</li><li>Durante la tirada: agua y un gel o un plátano cada 45 min.</li><li>Comida: arroz con pollo y verduras.</li><li>Cena: crema de calabaza y tortilla.</li></ul></div>
+ <div class="card"><b>Lista de la compra de la semana</b><ul class="list"><li>Arroz, pasta y pan integral</li><li>Pollo, huevos y legumbre cocida</li><li>Fruta de temporada y verduras</li><li>Yogur natural y frutos secos</li></ul></div>
+ <div class="card"><p class="small">Los menús los diseña y supervisa un dietista-nutricionista colegiado. La app solo ajusta las cantidades a tus entrenos. No es una dieta médica.</p><button class="btn acc" id="activar" style="width:100%;margin-top:8px">Activar nutrición</button></div>`;
+ return h}
+
+function ficha(){
+ const c=st.carrera;
+ return `<h2 class="h2">Tu ficha</h2><p class="sub">Con esto se monta tu plan.</p><form class="card" id="ffi">
+ <label for="fn">Nombre</label><input type="text" id="fn" value="${esc(st.nombre)}">
+ <label for="fc">Carrera objetivo</label><input type="text" id="fc" value="${esc(c.nombre)}">
+ <div class="row"><div style="flex:1"><label for="ff">Fecha</label><input type="date" id="ff" value="${c.fecha}"></div>
+ <div style="flex:1"><label for="fk">Km</label><input type="number" id="fk" value="${c.km}" min="5" max="200"></div>
+ <div style="flex:1"><label for="fd">Desnivel +</label><input type="number" id="fd" value="${c.dmas}" min="0" step="50"></div></div>
+ <label>¿Cómo quieres afrontarla?</label><div class="row"><button type="button" class="btn ${st.perfil==='puesto'?'':'ghost'}" data-p="puesto">Ir a por puesto</button><button type="button" class="btn ${st.perfil==='acabar'?'':'ghost'}" data-p="acabar">Acabar bien</button></div>
+ <label>Días que puedes entrenar</label><div class="chips">${D.map((l,i)=>`<button type="button" aria-pressed="${!!st.dias[i]}" data-d="${i}">${l}</button>`).join('')}</div>
+ <label for="fl">Lesiones o molestias que deba saber tu entrenador</label><textarea id="fl" rows="2" placeholder="Opcional"></textarea>
+ <label class="chk"><input type="checkbox" id="fok" checked>Acepto que mi entrenador vea mis datos de salud (cansancio y molestias) para ajustar el plan.</label>
+ <button class="btn acc" style="margin-top:14px;width:100%">Guardar ficha</button></form>
+ <p class="small" style="margin-top:12px">Strava: más adelante podrás ver aquí tus actividades. El plan no lee tus datos de Strava.</p>`}
+
+function totalSem(){const [y,m,d]=st.carrera.fecha.split('-').map(Number),h=new Date();h.setHours(0,0,0,0);return 5+Math.max(1,Math.ceil((new Date(y,m-1,d)-h)/6048e5))}
+const V={semana,repaso,carrera,nutri,ficha};
+function render(){$('#view').innerHTML=V[st.view]();$('#who').textContent=`${st.nombre} · semana 6 de ${totalSem()}`;
+ document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===st.view))}
+
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.view=b.dataset.v;render();$('#view').scrollTop=0});
+$('#tundo').addEventListener('click',()=>{if(st.undo){restore(st.undo);st.undo=null;$('#toast').classList.remove('on');render()}});
+$('#view').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.a){const s=st.ses.find(x=>x.id===+b.dataset.id);
+  if(b.dataset.a==='ok'){s.ok=true;toast(`${s.t} marcada como hecha.`);render()}
+  else if(b.dataset.a==='des'){s.ok=false;render()}
+  else noPuedo(+b.dataset.id);return}
+ const seg=b.closest('.seg');if(seg){seg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
+ if(b.dataset.p){st.perfil=b.dataset.p;b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('ghost',x!==b));return}
+ if(b.dataset.d){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');return}
+ if(b.id==='activar')toast('En la demo no se cobra nada. Aquí se activaría la cuota de nutrición.')});
+$('#view').addEventListener('submit',e=>{
+ e.preventDefault();const f=e.target;
+ if(f.id==='frep'){const val=k=>+f.querySelector(`.seg[data-k=${k}] [aria-pressed=true]`).dataset.n;
+  st.rep={cans:val('cans'),sueno:val('sueno'),mol:$('#mol').value,zona:$('#zona').value,txt:$('#txt').value};
+  const done=st.ses.filter(s=>s.ok).length/Math.max(1,st.ses.length+st.prox.length+st.quitadas.length);
+  st.prof=st.rep.mol==='si'||st.rep.cans>=4?'Baja un 15 % la carga y se quitan las cuestas hasta ver cómo responde la molestia.':done>=.8&&st.rep.cans<=2?'Sube un 5 %: la tirada larga pasa a 1 h 50 min.':'Se mantiene igual para asentar lo hecho.';
+  render();toast('Repaso enviado.')}
+ if(f.id==='ffi'){st.nombre=$('#fn').value.trim()||'Socio';st.carrera={nombre:$('#fc').value.trim()||'Mi carrera',fecha:$('#ff').value||st.carrera.fecha,km:+$('#fk').value||st.carrera.km,dmas:+$('#fd').value||0};
+  st.dias=[...f.querySelectorAll('.chips button')].map(x=>x.getAttribute('aria-pressed')==='true'?1:0);render();toast('Ficha guardada. Tu plan se recalcula el lunes.')}});
+$('#view').addEventListener('change',e=>{
+ if(e.target.id!=='gpx'||!e.target.files[0])return;
+ e.target.files[0].text().then(t=>{
+  const pts=[...new DOMParser().parseFromString(t,'application/xml').querySelectorAll('trkpt,rtept')].map(p=>({la:+p.getAttribute('lat'),lo:+p.getAttribute('lon'),e:+(p.querySelector('ele')?.textContent||0)}));
+  if(pts.length<2){toast('Ese archivo no tiene un recorrido que pueda leer.');return}
+  let km=0,up=0;const R=6371,rad=x=>x*Math.PI/180;
+  for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],dl=rad(b.la-a.la),dn=rad(b.lo-a.lo),h=Math.sin(dl/2)**2+Math.cos(rad(a.la))*Math.cos(rad(b.la))*Math.sin(dn/2)**2;km+=2*R*Math.asin(Math.sqrt(h));const de=b.e-a.e;if(de>0)up+=de}
+  const step=Math.max(1,Math.floor(pts.length/200));perfil=pts.filter((_,i)=>i%step===0).map(p=>p.e);
+  st.carrera.km=Math.round(km*10)/10;st.carrera.dmas=Math.round(up/10)*10;gpxNota='Recorrido leído de tu archivo GPX.';render();toast('GPX cargado.')
+ }).catch(()=>toast('No he podido leer ese archivo.'))});
+render();
+}
+</script>
+</body>
+</html>

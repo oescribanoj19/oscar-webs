@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M3KRWE4SQP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-M3KRWE4SQP');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ficha para tu demo de página web · mIAgente360</title>
+<meta name="description" content="Cuéntanos tu negocio y te preparamos una demo gratis de tu página web, con tus fotos.">
+<link rel="icon" href="/favicon-webs.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-webs.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon-webs.png">
+<style>
+@font-face{font-family:"Big Shoulders Display";src:url(/media/fonts/big-shoulders-display-latin-800-normal.woff2) format("woff2");font-weight:500 900;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(/media/fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(/media/fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2");font-weight:500 700;font-display:swap}
+/* mismos colores que webs.miagente360.es: cal, añil, almagre y papel de etiqueta */
+:root{
+  --ink:#1C1E22; --paper:#F8F8F4; --paper2:#ECEDE6; --lemon:#EFDCA8; --lemon-s:#F6EBCB;
+  --pur:#2B40C4; --pur-s:#DCE1F7; --mut:#5B6068; --line:#D8DBD2; --grn:#1F6E4E; --red:#B0402A; --noche:#2B40C4;
+  --hf:"Big Shoulders Display", Impact, "Arial Narrow", sans-serif;
+  --bf:"Atkinson Hyperlegible", ui-sans-serif, system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--bf);background:var(--paper);color:var(--ink);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--pur)}
+.shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);min-height:100vh}
+/* ---------- left: form ---------- */
+.main{padding:40px clamp(20px,5vw,72px) 120px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--hf);font-weight:700;font-size:18px;margin-bottom:48px}
+.brand i{width:28px;height:28px;border-radius:50% 50% 50% 8px;background:var(--lemon);display:inline-block;position:relative}
+.brand i:after{content:"";position:absolute;inset:8px 7px auto auto;width:6px;height:6px;border-radius:50%;background:var(--noche)}
+.intro h1{font-family:var(--hf);font-weight:700;font-size:clamp(28px,4vw,46px);line-height:1.08;letter-spacing:-.025em;max-width:16ch}
+.intro p{color:var(--mut);max-width:56ch;margin-top:16px;font-size:17px}
+.track{display:flex;gap:6px;margin:40px 0 8px}
+.track button{flex:1;height:6px;border:0;border-radius:3px;background:var(--line);cursor:pointer;padding:0}
+.track button.done{background:var(--ink)}
+.track button.on{background:var(--lemon)}
+.stepname{font-size:14px;color:var(--mut);margin-bottom:28px}
+.step{display:none;max-width:640px}
+.step.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.step.on{animation:none}html{scroll-behavior:auto}}
+.step h2{font-family:var(--hf);font-weight:700;font-size:24px;line-height:1.15;margin-bottom:6px}
+.step .why{color:var(--mut);margin-bottom:28px;max-width:56ch}
+.f{margin-bottom:22px}
+.f>label,.f>.lab{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.f small{display:block;color:var(--mut);font-size:13.5px;margin:-2px 0 8px}
+input[type=text],input[type=email],input[type=tel],input[type=url],input[type=number],input[type=date],textarea,select{
+  width:100%;font:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;transition:border-color .15s}
+textarea{min-height:92px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--pur);box-shadow:0 0 0 3px var(--pur-s)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:9px 15px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-size:14.5px;transition:all .15s}
+.chips input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.chips input:focus-visible+span{box-shadow:0 0 0 3px var(--pur-s);border-color:var(--pur)}
+.ref{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px;margin-bottom:10px}
+.roi{margin-top:6px;padding:16px 18px;border-radius:12px;background:var(--lemon-s);font-size:15px;display:none}
+.roi b{font-family:var(--hf);font-size:20px}
+.nav{display:flex;gap:12px;margin-top:36px;align-items:center}
+.btn{font:600 15px var(--bf);border-radius:999px;padding:13px 24px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;transition:transform .12s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible{outline:3px solid var(--pur);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.lemon{background:var(--lemon);border-color:var(--lemon);color:var(--ink)}
+.nav .saved{margin-left:auto;font-size:13px;color:var(--mut)}
+.err{color:var(--red);font-size:14px;margin-top:10px;display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.demo{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:18px 18px 8px}
+.drop{display:block;margin:14px 0 10px;border:2px dashed var(--line);border-radius:12px;padding:20px;text-align:center;cursor:pointer;background:var(--paper);transition:border-color .15s}
+.drop:hover,.drop.over{border-color:var(--ink)}
+.drop b{display:block;font-family:var(--hf);font-size:15px}
+.drop span{display:block;color:var(--mut);font-size:13.5px;margin-top:4px}
+#fotos:focus-visible+.drop{outline:3px solid var(--pur);outline-offset:2px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-bottom:10px}
+.thumbs figure{position:relative;margin:0;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--paper2)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(18,25,58,.85);color:#fff;font-size:15px;line-height:1;cursor:pointer}
+.call{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0 26px;padding:16px 18px;border-radius:14px;background:var(--lemon-s)}
+.call p{flex:1 1 220px;font-size:15px}
+.side .callside{font-family:var(--bf);display:inline-block;margin-top:10px;color:var(--lemon);font-weight:600;font-size:14px;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+/* summary */
+.road{list-style:none;margin:8px 0 28px;border-left:2px solid var(--line);padding-left:20px}
+.road li{position:relative;margin-bottom:16px}
+.road li::before{content:"";position:absolute;left:-27px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.road li:first-child::before{background:var(--lemon);border-color:var(--lemon)}
+.road b{display:block;font-family:var(--hf)}
+.road span{color:var(--mut);font-size:14.5px}
+.legal{font-size:14px;line-height:1.5;color:var(--mut,#5B6068);margin:16px 0 0;max-width:62ch}.legal a{color:inherit}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.out{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:18px;white-space:pre-wrap;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;max-height:420px;overflow:auto}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;transition:transform .25s;z-index:9}
+.toast.on{transform:translateX(-50%) translateY(0)}
+/* ---------- right: live brief ---------- */
+.side{background:var(--noche);color:#EDEBE4;position:sticky;top:0;height:100vh;overflow:auto;padding:40px 32px}
+.side h3{font-family:var(--hf);font-size:15px;font-weight:500;color:#A9ACB8;margin-bottom:6px}
+.side .big{font-family:var(--hf);font-weight:700;font-size:22px;line-height:1.15;color:#fff;margin-bottom:22px;min-height:30px}
+.side .big.empty{color:#5E6372}
+.meter{height:10px;border-radius:5px;background:#2B3043;overflow:hidden;margin:8px 0 6px}
+.meter i{display:block;height:100%;width:0;background:var(--lemon);transition:width .4s}
+.side .pct{font-size:13px;color:#A9ACB8;margin-bottom:28px}
+.side dl{display:grid;gap:14px}
+.side dt{font-size:12.5px;color:#8D91A0}
+.side dd{font-size:14.5px;color:#fff;margin-top:2px;overflow-wrap:anywhere}
+.side dd.empty{color:#4B5064}
+.side .note{margin-top:32px;font-size:13px;color:#8D91A0;border-top:1px solid #2B3043;padding-top:18px}
+.mtoggle{display:none}
+@media (max-width:960px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .side{position:fixed;inset:auto 0 0 0;height:auto;max-height:78vh;transform:translateY(calc(100% - 58px));transition:transform .3s;border-radius:16px 16px 0 0;padding:0 22px 28px;z-index:5}
+  .side.open{transform:none}
+  .mtoggle{display:flex;width:100%;justify-content:space-between;align-items:center;background:none;border:0;color:#fff;font:600 15px var(--bf);height:58px;cursor:pointer}
+  .mtoggle em{font-style:normal;color:var(--lemon)}
+  .row,.ref{grid-template-columns:minmax(0,1fr)}
+  .main{padding-bottom:110px}
+}
+/* ajustes para la letra estrecha de rótulo */
+.brand{font-size:25px;font-weight:800;letter-spacing:.01em}
+.brand span{font-family:var(--bf);font-size:14px;font-weight:700;color:var(--pur);letter-spacing:0}
+.brand i{background:var(--pur)}
+.brand i:after{background:var(--paper)}
+.intro h1{font-weight:800;font-size:clamp(42px,5.6vw,66px);line-height:.95;letter-spacing:.005em}
+.step h2{font-weight:800;font-size:36px;line-height:1}
+.road b{font-weight:800;font-size:21px}
+.drop b{font-size:20px;font-weight:800}
+.roi b{font-size:26px}
+.side h3{font-family:var(--bf);font-weight:700;color:#C9D0F5}
+.side .big{font-weight:800;font-size:32px;line-height:1}
+.side{color:#EEF0FB}
+.side dt,.side .note{color:#C3CAF0}
+.side .pct{color:#D6DBF6}
+.side dd.empty,.side .big.empty{color:#8E9AE0}
+.meter{background:#4456CF}
+.btn{border-radius:8px}
+.btn.lemon{background:var(--pur);border-color:var(--pur);color:var(--paper)}
+.track button.on{background:var(--red)}
+.road li:first-child::before{background:var(--red);border-color:var(--red)}
+.chips span{border-radius:6px}
+.lz-nota{margin-top:12px;font-size:14.5px;border-left:4px solid var(--pur);padding:6px 0 6px 12px;max-width:56ch}
+.lz-nota b{color:var(--pur)}
+.cruce{margin-top:14px;font-size:15px;color:var(--mut)}
+.cruce a{font-weight:700}
+</style>
+</head>
+<body>
+<div class="shell">
+<main class="main">
+  <div class="brand"><i aria-hidden="true"></i>mIAgente360 <span>páginas web</span></div>
+  <header class="intro">
+    <h1>Tu página web empieza por aquí</h1>
+    <p>Unas preguntas sencillas para saber qué quieres conseguir con tu web. Con tus respuestas y tus fotos te preparamos una demo gratis. Se guarda solo: puedes dejarlo y volver cuando quieras.</p>
+    <p class="cruce">¿Lo que buscas es que la IA conteste tu WhatsApp? Entonces rellena la <a href="/agente/">ficha de agente de IA</a>.</p>
+  </header>
+
+  <div class="track" id="track" aria-label="Progreso"></div>
+  <div class="stepname" id="stepname"></div>
+
+  <form id="ficha" novalidate>
+  <!-- 1 -->
+  <section class="step" data-name="Tu negocio">
+    <h2>Tu negocio</h2>
+    <p class="why">Lo básico para saber con quién hablamos y dónde trabajas.</p>
+    <div class="f"><label for="negocio">Nombre del negocio *</label><input type="text" id="negocio" name="negocio" required></div>
+    <div class="row">
+      <div class="f"><label for="sector">Sector o actividad *</label><input type="text" id="sector" name="sector" placeholder="Ej.: casa rural, clínica dental, taller" required></div>
+      <div class="f"><label for="zona">Dónde trabajas</label><input type="text" id="zona" name="zona" placeholder="Ciudad, comarca o online"></div>
+    </div>
+    <div class="row">
+      <div class="f"><label for="contacto">Tu nombre *</label><input type="text" id="contacto" name="contacto" required></div>
+      <div class="f"><label for="cargo">Tu papel</label><input type="text" id="cargo" name="cargo" placeholder="Dueño, gerente, marketing…"></div>
+    </div>
+    <div class="row">
+      <div class="f"><label for="email">Email *</label><input type="email" id="email" name="email" required></div>
+      <div class="f"><label for="tel">WhatsApp o teléfono *</label><input type="tel" id="tel" name="tel" required></div>
+    </div>
+    <div class="f"><label for="webactual">Web o redes actuales</label><small>Si no tienes, déjalo vacío.</small><input type="text" id="webactual" name="webactual" placeholder="https://… o @instagram"></div>
+  </section>
+
+  <!-- 2 -->
+  <section class="step" data-name="Objetivos">
+    <h2>Qué tiene que conseguir tu web</h2>
+    <p class="why">La pregunta más importante. Una web que intenta todo no consigue nada: elige lo principal.</p>
+    <div class="f"><span class="lab">Objetivo principal *</span>
+      <div class="chips" data-single="1">
+        <label><input type="radio" name="objetivo" value="Que me llamen o escriban por WhatsApp"><span>Que me llamen o escriban</span></label>
+        <label><input type="radio" name="objetivo" value="Reservas"><span>Reservas</span></label>
+        <label><input type="radio" name="objetivo" value="Pedir presupuesto"><span>Pedir presupuesto</span></label>
+        <label><input type="radio" name="objetivo" value="Vender un producto o servicio concreto"><span>Vender algo concreto</span></label>
+        <label><input type="radio" name="objetivo" value="Captar contactos (leads)"><span>Captar contactos</span></label>
+        <label><input type="radio" name="objetivo" value="Darme a conocer y dar confianza"><span>Darme a conocer</span></label>
+      </div>
+    </div>
+    <div class="f"><label for="objetivo2">Algún objetivo secundario</label><input type="text" id="objetivo2" name="objetivo2" placeholder="Ej.: que se apunten a la newsletter, mostrar la carta"></div>
+    <div class="row">
+      <div class="f"><label for="hoy">Contactos que te llegan hoy por internet al mes</label><input type="number" min="0" id="hoy" name="hoy" inputmode="numeric"></div>
+      <div class="f"><label for="meta">Contactos que querrías al mes</label><input type="number" min="0" id="meta" name="meta" inputmode="numeric"></div>
+    </div>
+    <div class="f"><label for="ticket">Cuánto te deja un cliente medio (€)</label><small>Aproximado. Sirve para calcular cuándo se paga sola la web.</small><input type="number" min="0" id="ticket" name="ticket" inputmode="numeric"></div>
+    <div class="roi" id="roi" aria-live="polite"></div>
+    <div class="f" style="margin-top:22px"><label for="fecha">¿Para cuándo la necesitas?</label><input type="date" id="fecha" name="fecha" min=""></div>
+  </section>
+
+  <!-- 3 -->
+  <section class="step" data-name="Tu cliente">
+    <h2>A quién le hablas</h2>
+    <p class="why">Escribe como se lo contarías a un amigo. Con tus palabras redactamos los textos.</p>
+    <div class="f"><label for="cliente">¿Quién es tu cliente ideal? *</label><small>Edad, situación, qué busca, cómo te encuentra.</small><textarea id="cliente" name="cliente" required></textarea></div>
+    <div class="f"><label for="problema">¿Qué problema le resuelves?</label><textarea id="problema" name="problema"></textarea></div>
+    <div class="f"><label for="diferencia">¿Por qué te eligen a ti y no a otro?</label><small>Lo que te dicen tus clientes cuando están contentos.</small><textarea id="diferencia" name="diferencia"></textarea></div>
+    <div class="f"><label for="competencia">Competidores que conozcas</label><input type="text" id="competencia" name="competencia" placeholder="Nombres o webs"></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="step" data-name="Webs que te gustan">
+    <h2>Webs que te gustan</h2>
+    <p class="why">De tu sector o de cualquier otro. No hace falta que sean parecidas a lo tuyo: dime qué te llama la atención de cada una.</p>
+    <div id="refs"></div>
+    <button type="button" class="btn ghost" id="addref" style="padding:9px 18px;font-size:14px">Añadir otra web</button>
+    <div class="f" style="margin-top:26px"><label for="nogusta">¿Algo que no quieras ver en tu web?</label><textarea id="nogusta" name="nogusta" placeholder="Ej.: nada de colores chillones, no quiero fotos de stock"></textarea></div>
+  </section>
+
+  <!-- 5 -->
+  <section class="step" data-name="Contenido">
+    <h2>Qué va dentro</h2>
+    <p class="why">Marca las secciones que imaginas. Te diremos cuáles caben en cada paquete.</p>
+    <div class="f"><span class="lab">Secciones</span>
+      <div class="chips" id="secciones">
+        <label><input type="checkbox" name="secciones" value="Portada con mensaje principal" checked><span>Portada</span></label>
+        <label><input type="checkbox" name="secciones" value="Servicios o productos"><span>Servicios o productos</span></label>
+        <label><input type="checkbox" name="secciones" value="Sobre nosotros"><span>Sobre nosotros</span></label>
+        <label><input type="checkbox" name="secciones" value="Cómo trabajamos"><span>Cómo trabajamos</span></label>
+        <label><input type="checkbox" name="secciones" value="Galería"><span>Galería</span></label>
+        <label><input type="checkbox" name="secciones" value="Precios o tarifas"><span>Precios</span></label>
+        <label><input type="checkbox" name="secciones" value="Opiniones de clientes reales"><span>Opiniones</span></label>
+        <label><input type="checkbox" name="secciones" value="Preguntas frecuentes"><span>Preguntas frecuentes</span></label>
+        <label><input type="checkbox" name="secciones" value="Ubicación y mapa"><span>Ubicación y mapa</span></label>
+        <label><input type="checkbox" name="secciones" value="Reservas o calendario"><span>Reservas</span></label>
+        <label><input type="checkbox" name="secciones" value="Formulario de contacto" checked><span>Formulario de contacto</span></label>
+        <label><input type="checkbox" name="secciones" value="Equipo"><span>Equipo</span></label>
+      </div>
+    </div>
+    <div class="f"><label for="otras">Otra sección o idea</label><input type="text" id="otras" name="otras"></div>
+    <div class="f"><span class="lab">¿Qué tienes ya?</span>
+      <div class="chips">
+        <label><input type="checkbox" name="material" value="Logotipo"><span>Logotipo</span></label>
+        <label><input type="checkbox" name="material" value="Textos"><span>Textos</span></label>
+        <label><input type="checkbox" name="material" value="Fotos propias"><span>Fotos propias</span></label>
+        <label><input type="checkbox" name="material" value="Vídeos"><span>Vídeos</span></label>
+        <label><input type="checkbox" name="material" value="Opiniones de clientes"><span>Opiniones de clientes</span></label>
+        <label><input type="checkbox" name="material" value="Nada todavía"><span>Nada todavía</span></label>
+      </div>
+    </div>
+    <div class="f"><label for="drive">Enlace a tus archivos</label><small>Google Drive, Dropbox o WeTransfer con logo, fotos y textos.</small><input type="url" id="drive" name="drive" placeholder="https://"></div>
+    <div class="f demo">
+      <span class="lab">Fotos para tu demo</span>
+      <small>Con unas fotos de tu negocio te preparamos la primera versión de tu web, gratis y sin compromiso.</small>
+      <div class="chips">
+        <label><input type="radio" name="demo" value="Sí, quiero una demo" checked><span>Sí, quiero mi demo</span></label>
+        <label><input type="radio" name="demo" value="No, de momento"><span>No, de momento</span></label>
+      </div>
+      <div id="demobox" hidden>
+        <input type="file" id="fotos" class="sr" accept="image/*" multiple>
+        <label class="drop" for="fotos" id="drop"><b>Sube hasta 6 fotos</b><span>Tu local, tus productos, tu equipo o tu logo. Desde el móvil puedes hacerlas al momento.</span></label>
+        <div class="thumbs" id="thumbs"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="step" data-name="Estilo">
+    <h2>Cómo quieres que se sienta</h2>
+    <p class="why">Elige hasta tres palabras. Son la brújula del diseño.</p>
+    <div class="f"><span class="lab">Tu web debería sentirse…</span>
+      <div class="chips" data-max="3" id="estilo">
+        <label><input type="checkbox" name="estilo" value="cercana"><span>Cercana</span></label>
+        <label><input type="checkbox" name="estilo" value="premium"><span>Premium</span></label>
+        <label><input type="checkbox" name="estilo" value="moderna"><span>Moderna</span></label>
+        <label><input type="checkbox" name="estilo" value="rústica"><span>Rústica</span></label>
+        <label><input type="checkbox" name="estilo" value="divertida"><span>Divertida</span></label>
+        <label><input type="checkbox" name="estilo" value="seria y profesional"><span>Seria</span></label>
+        <label><input type="checkbox" name="estilo" value="minimalista"><span>Minimalista</span></label>
+        <label><input type="checkbox" name="estilo" value="atrevida"><span>Atrevida</span></label>
+        <label><input type="checkbox" name="estilo" value="tecnológica"><span>Tecnológica</span></label>
+        <label><input type="checkbox" name="estilo" value="natural"><span>Natural</span></label>
+      </div>
+    </div>
+    <div class="f"><label for="colores">Colores de tu marca</label><small>Si los tienes. Si no, déjalo en nuestras manos.</small><input type="text" id="colores" name="colores" placeholder="Ej.: verde oliva y blanco"></div>
+    <div class="row">
+      <div class="f"><label for="trato">Trato al cliente</label>
+        <select id="trato" name="trato"><option value="">Sin preferencia</option><option>Tú, cercano</option><option>Usted, formal</option></select></div>
+      <div class="f"><label for="idiomas">Idiomas</label><input type="text" id="idiomas" name="idiomas" placeholder="Español"></div>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="step" data-name="Acción y paquete">
+    <h2>El botón más importante</h2>
+    <p class="why">Cuando alguien decida contactar, ¿qué tiene que pasar?</p>
+    <div class="f"><span class="lab">Acción principal *</span>
+      <div class="chips" data-single="1">
+        <label><input type="radio" name="cta" value="Escribir por WhatsApp"><span>WhatsApp</span></label>
+        <label><input type="radio" name="cta" value="Llamar por teléfono"><span>Llamar</span></label>
+        <label><input type="radio" name="cta" value="Rellenar un formulario"><span>Formulario</span></label>
+        <label><input type="radio" name="cta" value="Reservar online"><span>Reservar online</span></label>
+        <label><input type="radio" name="cta" value="Comprar o pagar"><span>Comprar</span></label>
+      </div>
+    </div>
+    <div class="f"><span class="lab">Extras para tu web</span><small>Precios más IVA, pago único. Las citas con Google van incluidas en la Web Completa y en la de asistente.</small>
+      <div class="chips">
+        <label><input type="checkbox" name="modulos" value="Citas con Google Calendar (incluido en Completa y asistente; Básica +90 €)"><span>Citas con Google Calendar</span></label>
+        <label><input type="checkbox" name="modulos" value="Escaparate de productos, hasta 12 (+190 €)"><span>Escaparate de productos, +190 €</span></label>
+        <label><input type="checkbox" name="modulos" value="Venta online con Stripe, hasta 10 productos (+390 €)"><span>Venta online con Stripe, +390 €</span></label>
+        <label><input type="checkbox" name="modulos" value="Tienda más grande (presupuesto a medida)"><span>Tienda más grande (a medida)</span></label>
+      </div>
+    </div>
+    <div class="f"><span class="lab">¿Te interesa algo de esto?</span>
+      <div class="chips">
+        <label><input type="checkbox" name="extras" value="Chat con asistente en la web"><span>Chat con asistente en la web</span></label>
+        <label><input type="checkbox" name="extras" value="Contactos directos a mi WhatsApp o CRM"><span>Contactos a mi WhatsApp o CRM</span></label>
+        <label><input type="checkbox" name="extras" value="Vídeo de fondo"><span>Vídeo de fondo</span></label>
+        <label><input type="checkbox" name="extras" value="Aparecer en Google en mi zona"><span>Aparecer en Google en mi zona</span></label>
+        <label><input type="checkbox" name="extras" value="Saber cuántas visitas y contactos tengo"><span>Ver visitas y contactos</span></label>
+      </div>
+    </div>
+    <div class="f"><span class="lab">Paquete que te encaja</span><small>Precios más IVA. Todos incluyen un año de dominio, alojamiento, un cambio importante cada trimestre y mantenimiento. El chat de la Web con asistente tiene un consumo aparte de unos 15 € al mes.</small>
+      <div class="chips" data-single="1">
+        <label><input type="radio" name="paquete" value="Web Básica (490 € + IVA)"><span data-precio="490">Web Básica, 490 €</span></label>
+        <label><input type="radio" name="paquete" value="Web Completa (990 € + IVA)"><span data-precio="990">Web Completa, 990 €</span></label>
+        <label><input type="radio" name="paquete" value="Web con asistente (1.490 € + IVA)"><span data-precio="1490">Web con asistente, 1.490 €</span></label>
+        <label><input type="radio" name="paquete" value="No lo sé, aconséjame"><span>Aconséjame</span></label>
+      </div>
+      <p class="lz-nota" id="lz-nota" hidden><b>Oferta de lanzamiento:</b> un 20 % menos en las tres webs para los 3 primeros negocios, a cambio de una opinión real y de poder enseñar tu web como ejemplo. Los extras van a su precio.</p>
+    </div>
+    <div class="f"><label for="notas">¿Algo más que deba saber?</label><textarea id="notas" name="notas"></textarea></div>
+  </section>
+
+  <!-- 8 -->
+  <section class="step" data-name="Listo">
+    <h2 id="donetitle">Ya está. Esto es lo que pasa ahora</h2>
+    <p class="why">Pulsa «Enviar ficha» y nos llega al momento, desde el ordenador o el móvil. Te escribimos en 24 horas.</p>
+    <ol class="road">
+      <li><b>Hoy: nos envías la ficha</b><span>Con el botón de abajo. Te sale una confirmación en pantalla.</span></li>
+      <li><b>Tu demo, gratis</b><span>Te preparamos una primera versión de tu web con tus fotos y te escribimos cuando esté lista.</span></li>
+      <li><b>Llamada de 30 minutos</b><span>Vemos la demo juntos, ajustamos lo que quieras y eliges paquete.</span></li>
+      <li><b>Arranque</b><span>Con la señal del 50 %, preparamos la estructura y los textos definitivos.</span></li>
+      <li><b>Diseño y revisiones</b><span>Dos rondas de cambios contigo hasta que te encante.</span></li>
+      <li><b>Publicación</b><span>Tu web en tu dominio, con los formularios probados.</span></li>
+      <li><b>Durante un año</b><span>Un cambio importante cada trimestre y nosotros pendientes de que nada se rompa.</span></li>
+    </ol>
+    <div class="call">
+      <p><b>¿Prefieres hablarlo?</b> Agenda una llamada de 30 minutos y lo vemos juntos.</p>
+      <button type="button" class="btn" data-agenda>Agendar una llamada</button>
+    </div>
+    <p class="legal">Al enviar la ficha, Óscar Escribano Jiménez usará tus datos para preparar tu demo y tu presupuesto. Puedes pedir que los borremos cuando quieras escribiendo a info@magiclemons.es. <a href="https://miagente360.es/privacidad/" target="_blank" rel="noopener">Política de privacidad</a> · <a href="https://miagente360.es/aviso-legal/" target="_blank" rel="noopener">Aviso legal</a> · <a href="https://miagente360.es/cookies/" target="_blank" rel="noopener">Cookies</a> · <a href="https://miagente360.es/condiciones/" target="_blank" rel="noopener">Condiciones</a></p>
+    <div class="actions">
+      <button type="button" class="btn lemon" id="sendhook" hidden>Enviar ficha</button>
+      <button type="button" class="btn ghost" id="sendwa">Enviar por WhatsApp</button>
+      <button type="button" class="btn ghost" id="copy">Copiar la ficha</button>
+      <button type="button" class="btn ghost" id="dl">Descargar .txt</button>
+    </div>
+    <p class="err" id="senderr"></p>
+    <p class="why" id="fotonote" hidden style="font-size:14px;margin:0 0 12px">Las fotos solo se envían con «Enviar ficha», no por WhatsApp.</p>
+    <details>
+      <summary style="cursor:pointer;color:var(--mut);font-size:14px;margin-bottom:10px">Ver la ficha completa</summary>
+      <div class="out" id="out"></div>
+    </details>
+  </section>
+
+  <div class="nav">
+    <button type="button" class="btn ghost" id="prev">Atrás</button>
+    <button type="button" class="btn" id="next">Siguiente</button>
+    <span class="saved" id="saved"></span>
+  </div>
+  <p class="err" id="err" role="alert"></p>
+  </form>
+</main>
+
+<aside class="side" id="side" aria-label="Resumen de tu proyecto">
+  <button class="mtoggle" id="mtoggle" type="button" aria-expanded="false">Tu proyecto <em id="mpct">0 %</em></button>
+  <h3>Tu proyecto</h3>
+  <div class="big empty" id="sb-name">Sin nombre todavía</div>
+  <div class="meter"><i id="meter"></i></div>
+  <div class="pct" id="pct">0 % completado</div>
+  <dl id="sb"></dl>
+  <p class="note">Este resumen se escribe solo mientras respondes. Es lo que nos llega.<br><button type="button" class="callside" data-agenda>¿Prefieres hablarlo? Agenda una llamada</button></p>
+</aside>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== CONFIG: cambia esto al subirlo a tu servidor ===== */
+const CONFIG = {
+  whatsapp: '34623788314',      // número que recibe las fichas (con prefijo, sin +)
+  webhook:  'https://n8n.miagente360.es/webhook/ficha-cliente', // n8n que recibe la ficha (vacío = solo WhatsApp y copiar)
+  agenda:   'https://calendar.app.google/FN2w7Wj1vpL2vB9L9',                 // enlace de tu agenda (Google Calendar, Calendly…). Vacío = abre WhatsApp pidiendo llamada
+  storageKey: 'mia-ficha-web-v2'
+};
+/* ======================================================== */
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+/* datos que llegan en el enlace desde webs.miagente360.es o desde WhatsApp */
+const Q = new URLSearchParams(location.search);
+const ORIGEN = {
+  origen: Q.get('origen') || '',
+  plan: Q.get('plan') || '',
+  utm: ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].filter(k => Q.get(k)).map(k => k.replace('utm_', '') + ': ' + Q.get(k)).join(', ')
+};
+/* Oferta de lanzamiento: 20 % en las webs para los 3 primeros negocios. Se enciende sola el 4 de diciembre de 2026.
+   Cuando se cubran las 3 plazas, poner agotada:true. Para verla antes: añadir ?lanzamiento a la dirección. */
+const LANZA = {desde:'2026-12-04T00:00:00+01:00', agotada:false};
+const LZ = !LANZA.agotada && (Q.has('lanzamiento') || location.hash === '#lanzamiento' || /lanzamiento/i.test(Q.get('plan') || '') || Date.now() >= Date.parse(LANZA.desde));
+const PRECIO = { 'Web Básica (490 € + IVA)': 490, 'Web Completa (990 € + IVA)': 990, 'Web con asistente (1.490 € + IVA)': 1490 };
+const precioLZ = n => Math.round(n * 0.8);
+function lzUI() {
+  if (!LZ) return;
+  document.querySelectorAll('[data-precio]').forEach(s => { const n = +s.dataset.precio; s.textContent = s.textContent.replace(/, .*$/, '') + ', ' + eur(precioLZ(n)) + ' (antes ' + eur(n) + ')'; });
+  const nota = document.getElementById('lz-nota'); if (nota) nota.hidden = false;
+}
+const PLANES = { 'Básica': 'Web Básica (490 € + IVA)', 'Completa': 'Web Completa (990 € + IVA)', 'Asistente': 'Web con asistente (1.490 € + IVA)', 'Esencial': 'Web Básica (490 € + IVA)', 'Pro': 'Web Completa (990 € + IVA)', 'Premium': 'Web con asistente (1.490 € + IVA)' };
+function prefill() {
+  const set = (id, v) => { const el = document.getElementById(id); if (el && v && !el.value.trim()) el.value = v; };
+  set('negocio', Q.get('negocio')); set('sector', Q.get('sector'));
+  const pv = PLANES[ORIGEN.plan];
+  if (pv && !form.querySelector('[name=paquete]:checked')) { const r = form.querySelector(`[name=paquete][value="${pv}"]`); if (r) r.checked = true; }
+}
+const form = $('#ficha'), steps = $$('.step');
+const isAldo = /aldo|oscar/.test(location.hash);
+let cur = 0;
+
+/* reference rows */
+function addRef(url = '', why = '') {
+  const n = $$('#refs .ref').length + 1;
+  const d = document.createElement('div'); d.className = 'ref';
+  d.innerHTML = `<input type="url" name="refurl" placeholder="Web ${n}: https://…" aria-label="Web de referencia ${n}"><input type="text" name="refwhy" placeholder="Qué te gusta de ella" aria-label="Qué te gusta de la web ${n}">`;
+  d.children[0].value = url; d.children[1].value = why;
+  $('#refs').appendChild(d);
+}
+$('#addref').onclick = () => { if ($$('#refs .ref').length < 6) addRef(); };
+
+/* track */
+steps.forEach((s, i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.setAttribute('aria-label', `Paso ${i + 1}: ${s.dataset.name}`);
+  b.onclick = () => { if (i <= maxReached) go(i); };
+  $('#track').appendChild(b);
+});
+let maxReached = 0;
+
+function go(i) {
+  cur = Math.max(0, Math.min(steps.length - 1, i));
+  maxReached = Math.max(maxReached, cur);
+  steps.forEach((s, k) => s.classList.toggle('on', k === cur));
+  $$('#track button').forEach((b, k) => { b.className = k < cur ? 'done' : k === cur ? 'on' : ''; });
+  $('#stepname').textContent = `Paso ${cur + 1} de ${steps.length} · ${steps[cur].dataset.name}`;
+  $('#prev').style.visibility = cur === 0 ? 'hidden' : 'visible';
+  $('#next').style.display = cur === steps.length - 1 ? 'none' : '';
+  $('#next').textContent = cur === steps.length - 2 ? 'Ver resumen' : 'Siguiente';
+  $('#err').style.display = 'none';
+  if (cur === steps.length - 1) render();
+  if (window.scrollY > 200) window.scrollTo({ top: 0 });
+  const first = steps[cur].querySelector('input:not([type=checkbox]):not([type=radio]),textarea');
+  if (first && cur > 0 && matchMedia('(min-width:961px)').matches) first.focus({ preventScroll: true });
+  save();
+}
+
+function validate(i) {
+  const s = steps[i], miss = [];
+  s.querySelectorAll('[required]').forEach(el => { if (!el.value.trim()) miss.push(el.closest('.f').querySelector('label').textContent.replace(' *', '')); });
+  const em = s.querySelector('#email');
+  if (em && em.value && !/^\S+@\S+\.\S+$/.test(em.value)) miss.push('un email válido');
+  s.querySelectorAll('.lab').forEach(l => {
+    if (!l.textContent.includes('*')) return;
+    const box = l.parentElement; if (!box.querySelector('input:checked')) miss.push(l.textContent.replace(' *', ''));
+  });
+  if (miss.length) { const e = $('#err'); e.textContent = 'Falta: ' + miss.join(', ') + '.'; e.style.display = 'block'; return false; }
+  return true;
+}
+$('#next').onclick = () => { if (validate(cur)) go(cur + 1); };
+$('#prev').onclick = () => go(cur - 1);
+
+/* max 3 style chips */
+$('#estilo').addEventListener('change', e => {
+  const on = $$('#estilo input:checked');
+  if (on.length > 3) { e.target.checked = false; toast('Máximo tres palabras'); }
+});
+
+/* data */
+function data() {
+  const fd = new FormData(form), o = {};
+  for (const [k, v] of fd.entries()) {
+    if (['secciones', 'material', 'estilo', 'extras', 'modulos', 'refurl', 'refwhy'].includes(k)) (o[k] = o[k] || []).push(v);
+    else o[k] = v.trim();
+  }
+  o.refs = (o.refurl || []).map((u, i) => ({ url: u.trim(), why: ((o.refwhy || [])[i] || '').trim() })).filter(r => r.url || r.why);
+  delete o.refurl; delete o.refwhy;
+  return o;
+}
+const eur = n => String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' €';
+const fdate = d => d ? new Date(d + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+
+function roi(o) {
+  const t = +o.ticket, base = PRECIO[o.paquete] || 990, p = LZ ? precioLZ(base) : base;
+  if (!t) return '';
+  const n = Math.ceil(p / t);
+  return { n, p, t };
+}
+
+function brief(o) {
+  const L = [], add = (k, v) => { if (v && (!Array.isArray(v) || v.length)) L.push(`${k}: ${Array.isArray(v) ? v.join(', ') : v}`); };
+  L.push('FICHA · PÁGINA WEB', `Fecha: ${new Date().toLocaleDateString('es-ES')}`, '');
+  if (ORIGEN.origen || ORIGEN.plan || ORIGEN.utm) { L.push('## Origen'); add('Viene de', ORIGEN.origen); add('Paquete que pulsó', ORIGEN.plan); add('Anuncio', ORIGEN.utm); L.push(''); }
+  L.push('## Negocio'); add('Nombre', o.negocio); add('Sector', o.sector); add('Zona', o.zona); add('Contacto', [o.contacto, o.cargo].filter(Boolean).join(', ')); add('Email', o.email); add('Teléfono', o.tel); add('Web o redes actuales', o.webactual); L.push('');
+  L.push('## Objetivos'); add('Objetivo principal', o.objetivo); add('Objetivo secundario', o.objetivo2);
+  if (o.hoy || o.meta) add('Contactos al mes', `hoy ${o.hoy || '?'} → objetivo ${o.meta || '?'}`);
+  add('Valor de un cliente medio', o.ticket ? eur(o.ticket) : ''); add('Fecha deseada', fdate(o.fecha)); L.push('');
+  L.push('## Cliente ideal'); add('Quién es', o.cliente); add('Problema que resuelve', o.problema); add('Por qué le eligen', o.diferencia); add('Competencia', o.competencia); L.push('');
+  L.push('## Referencias');
+  (o.refs || []).forEach((r, i) => L.push(`${i + 1}. ${r.url || '(sin enlace)'}${r.why ? ' — le gusta: ' + r.why : ''}`));
+  if (!(o.refs || []).length) L.push('(ninguna)');
+  add('No quiere', o.nogusta); L.push('');
+  L.push('## Contenido'); add('Secciones', [...(o.secciones || []), o.otras].filter(Boolean)); add('Material disponible', o.material); add('Archivos', o.drive); add('Demo', o.demo); if (photos.length) add('Fotos adjuntas', photos.length + ' (en el correo)'); L.push('');
+  L.push('## Estilo'); add('Debe sentirse', o.estilo); add('Colores de marca', o.colores); add('Trato', o.trato); add('Idiomas', o.idiomas || 'Español'); L.push('');
+  L.push('## Conversión'); add('Acción principal', o.cta); add('Extras con precio', o.modulos); add('Extras de interés', o.extras); add('Paquete que le encaja', o.paquete);
+  if (LZ) add('Oferta de lanzamiento', PRECIO[o.paquete] ? `20 %: ${eur(precioLZ(PRECIO[o.paquete]))} + IVA en vez de ${eur(PRECIO[o.paquete])}, si queda plaza (3 primeros negocios, a cambio de una opinión real y de enseñar la web como ejemplo)` : 'Ficha enviada con la oferta de lanzamiento activa (20 % en el paquete que elija, si queda plaza)');
+  add('Notas', o.notas);
+  return L.join('\n');
+}
+
+const PROMPT = `Actúa como director de diseño y desarrollador front-end de mIAgente360. Vamos a construir la página web de un cliente nuevo a partir de la ficha que pego abajo.
+
+Paquete contratado: [Web Básica / Web Completa / Web con asistente]
+Fecha de entrega comprometida: [dd/mm]
+
+Qué necesito, en este orden:
+1. Resumen del brief en 5 líneas y lista de lo que falta o es contradictorio. Si falta algo crítico, pregúntame antes de seguir.
+2. Plan de diseño: paleta (4-6 hex), tipografías, estructura de secciones con el objetivo de cada una y la llamada a la acción principal. Inspírate en lo que le gusta de las webs de referencia, sin copiarlas.
+3. Textos de todas las secciones en el tono del cliente, en español, orientados a su objetivo número 1.
+4. Un único index.html autocontenido, con bloque CONFIG arriba (WhatsApp, email, webhook del formulario), responsive, rápido y accesible, con el límite de secciones del paquete.
+5. Lista de imágenes o vídeos que necesito pedir o generar, con prompts para Google Flow si el paquete incluye vídeo.
+
+Reglas: nada de estadísticas ni testimonios inventados; si el cliente no los ha dado, se dejan fuera. Marca con [PENDIENTE] lo que dependa del cliente.
+
+--- FICHA ---
+`;
+
+/* sidebar */
+const SB = [['Objetivo', o => o.objetivo], ['Contactos al mes', o => (o.hoy || o.meta) ? `${o.hoy || '?'} → ${o.meta || '?'}` : ''], ['Cliente ideal', o => o.cliente && (o.cliente.length > 110 ? o.cliente.slice(0, 110) + '…' : o.cliente)],
+  ['Referencias', o => (o.refs || []).filter(r => r.url).length ? (o.refs.filter(r => r.url).length + ' web' + (o.refs.filter(r => r.url).length > 1 ? 's' : '')) : ''],
+  ['Secciones', o => (o.secciones || []).length ? o.secciones.length + ' elegidas' : ''], ['Estilo', o => (o.estilo || []).join(', ')], ['Acción principal', o => o.cta], ['Paquete', o => (LZ && PRECIO[o.paquete]) ? o.paquete.replace(/\(.*\)/, '(' + eur(precioLZ(PRECIO[o.paquete])) + ' + IVA, lanzamiento)') : o.paquete], ['Extras', o => (o.modulos || []).length ? o.modulos.map(m => m.replace(/ \(.*$/, '').replace(/, hasta.*$/, '')).join(', ') : ''], ['Demo', o => o.demo ? o.demo.replace(', quiero una demo', '') + (photos.length ? ' · ' + photos.length + ' fotos' : '') : ''], ['Para cuándo', o => fdate(o.fecha)]];
+const KEYS = ['negocio', 'sector', 'contacto', 'email', 'tel', 'objetivo', 'hoy', 'meta', 'ticket', 'fecha', 'cliente', 'problema', 'diferencia', 'refs', 'secciones', 'material', 'estilo', 'colores', 'cta', 'paquete'];
+
+function side() {
+  const o = data();
+  const nm = $('#sb-name'); nm.textContent = o.negocio || 'Sin nombre todavía'; nm.classList.toggle('empty', !o.negocio);
+  $('#sb').innerHTML = SB.map(([k, f]) => { const v = f(o); return `<div><dt>${k}</dt><dd class="${v ? '' : 'empty'}">${v ? esc(v) : '—'}</dd></div>`; }).join('');
+  const filled = KEYS.filter(k => Array.isArray(o[k]) ? o[k].length : o[k]).length, p = Math.round(filled / KEYS.length * 100);
+  $('#meter').style.width = p + '%'; $('#pct').textContent = p + ' % completado'; $('#mpct').textContent = p + ' %';
+  const r = roi(o), box = $('#roi');
+  if (r) { box.style.display = 'block'; box.innerHTML = `Con <b>${r.n} cliente${r.n > 1 ? 's' : ''} nuevo${r.n > 1 ? 's' : ''}</b> en todo el año, una web de ${eur(r.p)} se paga sola.`; }
+  else box.style.display = 'none';
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function render() {
+  const o = data(), b = brief(o);
+  $('#out').textContent = isAldo ? PROMPT + b : b;
+  $('#donetitle').textContent = o.contacto ? `Gracias, ${o.contacto.split(' ')[0]}. Esto es lo que pasa ahora` : 'Ya está. Esto es lo que pasa ahora';
+}
+
+/* save / restore */
+let tSave;
+function save() {
+  clearTimeout(tSave);
+  tSave = setTimeout(() => {
+    try { localStorage.setItem(CONFIG.storageKey, JSON.stringify({ d: data(), step: cur, max: maxReached })); $('#saved').textContent = 'Guardado'; } catch (e) { }
+  }, 300);
+}
+function restore() {
+  let s; try { s = JSON.parse(localStorage.getItem(CONFIG.storageKey) || 'null'); } catch (e) { s = null; }
+  const refs = s && s.d.refs && s.d.refs.length ? s.d.refs : [];
+  for (let i = 0; i < Math.max(3, refs.length); i++) addRef(refs[i] ? refs[i].url : '', refs[i] ? refs[i].why : '');
+  if (!s) return 0;
+  const d = s.d;
+  Object.entries(d).forEach(([k, v]) => {
+    if (k === 'refs') return;
+    const els = form.querySelectorAll(`[name="${k}"]`);
+    els.forEach(el => {
+      if (el.type === 'checkbox') el.checked = Array.isArray(v) && v.includes(el.value);
+      else if (el.type === 'radio') el.checked = el.value === v;
+      else el.value = v;
+    });
+  });
+  // unchecked defaults that the user removed
+  ['secciones', 'material', 'estilo', 'extras', 'modulos'].forEach(k => { if (!d[k]) form.querySelectorAll(`[name="${k}"]`).forEach(el => el.checked = false); });
+  maxReached = s.max || 0;
+  return Math.min(s.step || 0, steps.length - 1);
+}
+
+form.addEventListener('input', () => { side(); save(); $('#saved').textContent = ''; });
+form.addEventListener('change', () => { side(); save(); });
+form.addEventListener('submit', e => e.preventDefault());
+
+/* actions */
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 2200); }
+async function copy(t) {
+  try { await navigator.clipboard.writeText(t); return true; }
+  catch (e) { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (_) { } ta.remove(); return ok; }
+}
+$('#copy').onclick = async () => { toast(await copy($('#out').textContent) ? 'Ficha copiada' : 'No se pudo copiar: ábrela abajo y cópiala a mano'); };
+$('#dl').onclick = () => {
+  const o = data(), blob = new Blob([$('#out').textContent], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = 'ficha-' + (o.negocio || 'proyecto').toLowerCase().normalize('NFD').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '') + '.txt';
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+$('#sendwa').onclick = () => {
+  const b = brief(data());
+  const text = b.length > 3500 ? b.slice(0, 3400) + '\n\n[Ficha recortada. Te envío el resto por email.]' : b;
+  window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+};
+if (!CONFIG.webhook) $('#sendwa').className = 'btn lemon';
+if (CONFIG.webhook) {
+  const hb = $('#sendhook'); hb.hidden = false;
+  hb.onclick = async () => {
+    hb.disabled = true; hb.textContent = photos.length ? 'Enviando fotos…' : 'Enviando…'; $('#senderr').style.display = 'none';
+    try {
+      const o = data();
+      const fd = new FormData();
+      Object.entries(o).forEach(([k, v]) => fd.append(k, Array.isArray(v) ? (k === 'refs' ? JSON.stringify(v) : v.join(', ')) : v));
+      fd.append('brief', brief(o)); fd.append('tipo', 'web'); fd.append('pagina', location.href.split('?')[0]); fd.append('origen', ORIGEN.origen); fd.append('plan', ORIGEN.plan); fd.append('anuncio', ORIGEN.utm); fd.append('fotos', String(photos.length)); fd.append('blackfriday', 'no'); fd.append('lanzamiento', LZ ? 'sí' : 'no');
+      photos.forEach((p, i) => fd.append('foto_' + (i + 1), p.blob, `foto-${i + 1}.jpg`));
+      const r = await fetch(CONFIG.webhook, { method: 'POST', body: fd });
+      if (!r.ok) throw new Error(r.status);
+      hb.textContent = 'Ficha enviada'; toast('Recibida. Te escribimos en 24 horas.'); try { localStorage.removeItem(CONFIG.storageKey); } catch (_) { }
+    } catch (e) {
+      hb.disabled = false; hb.textContent = 'Enviar ficha';
+      const er = $('#senderr'); er.textContent = 'No se ha podido enviar. Prueba otra vez en un minuto, o copia la ficha y pégala en un email.'; er.style.display = 'block';
+    }
+  };
+}
+
+/* ---- fotos para la demo ---- */
+const photos = [];
+const MAXF = 6;
+function toggleDemo() { const on = (form.querySelector('[name=demo]:checked') || {}).value === 'Sí, quiero una demo'; $('#demobox').hidden = !on; }
+form.addEventListener('change', e => { if (e.target.name === 'demo') toggleDemo(); });
+async function shrink(file) {
+  try {
+    const bmp = await createImageBitmap(file);
+    const k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    return await new Promise(r => c.toBlob(b => r(b || file), 'image/jpeg', 0.82));
+  } catch (e) { return file; }
+}
+async function addFiles(list) {
+  const files = [...list].filter(f => f.type.startsWith('image/'));
+  if (photos.length + files.length > MAXF) toast('Máximo ' + MAXF + ' fotos');
+  for (const f of files.slice(0, MAXF - photos.length)) {
+    const blob = await shrink(f);
+    photos.push({ blob, url: URL.createObjectURL(blob) });
+  }
+  drawThumbs(); side();
+}
+function drawThumbs() {
+  $('#thumbs').innerHTML = photos.map((p, i) => `<figure><img src="${p.url}" alt="Foto ${i + 1}"><button type="button" aria-label="Quitar foto ${i + 1}" data-rm="${i}">×</button></figure>`).join('');
+  $('#drop b').textContent = photos.length ? `${photos.length} de ${MAXF} fotos · añadir más` : `Sube hasta ${MAXF} fotos`;
+  $('#fotonote').hidden = !photos.length;
+}
+$('#thumbs').addEventListener('click', e => { const i = e.target.dataset.rm; if (i === undefined) return; URL.revokeObjectURL(photos[i].url); photos.splice(+i, 1); drawThumbs(); side(); });
+$('#fotos').addEventListener('change', e => { addFiles(e.target.files); e.target.value = ''; });
+const drop = $('#drop');
+['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => addFiles(e.dataTransfer.files));
+
+/* ---- agendar llamada ---- */
+$$('[data-agenda]').forEach(b => b.addEventListener('click', () => {
+  if (CONFIG.agenda) { window.open(CONFIG.agenda, '_blank', 'noopener'); return; }
+  const o = data();
+  const t = `Hola, soy ${o.contacto || '[tu nombre]'}${o.negocio ? ' de ' + o.negocio : ''}. He visto la ficha de páginas web de mIAgente360 y prefiero hablarlo en una llamada. ¿Cuándo os viene bien?`;
+  window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`, '_blank', 'noopener');
+}));
+
+/* dentro de un visor embebido la descarga no funciona: se oculta */
+if (window !== window.parent) $('#dl').hidden = true;
+
+/* mobile sheet */
+$('#mtoggle').onclick = () => { const s = $('#side'), o = s.classList.toggle('open'); $('#mtoggle').setAttribute('aria-expanded', o); };
+
+$('#fecha').min = new Date().toISOString().slice(0, 10);
+const startStep = restore(); prefill(); lzUI(); go(startStep); toggleDemo(); side();
+</script>
+</body>
+</html>

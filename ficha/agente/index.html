@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ficha para la demo de tu agente de IA · mIAgente360</title>
+<meta name="description" content="Cuéntanos cómo funciona tu negocio y te preparamos una demo gratis de tu agente de IA para WhatsApp.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+@font-face{font-family:"Unbounded";src:url(/media/fonts/unbounded-latin-700-normal.woff2) format("woff2");font-weight:500 800;font-display:swap}
+@font-face{font-family:"Figtree";src:url(/media/fonts/figtree-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Figtree";src:url(/media/fonts/figtree-latin-600-normal.woff2) format("woff2");font-weight:500 600;font-display:swap}
+@font-face{font-family:"Figtree";src:url(/media/fonts/figtree-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  --ink:#18222A; --paper:#F2F5F1; --paper2:#E8EDE7; --lemon:#FFD43B; --lemon-s:#FFF3C4;
+  --pur:#1B2450; --pur-s:#DDE2F2; --mut:#5C6A72; --line:#D9E0DA; --grn:#1C7A4F; --red:#B3362B; --noche:#12193A;
+  --hf:'Unbounded', ui-sans-serif, system-ui, sans-serif;
+  --bf:Figtree, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--bf);background:var(--paper);color:var(--ink);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--pur)}
+.shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);min-height:100vh}
+/* ---------- left: form ---------- */
+.main{padding:40px clamp(20px,5vw,72px) 120px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--hf);font-weight:700;font-size:18px;margin-bottom:48px}
+.brand img{display:block;height:26px;width:auto}
+.lz-nota{margin-top:12px;font-size:14.5px;border-left:4px solid var(--noche);padding:6px 0 6px 12px;max-width:56ch}
+.lz-nota b{color:var(--noche)}
+.brand i{width:28px;height:28px;border-radius:50% 50% 50% 8px;background:var(--lemon);display:inline-block;position:relative}
+.brand i:after{content:"";position:absolute;inset:8px 7px auto auto;width:6px;height:6px;border-radius:50%;background:var(--noche)}
+.intro h1{font-family:var(--hf);font-weight:700;font-size:clamp(28px,4vw,46px);line-height:1.08;letter-spacing:-.025em;max-width:16ch}
+.intro p{color:var(--mut);max-width:56ch;margin-top:16px;font-size:17px}
+.track{display:flex;gap:6px;margin:40px 0 8px}
+.track button{flex:1;height:6px;border:0;border-radius:3px;background:var(--line);cursor:pointer;padding:0}
+.track button.done{background:var(--ink)}
+.track button.on{background:var(--lemon)}
+.stepname{font-size:14px;color:var(--mut);margin-bottom:28px}
+.step{display:none;max-width:640px}
+.step.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.step.on{animation:none}html{scroll-behavior:auto}}
+.step h2{font-family:var(--hf);font-weight:700;font-size:24px;line-height:1.15;margin-bottom:6px}
+.step .why{color:var(--mut);margin-bottom:28px;max-width:56ch}
+.f{margin-bottom:22px}
+.f>label,.f>.lab{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.f small{display:block;color:var(--mut);font-size:13.5px;margin:-2px 0 8px}
+input[type=text],input[type=email],input[type=tel],input[type=url],input[type=number],input[type=date],textarea,select{
+  width:100%;font:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;transition:border-color .15s}
+textarea{min-height:92px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--pur);box-shadow:0 0 0 3px var(--pur-s)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:9px 15px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-size:14.5px;transition:all .15s}
+.chips input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.chips input:focus-visible+span{box-shadow:0 0 0 3px var(--pur-s);border-color:var(--pur)}
+.ref{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px;margin-bottom:10px}
+.roi{margin-top:6px;padding:16px 18px;border-radius:12px;background:var(--lemon-s);font-size:15px;display:none}
+.roi b{font-family:var(--hf);font-size:20px}
+.nav{display:flex;gap:12px;margin-top:36px;align-items:center}
+.btn{font:600 15px var(--bf);border-radius:999px;padding:13px 24px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;transition:transform .12s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible{outline:3px solid var(--pur);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.lemon{background:var(--lemon);border-color:var(--lemon);color:var(--ink)}
+.nav .saved{margin-left:auto;font-size:13px;color:var(--mut)}
+.err{color:var(--red);font-size:14px;margin-top:10px;display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.demo{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:18px 18px 8px}
+.drop{display:block;margin:14px 0 10px;border:2px dashed var(--line);border-radius:12px;padding:20px;text-align:center;cursor:pointer;background:var(--paper);transition:border-color .15s}
+.drop:hover,.drop.over{border-color:var(--ink)}
+.drop b{display:block;font-family:var(--hf);font-size:15px}
+.drop span{display:block;color:var(--mut);font-size:13.5px;margin-top:4px}
+#fotos:focus-visible+.drop{outline:3px solid var(--pur);outline-offset:2px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-bottom:10px}
+.thumbs figure{position:relative;margin:0;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--paper2)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(18,25,58,.85);color:#fff;font-size:15px;line-height:1;cursor:pointer}
+.call{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0 26px;padding:16px 18px;border-radius:14px;background:var(--lemon-s)}
+.call p{flex:1 1 220px;font-size:15px}
+.side .callside{font-family:var(--bf);display:inline-block;margin-top:10px;color:var(--lemon);font-weight:600;font-size:14px;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+/* summary */
+.road{list-style:none;margin:8px 0 28px;border-left:2px solid var(--line);padding-left:20px}
+.road li{position:relative;margin-bottom:16px}
+.road li::before{content:"";position:absolute;left:-27px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.road li:first-child::before{background:var(--lemon);border-color:var(--lemon)}
+.road b{display:block;font-family:var(--hf)}
+.road span{color:var(--mut);font-size:14.5px}
+.legal{font-size:14px;line-height:1.5;color:var(--mut,#5B6068);margin:16px 0 0;max-width:62ch}.legal a{color:inherit}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.out{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:18px;white-space:pre-wrap;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;max-height:420px;overflow:auto}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;transition:transform .25s;z-index:9}
+.toast.on{transform:translateX(-50%) translateY(0)}
+/* ---------- right: live brief ---------- */
+.side{background:var(--noche);color:#EDEBE4;position:sticky;top:0;height:100vh;overflow:auto;padding:40px 32px}
+.side h3{font-family:var(--hf);font-size:15px;font-weight:500;color:#A9ACB8;margin-bottom:6px}
+.side .big{font-family:var(--hf);font-weight:700;font-size:22px;line-height:1.15;color:#fff;margin-bottom:22px;min-height:30px}
+.side .big.empty{color:#5E6372}
+.meter{height:10px;border-radius:5px;background:#2B3043;overflow:hidden;margin:8px 0 6px}
+.meter i{display:block;height:100%;width:0;background:var(--lemon);transition:width .4s}
+.side .pct{font-size:13px;color:#A9ACB8;margin-bottom:28px}
+.side dl{display:grid;gap:14px}
+.side dt{font-size:12.5px;color:#8D91A0}
+.side dd{font-size:14.5px;color:#fff;margin-top:2px;overflow-wrap:anywhere}
+.side dd.empty{color:#4B5064}
+.side .note{margin-top:32px;font-size:13px;color:#8D91A0;border-top:1px solid #2B3043;padding-top:18px}
+.mtoggle{display:none}
+@media (max-width:960px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .side{position:fixed;inset:auto 0 0 0;height:auto;max-height:78vh;transform:translateY(calc(100% - 58px));transition:transform .3s;border-radius:16px 16px 0 0;padding:0 22px 28px;z-index:5}
+  .side.open{transform:none}
+  .mtoggle{display:flex;width:100%;justify-content:space-between;align-items:center;background:none;border:0;color:#fff;font:600 15px var(--bf);height:58px;cursor:pointer}
+  .mtoggle em{font-style:normal;color:var(--lemon)}
+  .row,.ref{grid-template-columns:minmax(0,1fr)}
+  .main{padding-bottom:110px}
+}
+
+.brand span{font-family:var(--bf);font-size:13px;font-weight:700;background:var(--noche);color:var(--lemon);border-radius:999px;padding:3px 9px}
+.cruce{margin-top:14px;font-size:15px;color:var(--mut)}
+.cruce a{font-weight:700}
+.aviso{margin:6px 0 24px;padding:16px 18px;border-radius:14px;background:var(--pur-s);font-size:15px}
+.aviso b{font-family:var(--hf);font-size:15px;display:block;margin-bottom:4px}
+.files{display:grid;gap:8px;margin-bottom:10px}
+.files div{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px}
+.files div span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.files button{width:26px;height:26px;border-radius:50%;border:0;background:rgba(18,25,58,.85);color:#fff;font-size:15px;line-height:1;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="shell">
+<main class="main">
+  <div class="brand"><img src="/media/logo-claro.svg" alt="mIAgente360" width="192" height="26"> <span>agentes de IA</span></div>
+  <header class="intro">
+    <h1>La demo de tu agente empieza aquí</h1>
+    <p>Cuéntanos cómo te escriben tus clientes y qué te gustaría que hiciera tu agente. Con esto te preparamos una demo gratis: una página donde le escribes como si fueras un cliente y ves cómo responde. Se guarda solo: puedes dejarlo y volver cuando quieras.</p>
+    <p class="cruce">¿Lo que necesitas es una página web? Entonces rellena la <a href="/">ficha de página web</a>.</p>
+  </header>
+
+  <div class="track" id="track" aria-label="Progreso"></div>
+  <div class="stepname" id="stepname"></div>
+
+  <form id="ficha" novalidate>
+  <!-- 1 -->
+  <section class="step" data-name="Tu negocio">
+    <h2>Tu negocio</h2>
+    <p class="why">Lo básico para saber con quién hablamos y dónde trabajas.</p>
+    <div class="f"><label for="negocio">Nombre del negocio *</label><input type="text" id="negocio" name="negocio" required></div>
+    <div class="row">
+      <div class="f"><label for="sector">Sector o actividad *</label><input type="text" id="sector" name="sector" placeholder="Ej.: restaurante, fisioterapia, casa rural" required></div>
+      <div class="f"><label for="zona">Dónde trabajas</label><input type="text" id="zona" name="zona" placeholder="Ciudad o comarca"></div>
+    </div>
+    <div class="row">
+      <div class="f"><label for="contacto">Tu nombre *</label><input type="text" id="contacto" name="contacto" required></div>
+      <div class="f"><label for="cargo">Tu papel</label><input type="text" id="cargo" name="cargo" placeholder="Dueño, gerente, recepción…"></div>
+    </div>
+    <div class="row">
+      <div class="f"><label for="email">Email *</label><input type="email" id="email" name="email" required></div>
+      <div class="f"><label for="tel">WhatsApp o teléfono *</label><input type="tel" id="tel" name="tel" required></div>
+    </div>
+    <div class="f"><label for="webactual">Web o redes actuales</label><small>De aquí podemos sacar horarios, servicios y fotos.</small><input type="text" id="webactual" name="webactual" placeholder="https://… o @instagram"></div>
+  </section>
+
+  <!-- 2 -->
+  <section class="step" data-name="Cómo te escriben">
+    <h2>Cómo te escriben hoy</h2>
+    <p class="why">Para saber por dónde te llegan los clientes y qué es lo que más tiempo te quita.</p>
+    <div class="f"><span class="lab">Por dónde te escriben o te llaman</span>
+      <div class="chips">
+        <label><input type="checkbox" name="canales" value="WhatsApp"><span>WhatsApp</span></label>
+        <label><input type="checkbox" name="canales" value="Llamadas"><span>Llamadas</span></label>
+        <label><input type="checkbox" name="canales" value="Instagram"><span>Instagram</span></label>
+        <label><input type="checkbox" name="canales" value="Formulario de la web"><span>Formulario de la web</span></label>
+        <label><input type="checkbox" name="canales" value="Email"><span>Email</span></label>
+      </div>
+    </div>
+    <div class="f"><span class="lab">Mensajes y llamadas al día *</span>
+      <div class="chips" data-single="1">
+        <label><input type="radio" name="volumen" value="Menos de 10"><span>Menos de 10</span></label>
+        <label><input type="radio" name="volumen" value="Entre 10 y 30"><span>Entre 10 y 30</span></label>
+        <label><input type="radio" name="volumen" value="Entre 30 y 60"><span>Entre 30 y 60</span></label>
+        <label><input type="radio" name="volumen" value="Más de 60"><span>Más de 60</span></label>
+      </div>
+    </div>
+    <div class="f"><span class="lab">Lo que más tiempo te quita</span>
+      <div class="chips">
+        <label><input type="checkbox" name="dolor" value="Responder siempre lo mismo"><span>Responder siempre lo mismo</span></label>
+        <label><input type="checkbox" name="dolor" value="Dar y cambiar citas"><span>Dar y cambiar citas</span></label>
+        <label><input type="checkbox" name="dolor" value="Reservas"><span>Reservas</span></label>
+        <label><input type="checkbox" name="dolor" value="Presupuestos"><span>Presupuestos</span></label>
+        <label><input type="checkbox" name="dolor" value="Mensajes fuera de horario"><span>Mensajes fuera de horario</span></label>
+        <label><input type="checkbox" name="dolor" value="Clientes en otros idiomas"><span>Clientes en otros idiomas</span></label>
+      </div>
+    </div>
+    <div class="f"><label for="horario">Tu horario de atención</label><input type="text" id="horario" name="horario" placeholder="Ej.: de lunes a viernes, de 9 a 14 y de 17 a 20"></div>
+  </section>
+
+  <!-- 3 -->
+  <section class="step" data-name="Qué debe hacer">
+    <h2>Qué debe hacer tu agente</h2>
+    <p class="why">Marca lo que te gustaría que hiciera por ti. Empezamos por lo más importante y se puede ampliar después.</p>
+    <div class="f"><span class="lab">Tareas *</span>
+      <div class="chips">
+        <label><input type="checkbox" name="tareas" value="Responder preguntas frecuentes"><span>Responder preguntas frecuentes</span></label>
+        <label><input type="checkbox" name="tareas" value="Dar, cambiar y cancelar citas"><span>Dar, cambiar y cancelar citas</span></label>
+        <label><input type="checkbox" name="tareas" value="Gestionar reservas"><span>Gestionar reservas</span></label>
+        <label><input type="checkbox" name="tareas" value="Enviar recordatorios"><span>Enviar recordatorios</span></label>
+        <label><input type="checkbox" name="tareas" value="Recoger datos de clientes"><span>Recoger datos de clientes</span></label>
+        <label><input type="checkbox" name="tareas" value="Preparar presupuestos"><span>Preparar presupuestos</span></label>
+        <label><input type="checkbox" name="tareas" value="Pasarme la conversación cuando haga falta"><span>Pasarme la conversación</span></label>
+      </div>
+    </div>
+    <div class="f"><label for="agenda">¿Dónde llevas la agenda o las reservas?</label><input type="text" id="agenda" name="agenda" placeholder="Google Calendar, una libreta, un programa (¿cuál?)…"></div>
+    <div class="f"><label for="pasar">¿Cuándo debe pasarte la conversación a ti?</label><small>Lo que prefieres atender tú en persona.</small><textarea id="pasar" name="pasar" placeholder="Ej.: grupos de más de 10, quejas, presupuestos grandes"></textarea></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="step" data-name="Lo que tiene que saber">
+    <h2>Lo que tiene que saber</h2>
+    <p class="why">Con esto preparamos a tu agente. Escríbelo como se lo explicarías a alguien que empieza a trabajar contigo. Tu agente solo dirá lo que pongas aquí.</p>
+    <div class="f"><label for="servicios">Servicios y precios *</label><small>Lo que ofreces y cuánto cuesta. Si un precio depende del caso, dilo.</small><textarea id="servicios" name="servicios" required></textarea></div>
+    <div class="f"><label for="faq">Preguntas que te hacen siempre, con tu respuesta</label><small>Una por línea. Ej.: ¿Tenéis aparcamiento? Sí, en la misma calle.</small><textarea id="faq" name="faq" style="min-height:130px"></textarea></div>
+    <div class="f"><label for="direccion">Dirección, cómo llegar y aparcamiento</label><input type="text" id="direccion" name="direccion"></div>
+    <div class="f"><label for="normas">Normas importantes</label><textarea id="normas" name="normas" placeholder="Cancelaciones, señal, formas de pago, mascotas…"></textarea></div>
+    <div class="f"><label for="nunca">Lo que nunca debe decir o prometer</label><textarea id="nunca" name="nunca" placeholder="Ej.: no dar diagnósticos, no confirmar precios de obra sin verla"></textarea></div>
+    <div class="f">
+      <span class="lab">Tu carta, tarifas o folletos</span>
+      <small>Opcional. Fotos o PDF, hasta 4 archivos. Nos ahorran preguntas.</small>
+      <input type="file" id="docs" class="sr" accept="image/*,application/pdf" multiple>
+      <label class="drop" for="docs" id="drop"><b>Sube hasta 4 archivos</b><span>Fotos de la carta, la lista de precios o un folleto en PDF.</span></label>
+      <div class="files" id="files"></div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="step" data-name="Cómo habla">
+    <h2>Cómo habla tu agente</h2>
+    <p class="why">Para que suene a tu negocio y no a un robot.</p>
+    <div class="row">
+      <div class="f"><label for="trato">Trato con los clientes</label>
+        <select id="trato" name="trato"><option value="">Sin preferencia</option><option>Tú, cercano</option><option>Usted, formal</option></select></div>
+      <div class="f"><label for="idiomas">Idiomas</label><input type="text" id="idiomas" name="idiomas" placeholder="Español"></div>
+    </div>
+    <div class="f"><span class="lab">Tono, hasta tres</span>
+      <div class="chips" id="tono">
+        <label><input type="checkbox" name="tono" value="cercano"><span>Cercano</span></label>
+        <label><input type="checkbox" name="tono" value="profesional"><span>Profesional</span></label>
+        <label><input type="checkbox" name="tono" value="tranquilo"><span>Tranquilo</span></label>
+        <label><input type="checkbox" name="tono" value="divertido"><span>Divertido</span></label>
+        <label><input type="checkbox" name="tono" value="directo"><span>Directo</span></label>
+      </div>
+    </div>
+    <div class="f"><label for="nombreagente">Nombre para tu agente</label><small>Opcional. Si no, lo elegimos contigo.</small><input type="text" id="nombreagente" name="nombreagente" placeholder="Ej.: Lucía"></div>
+    <p class="aviso"><b>Siempre se presenta como asistente virtual</b>Lo exige el Reglamento europeo de IA, y siempre ofrece hablar con una persona.</p>
+  </section>
+
+  <!-- 6 -->
+  <section class="step" data-name="Plan y demo">
+    <h2>Plan y demo</h2>
+    <p class="why">Si aún no lo tienes claro, no pasa nada: lo vemos en el diagnóstico.</p>
+    <div class="f"><span class="lab">Plan que te encaja</span><small>Precios sin IVA y sin permanencia. Los detalles están en miagente360.es.</small>
+      <div class="chips" data-single="1">
+        <label><input type="radio" name="plan" value="Esencial (189 €/mes + 490 € de implantación)"><span>Esencial</span></label>
+        <label><input type="radio" name="plan" value="Profesional (349 €/mes + 990 € de implantación)"><span>Profesional</span></label>
+        <label><input type="radio" name="plan" value="A medida"><span>A medida</span></label>
+        <label><input type="radio" name="plan" value="Plaza piloto (implantación al 50 %)"><span>Plaza piloto</span></label>
+        <label><input type="radio" name="plan" value="No lo sé, aconsejadme"><span>Aconsejadme</span></label>
+      </div>
+      <p class="lz-nota" id="lz-nota" hidden><b>Oferta de lanzamiento:</b> para los 3 primeros negocios, la implantación a mitad de precio (Esencial 245 € y Profesional 495 €), más la cuota mensual normal. A cambio, una opinión real y permiso para enseñar tu caso. Precios sin IVA.</p>
+    </div>
+    <div class="f"><label for="fecha">¿Para cuándo te gustaría tenerlo?</label><input type="date" id="fecha" name="fecha" min=""></div>
+    <div class="f"><label for="notas">¿Algo más que debamos saber?</label><textarea id="notas" name="notas"></textarea></div>
+    <p class="aviso"><b>Así es tu demo</b>Con esta ficha te preparamos una página donde puedes escribirle a tu agente como si fueras un cliente y ver cómo responde con los datos de tu negocio. Es gratis y sin compromiso.</p>
+  </section>
+
+  <!-- 7 -->
+  <section class="step" data-name="Listo">
+    <h2 id="donetitle">Ya está. Esto es lo que pasa ahora</h2>
+    <p class="why">Pulsa «Enviar ficha» y nos llega al momento, desde el ordenador o el móvil. Te escribimos en 24 horas.</p>
+    <ol class="road">
+      <li><b>Hoy: nos envías la ficha</b><span>Con el botón de abajo. Te sale una confirmación en pantalla.</span></li>
+      <li><b>La demo de tu agente</b><span>Una página donde le escribes como si fueras un cliente. Te avisamos cuando esté lista.</span></li>
+      <li><b>Diagnóstico de 15 minutos</b><span>Vemos la demo, qué podría hacer tu agente, cuánto costaría y qué ayudas públicas podrías aprovechar.</span></li>
+      <li><b>En marcha en 4 semanas</b><span>Guion y datos, construcción, pruebas contigo y publicación.</span></li>
+      <li><b>Después, cada semana</b><span>Revisamos las conversaciones y cada mes te mandamos un informe.</span></li>
+    </ol>
+    <div class="call">
+      <p><b>¿Prefieres hablarlo?</b> Agenda una llamada y lo vemos juntos.</p>
+      <button type="button" class="btn" data-agenda>Agendar una llamada</button>
+    </div>
+    <p class="legal">Al enviar la ficha, Óscar Escribano Jiménez usará tus datos para preparar la demo de tu agente y tu presupuesto. Puedes pedir que los borremos cuando quieras escribiendo a info@magiclemons.es. <a href="https://miagente360.es/privacidad/" target="_blank" rel="noopener">Política de privacidad</a> · <a href="https://miagente360.es/aviso-legal/" target="_blank" rel="noopener">Aviso legal</a> · <a href="https://miagente360.es/cookies/" target="_blank" rel="noopener">Cookies</a> · <a href="https://miagente360.es/condiciones/" target="_blank" rel="noopener">Condiciones</a></p>
+    <div class="actions">
+      <button type="button" class="btn lemon" id="sendhook" hidden>Enviar ficha</button>
+      <button type="button" class="btn ghost" id="sendwa">Enviar por WhatsApp</button>
+      <button type="button" class="btn ghost" id="copy">Copiar la ficha</button>
+      <button type="button" class="btn ghost" id="dl">Descargar .txt</button>
+    </div>
+    <p class="err" id="senderr"></p>
+    <p class="why" id="docnote" hidden style="font-size:14px;margin:0 0 12px">Los archivos solo se envían con «Enviar ficha», no por WhatsApp.</p>
+    <details>
+      <summary style="cursor:pointer;color:var(--mut);font-size:14px;margin-bottom:10px">Ver la ficha completa</summary>
+      <div class="out" id="out"></div>
+    </details>
+  </section>
+
+  <div class="nav">
+    <button type="button" class="btn ghost" id="prev">Atrás</button>
+    <button type="button" class="btn" id="next">Siguiente</button>
+    <span class="saved" id="saved"></span>
+  </div>
+  <p class="err" id="err" role="alert"></p>
+  </form>
+</main>
+
+<aside class="side" id="side" aria-label="Resumen de tu agente">
+  <button class="mtoggle" id="mtoggle" type="button" aria-expanded="false">Tu agente <em id="mpct">0 %</em></button>
+  <h3>Tu agente</h3>
+  <div class="big empty" id="sb-name">Sin nombre todavía</div>
+  <div class="meter"><i id="meter"></i></div>
+  <div class="pct" id="pct">0 % completado</div>
+  <dl id="sb"></dl>
+  <p class="note">Este resumen se escribe solo mientras respondes. Es lo que nos llega.<br><button type="button" class="callside" data-agenda>¿Prefieres hablarlo? Agenda una llamada</button></p>
+</aside>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== CONFIG ===== */
+const CONFIG = {
+  whatsapp: '34623788314',                                        // número que recibe las fichas (con prefijo, sin +)
+  webhook:  'https://n8n.miagente360.es/webhook/ficha-agente',    // flujo «Ficha de agente» de n8n (vacío = solo WhatsApp y copiar)
+  agenda:   'https://calendar.app.google/FN2w7Wj1vpL2vB9L9',
+  storageKey: 'mia-ficha-agente-v1'
+};
+/* ================== */
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const form = $('#ficha'), steps = $$('.step');
+const isAldo = /aldo|oscar/.test(location.hash);
+let cur = 0, maxReached = 0;
+
+/* datos que llegan en el enlace desde miagente360.es o desde WhatsApp */
+const Q = new URLSearchParams(location.search);
+const ORIGEN = {
+  origen: Q.get('origen') || '',
+  plan: Q.get('plan') || '',
+  utm: ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].filter(k => Q.get(k)).map(k => k.replace('utm_', '') + ': ' + Q.get(k)).join(', ')
+};
+const PLANES = { 'Esencial': 'Esencial (189 €/mes + 490 € de implantación)', 'Profesional': 'Profesional (349 €/mes + 990 € de implantación)', 'A medida': 'A medida', 'Piloto': 'Plaza piloto (implantación al 50 %)' };
+/* Oferta de lanzamiento: implantación a mitad para los 3 primeros negocios. Se enciende sola el 4 de diciembre de 2026
+   y sustituye a la plaza piloto. Cuando se cubran las 3 plazas, poner agotada:true. Para verla antes: añadir ?lanzamiento a la dirección. */
+const LANZA = {desde:'2026-12-04T00:00:00+01:00', agotada:false};
+const LZ = !LANZA.agotada && (Q.has('lanzamiento') || location.hash === '#lanzamiento' || ORIGEN.plan === 'Lanzamiento' || Date.now() >= Date.parse(LANZA.desde));
+const PLAN_LZ = 'Oferta de lanzamiento (implantación a mitad: Esencial 245 €, Profesional 495 €, más la cuota)';
+if (LZ) {
+  PLANES['Lanzamiento'] = PLAN_LZ; PLANES['Piloto'] = PLAN_LZ;
+  const r = form.querySelector('[name=plan][value="Plaza piloto (implantación al 50 %)"]');
+  if (r) { r.value = PLAN_LZ; r.nextElementSibling.textContent = 'Lanzamiento'; }
+  const nota = document.getElementById('lz-nota'); if (nota) nota.hidden = false;
+}
+function prefill() {
+  const set = (id, v) => { const el = document.getElementById(id); if (el && v && !el.value.trim()) el.value = v; };
+  set('negocio', Q.get('negocio')); set('sector', Q.get('sector'));
+  const pv = PLANES[ORIGEN.plan];
+  if (pv && !form.querySelector('[name=plan]:checked')) { const r = form.querySelector(`[name=plan][value="${pv}"]`); if (r) r.checked = true; }
+}
+
+/* track */
+steps.forEach((s, i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.setAttribute('aria-label', `Paso ${i + 1}: ${s.dataset.name}`);
+  b.onclick = () => { if (i <= maxReached) go(i); };
+  $('#track').appendChild(b);
+});
+
+function go(i) {
+  cur = Math.max(0, Math.min(steps.length - 1, i));
+  maxReached = Math.max(maxReached, cur);
+  steps.forEach((s, k) => s.classList.toggle('on', k === cur));
+  $$('#track button').forEach((b, k) => { b.className = k < cur ? 'done' : k === cur ? 'on' : ''; });
+  $('#stepname').textContent = `Paso ${cur + 1} de ${steps.length} · ${steps[cur].dataset.name}`;
+  $('#prev').style.visibility = cur === 0 ? 'hidden' : 'visible';
+  $('#next').style.display = cur === steps.length - 1 ? 'none' : '';
+  $('#next').textContent = cur === steps.length - 2 ? 'Ver resumen' : 'Siguiente';
+  $('#err').style.display = 'none';
+  if (cur === steps.length - 1) render();
+  if (window.scrollY > 200) window.scrollTo({ top: 0 });
+  const first = steps[cur].querySelector('input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea');
+  if (first && cur > 0 && matchMedia('(min-width:961px)').matches) first.focus({ preventScroll: true });
+  save();
+}
+
+function validate(i) {
+  const s = steps[i], miss = [];
+  s.querySelectorAll('[required]').forEach(el => { if (!el.value.trim()) miss.push(el.closest('.f').querySelector('label').textContent.replace(' *', '')); });
+  const em = s.querySelector('#email');
+  if (em && em.value && !/^\S+@\S+\.\S+$/.test(em.value)) miss.push('un email válido');
+  s.querySelectorAll('.lab').forEach(l => {
+    if (!l.textContent.includes('*')) return;
+    const box = l.parentElement; if (!box.querySelector('input:checked')) miss.push(l.textContent.replace(' *', ''));
+  });
+  if (miss.length) { const e = $('#err'); e.textContent = 'Falta: ' + miss.join(', ') + '.'; e.style.display = 'block'; return false; }
+  return true;
+}
+$('#next').onclick = () => { if (validate(cur)) go(cur + 1); };
+$('#prev').onclick = () => go(cur - 1);
+
+/* hasta tres tonos */
+$('#tono').addEventListener('change', e => {
+  if ($$('#tono input:checked').length > 3) { e.target.checked = false; toast('Máximo tres'); }
+});
+
+/* data */
+const LISTAS = ['canales', 'dolor', 'tareas', 'tono'];
+function data() {
+  const fd = new FormData(form), o = {};
+  for (const [k, v] of fd.entries()) {
+    if (v instanceof File) continue;
+    if (LISTAS.includes(k)) (o[k] = o[k] || []).push(v);
+    else o[k] = String(v).trim();
+  }
+  return o;
+}
+const fdate = d => d ? new Date(d + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+
+function brief(o) {
+  const L = [], add = (k, v) => { if (v && (!Array.isArray(v) || v.length)) L.push(`${k}: ${Array.isArray(v) ? v.join(', ') : v}`); };
+  L.push('FICHA · AGENTE DE IA', `Fecha: ${new Date().toLocaleDateString('es-ES')}`, '');
+  if (ORIGEN.origen || ORIGEN.plan || ORIGEN.utm) { L.push('## Origen'); add('Viene de', ORIGEN.origen); add('Plan que pulsó', ORIGEN.plan); add('Anuncio', ORIGEN.utm); L.push(''); }
+  if (LZ) { add('Oferta de lanzamiento', 'activa al enviar la ficha (implantación a mitad para los 3 primeros negocios, si queda plaza)'); L.push(''); }
+  L.push('## Negocio'); add('Nombre', o.negocio); add('Sector', o.sector); add('Zona', o.zona); add('Contacto', [o.contacto, o.cargo].filter(Boolean).join(', ')); add('Email', o.email); add('Teléfono', o.tel); add('Web o redes', o.webactual); L.push('');
+  L.push('## Cómo le escriben'); add('Canales', o.canales); add('Mensajes y llamadas al día', o.volumen); add('Lo que más tiempo le quita', o.dolor); add('Horario de atención', o.horario); L.push('');
+  L.push('## Qué debe hacer el agente'); add('Tareas', o.tareas); add('Agenda o reservas', o.agenda); add('Cuándo pasar la conversación', o.pasar); L.push('');
+  L.push('## Lo que tiene que saber'); add('Servicios y precios', o.servicios); add('Preguntas frecuentes', o.faq ? '\n' + o.faq : ''); add('Dirección y cómo llegar', o.direccion); add('Normas', o.normas); add('Nunca debe decir', o.nunca); if (docs.length) add('Archivos adjuntos', docs.length + ' (en el correo)'); L.push('');
+  L.push('## Cómo habla'); add('Trato', o.trato); add('Tono', o.tono); add('Idiomas', o.idiomas || 'Español'); add('Nombre del agente', o.nombreagente); L.push('');
+  L.push('## Plan'); add('Plan que le encaja', o.plan); add('Para cuándo', fdate(o.fecha)); add('Notas', o.notas);
+  return L.join('\n');
+}
+
+const PROMPT = `Actúa como responsable de agentes de IA de mIAgente360. Con la ficha que pego abajo vamos a preparar la demo del agente de este cliente.
+
+Qué necesito, en este orden:
+1. Resumen de la ficha en 5 líneas y lista de lo que falta o es contradictorio. Si falta algo crítico para la demo, dímelo antes de seguir.
+2. El prompt completo del agente (System Message), en español de España, con los datos de la ficha y estas reglas: se presenta como asistente virtual en su primer mensaje; solo usa la información de la ficha; si no sabe algo, no lo inventa y ofrece pasar con una persona; mensajes cortos, una pregunta como mucho; pasa la conversación en los casos que indica la ficha.
+3. Ocho mensajes de prueba de clientes, con la respuesta que debería dar el agente, para revisarla en la demo.
+4. Lista de datos pendientes que hay que pedir al cliente, marcados como [PENDIENTE].
+
+Reglas: nada de precios, datos ni opiniones inventados.
+
+--- FICHA ---
+`;
+
+/* sidebar */
+const SB = [['Sector', o => o.sector], ['Mensajes al día', o => o.volumen], ['Le quita tiempo', o => (o.dolor || []).join(', ')],
+  ['Tareas', o => (o.tareas || []).length ? o.tareas.length + ' elegidas' : ''], ['Agenda', o => o.agenda],
+  ['Servicios y precios', o => o.servicios ? 'Escritos' : ''], ['Preguntas frecuentes', o => o.faq ? o.faq.split('\n').filter(Boolean).length + ' escritas' : ''],
+  ['Trato', o => o.trato], ['Plan', o => o.plan ? o.plan.split(' (')[0] : ''], ['Archivos', () => docs.length ? docs.length + ' subidos' : '']];
+const KEYS = ['negocio', 'sector', 'contacto', 'email', 'tel', 'canales', 'volumen', 'dolor', 'horario', 'tareas', 'agenda', 'pasar', 'servicios', 'faq', 'direccion', 'normas', 'trato', 'tono', 'plan'];
+
+function side() {
+  const o = data();
+  const nm = $('#sb-name'); nm.textContent = o.negocio || 'Sin nombre todavía'; nm.classList.toggle('empty', !o.negocio);
+  $('#sb').innerHTML = SB.map(([k, f]) => { const v = f(o); return `<div><dt>${k}</dt><dd class="${v ? '' : 'empty'}">${v ? esc(v) : '—'}</dd></div>`; }).join('');
+  const filled = KEYS.filter(k => Array.isArray(o[k]) ? o[k].length : o[k]).length, p = Math.round(filled / KEYS.length * 100);
+  $('#meter').style.width = p + '%'; $('#pct').textContent = p + ' % completado'; $('#mpct').textContent = p + ' %';
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function render() {
+  const o = data(), b = brief(o);
+  $('#out').textContent = isAldo ? PROMPT + b : b;
+  $('#donetitle').textContent = o.contacto ? `Gracias, ${o.contacto.split(' ')[0]}. Esto es lo que pasa ahora` : 'Ya está. Esto es lo que pasa ahora';
+}
+
+/* save / restore */
+let tSave;
+function save() {
+  clearTimeout(tSave);
+  tSave = setTimeout(() => {
+    try { localStorage.setItem(CONFIG.storageKey, JSON.stringify({ d: data(), step: cur, max: maxReached })); $('#saved').textContent = 'Guardado'; } catch (e) { }
+  }, 300);
+}
+function restore() {
+  let s; try { s = JSON.parse(localStorage.getItem(CONFIG.storageKey) || 'null'); } catch (e) { s = null; }
+  if (!s) return 0;
+  const d = s.d;
+  Object.entries(d).forEach(([k, v]) => {
+    form.querySelectorAll(`[name="${k}"]`).forEach(el => {
+      if (el.type === 'checkbox') el.checked = Array.isArray(v) && v.includes(el.value);
+      else if (el.type === 'radio') el.checked = el.value === v;
+      else if (el.type !== 'file') el.value = v;
+    });
+  });
+  maxReached = s.max || 0;
+  return Math.min(s.step || 0, steps.length - 1);
+}
+
+form.addEventListener('input', () => { side(); save(); $('#saved').textContent = ''; });
+form.addEventListener('change', () => { side(); save(); });
+form.addEventListener('submit', e => e.preventDefault());
+
+/* acciones */
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 2200); }
+async function copy(t) {
+  try { await navigator.clipboard.writeText(t); return true; }
+  catch (e) { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (_) { } ta.remove(); return ok; }
+}
+$('#copy').onclick = async () => { toast(await copy($('#out').textContent) ? 'Ficha copiada' : 'No se ha podido copiar: ábrela abajo y cópiala a mano'); };
+$('#dl').onclick = () => {
+  const o = data(), blob = new Blob([$('#out').textContent], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = 'ficha-agente-' + (o.negocio || 'negocio').toLowerCase().normalize('NFD').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '') + '.txt';
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+$('#sendwa').onclick = () => {
+  const b = brief(data());
+  const text = b.length > 3500 ? b.slice(0, 3400) + '\n\n[Ficha recortada. Os mando el resto por email.]' : b;
+  window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+};
+if (!CONFIG.webhook) $('#sendwa').className = 'btn lemon';
+if (CONFIG.webhook) {
+  const hb = $('#sendhook'); hb.hidden = false;
+  hb.onclick = async () => {
+    hb.disabled = true; hb.textContent = docs.length ? 'Enviando archivos…' : 'Enviando…'; $('#senderr').style.display = 'none';
+    try {
+      const o = data();
+      const fd = new FormData();
+      Object.entries(o).forEach(([k, v]) => fd.append(k, Array.isArray(v) ? v.join(', ') : v));
+      fd.append('brief', brief(o)); fd.append('tipo', 'agente'); fd.append('pagina', location.href.split('?')[0]);
+      fd.append('origen', ORIGEN.origen); fd.append('plan_pulsado', ORIGEN.plan); fd.append('anuncio', ORIGEN.utm); fd.append('archivos', String(docs.length)); fd.append('lanzamiento', LZ ? 'sí' : 'no');
+      docs.forEach((d, i) => fd.append('archivo_' + (i + 1), d.blob, d.name));
+      const r = await fetch(CONFIG.webhook, { method: 'POST', body: fd });
+      if (!r.ok) throw new Error(r.status);
+      hb.textContent = 'Ficha enviada'; toast('Recibida. Te escribimos en 24 horas.'); try { localStorage.removeItem(CONFIG.storageKey); } catch (_) { }
+    } catch (e) {
+      hb.disabled = false; hb.textContent = 'Enviar ficha';
+      const er = $('#senderr'); er.textContent = 'No se ha podido enviar. Prueba otra vez en un minuto, o copia la ficha y pégala en un email.'; er.style.display = 'block';
+    }
+  };
+}
+
+/* ---- archivos: carta, tarifas, folletos ---- */
+const docs = [];
+const MAXD = 4, MAXMB = 8;
+async function shrink(file) {
+  try {
+    const bmp = await createImageBitmap(file);
+    const k = Math.min(1, 1800 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    return await new Promise(r => c.toBlob(b => r(b || file), 'image/jpeg', 0.85));
+  } catch (e) { return file; }
+}
+async function addFiles(list) {
+  const files = [...list].filter(f => f.type.startsWith('image/') || f.type === 'application/pdf');
+  if (docs.length + files.length > MAXD) toast('Máximo ' + MAXD + ' archivos');
+  for (const f of files.slice(0, MAXD - docs.length)) {
+    if (f.type === 'application/pdf') {
+      if (f.size > MAXMB * 1024 * 1024) { toast('Ese PDF pesa más de ' + MAXMB + ' MB'); continue; }
+      docs.push({ blob: f, name: f.name });
+    } else {
+      docs.push({ blob: await shrink(f), name: f.name.replace(/\.[^.]+$/, '') + '.jpg' });
+    }
+  }
+  drawFiles(); side();
+}
+function drawFiles() {
+  $('#files').innerHTML = docs.map((d, i) => `<div><span>${esc(d.name)}</span><button type="button" aria-label="Quitar ${esc(d.name)}" data-rm="${i}">×</button></div>`).join('');
+  $('#drop b').textContent = docs.length ? `${docs.length} de ${MAXD} archivos · añadir más` : `Sube hasta ${MAXD} archivos`;
+  $('#docnote').hidden = !docs.length;
+}
+$('#files').addEventListener('click', e => { const i = e.target.dataset.rm; if (i === undefined) return; docs.splice(+i, 1); drawFiles(); side(); });
+$('#docs').addEventListener('change', e => { addFiles(e.target.files); e.target.value = ''; });
+const drop = $('#drop');
+['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => addFiles(e.dataTransfer.files));
+
+/* ---- agendar llamada ---- */
+$$('[data-agenda]').forEach(b => b.addEventListener('click', () => {
+  if (CONFIG.agenda) { window.open(CONFIG.agenda, '_blank', 'noopener'); return; }
+  const o = data();
+  const t = `Hola, soy ${o.contacto || '[tu nombre]'}${o.negocio ? ' de ' + o.negocio : ''}. He visto la ficha de agentes de mIAgente360 y prefiero hablarlo en una llamada. ¿Cuándo os viene bien?`;
+  window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`, '_blank', 'noopener');
+}));
+
+if (window !== window.parent) $('#dl').hidden = true;
+$('#mtoggle').onclick = () => { const s = $('#side'), o = s.classList.toggle('open'); $('#mtoggle').setAttribute('aria-expanded', o); };
+$('#fecha').min = new Date().toISOString().slice(0, 10);
+const startStep = restore(); prefill(); go(startStep); side();
+</script>
+</body>
+</html>

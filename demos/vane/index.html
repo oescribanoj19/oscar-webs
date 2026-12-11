@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8D96RDQWXB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-8D96RDQWXB');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vane Energy Coach | Entrenamiento funcional para mujeres +40 en Alcorcón</title>
+<meta name="description" content="Entrenamiento funcional adaptado y personalizado para mujeres de más de 40 en Alcorcón. Gana fuerza, confianza y seguridad con Vane.">
+<style>
+@font-face{font-family:"Bricolage";src:url(media/fonts/bricolage-grotesque-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Bricolage";src:url(media/fonts/bricolage-grotesque-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Bricolage";src:url(media/fonts/bricolage-grotesque-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{
+  --blue:#12A4E0; --blue-ink:#0A78A8; --deep:#0D3B66; --ink:#15171B; --soft:#5A6270;
+  --paper:#FFFFFF; --mist:#EEF6FB; --line:#D9E4EC;
+  --wa:#1FAF5A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Bricolage",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+h1,h2,h3{line-height:1.05;letter-spacing:-.02em}
+h2{font-size:clamp(34px,5vw,56px);font-weight:800;max-width:16ch}
+h3{font-size:22px;font-weight:600;letter-spacing:-.01em}
+p{max-width:62ch}
+.lead{font-size:clamp(19px,2vw,22px);color:var(--soft)}
+section{padding:clamp(72px,10vw,120px) 0}
+
+/* demo bar */
+.demo{background:var(--ink);color:#fff;font-size:14px;text-align:center;padding:8px 16px}
+.demo b{color:var(--blue);font-weight:600}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{white-space:nowrap;font-weight:800;font-size:21px;text-decoration:none;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.logo i{display:inline-block;width:10px;height:22px;background:var(--blue);border-radius:3px;transform:skewX(-14deg)}
+.logo span{font-weight:400;color:var(--soft)}
+.navlinks{display:flex;gap:26px;font-size:16px}
+.navlinks a{text-decoration:none;color:var(--soft)}
+.navlinks a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 17px/1 "Bricolage",sans-serif;text-decoration:none;border:0;cursor:pointer;border-radius:999px;padding:16px 26px;transition:transform .15s ease,background .15s ease}
+.btn:active{transform:scale(.98)}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-wa:hover{background:#18984d}
+.btn-ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:#fff}
+.btn svg{width:20px;height:20px;flex:none}
+nav .btn{padding:11px 18px;font-size:15px}
+
+/* hero */
+.hero{position:relative;padding:clamp(48px,7vw,88px) 0 clamp(64px,8vw,104px);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(52px,8.4vw,112px);font-weight:800;letter-spacing:-.04em;line-height:.92}
+.hero h1 .l2{display:block;color:var(--blue)}
+.hero .lead{margin:28px 0 36px;color:var(--soft)}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero .where{margin-top:28px;font-size:15px;color:var(--soft);display:flex;gap:18px;flex-wrap:wrap}
+.hero .where span{display:inline-flex;align-items:center;gap:6px}
+.hero .where svg{width:16px;height:16px;color:var(--blue)}
+.media-col{justify-self:center;width:min(380px,100%)}
+.frame{position:relative;width:min(380px,100%);aspect-ratio:9/16;border-radius:28px;overflow:hidden;background:var(--deep);box-shadow:0 30px 60px -30px rgba(13,59,102,.55)}
+.frame video{width:100%;height:100%;object-fit:cover}
+/* track lanes behind the frame */
+.lanes{position:absolute;inset:auto -40vw 14% -10vw;height:180px;transform:rotate(-8deg);z-index:-1;
+  background:repeating-linear-gradient(180deg,transparent 0 34px,var(--mist) 34px 36px);opacity:1}
+.hero .wrap>*{position:relative}
+.tag{position:absolute;left:-28px;bottom:36px;background:#fff;border-radius:16px;padding:14px 18px;font-size:15px;line-height:1.3;box-shadow:0 12px 30px -12px rgba(21,23,27,.35);max-width:210px}
+.tag b{display:block;font-size:17px}
+
+/* te suena */
+.suena{background:var(--deep);color:#fff}
+.suena h2{color:#fff}
+.suena .lead{color:#B9D3E8}
+.pains{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin-top:48px;border-top:1px solid rgba(255,255,255,.18)}
+.pains li{padding:26px 28px 26px 0;border-bottom:1px solid rgba(255,255,255,.18);font-size:clamp(20px,2.2vw,26px);line-height:1.25;display:flex;gap:16px}
+.pains li::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--blue);margin-top:.45em}
+.suena .close{margin-top:44px;font-size:clamp(22px,2.6vw,30px);font-weight:600;max-width:30ch}
+
+/* servicios */
+.serv-head{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap}
+.serv-head .lead{max-width:44ch}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:56px}
+.pillar{border-top:4px solid var(--ink);padding-top:22px}
+.pillar:nth-child(2){border-color:var(--blue)}
+.pillar:nth-child(3){border-color:var(--deep)}
+.pillar h3{margin-bottom:12px}
+.pillar p{color:var(--soft);font-size:17px}
+.pillar img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;margin-bottom:22px}
+
+/* sobre */
+.sobre{background:var(--mist)}
+.sobre .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,88px);align-items:center}
+.sobre img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:24px}
+.sobre h2{margin-bottom:24px}
+.sobre p+p{margin-top:16px}
+.traits{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.traits span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:15px;font-weight:600}
+
+/* galeria */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:14px;margin-top:48px}
+.gal figure{overflow:hidden;border-radius:18px;background:var(--mist)}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal .t2{grid-row:span 2}
+.gal .w2{grid-column:span 2}
+
+/* opiniones */
+.ops{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
+.op{border:2px dashed var(--line);border-radius:20px;padding:28px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;color:var(--soft)}
+.op .q{font-size:44px;line-height:1;color:var(--blue);font-weight:800}
+.op p{font-size:17px}
+.op small{font-size:14px;font-weight:600;color:var(--ink)}
+.note{margin-top:20px;font-size:15px;color:var(--soft)}
+
+/* faq */
+.faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,88px)}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:24px 44px 24px 0;font-size:20px;font-weight:600;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:6px;top:50%;width:14px;height:14px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:translateY(-30%) rotate(225deg)}
+details p{padding:0 0 24px;color:var(--soft)}
+.tbd{background:#FFF4CC;border-radius:4px;padding:0 4px;color:var(--ink)}
+
+/* contacto */
+.contacto{background:var(--ink);color:#fff}
+.contacto .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px);align-items:start}
+.contacto h2{color:#fff}
+.contacto .lead{color:#B4BAC4;margin-top:22px}
+form{background:#fff;color:var(--ink);border-radius:24px;padding:clamp(24px,4vw,36px);display:grid;gap:20px}
+label{font-size:15px;font-weight:600;display:grid;gap:8px}
+input,textarea{font:inherit;font-size:17px;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;width:100%;color:var(--ink)}
+input:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(18,164,224,.2)}
+textarea{min-height:96px;resize:vertical}
+fieldset{border:0;display:grid;gap:10px}
+legend{font-size:15px;font-weight:600;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips label{font-weight:400;display:inline-block;border:1.5px solid var(--line);border-radius:999px;padding:9px 15px;cursor:pointer;font-size:15px}
+.chips input:checked+label{background:var(--blue);border-color:var(--blue);color:#fff}
+.chips input:focus-visible+label{outline:3px solid var(--blue);outline-offset:2px}
+form .btn{justify-content:center;width:100%}
+.fine{font-size:13px;color:var(--soft)}
+
+footer{background:var(--ink);color:#8E96A3;font-size:15px;border-top:1px solid #2A2E35;padding:28px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:#fff}
+
+/* asistente demo */
+.bot-btn{position:fixed;right:20px;bottom:20px;z-index:40;background:var(--blue);color:#fff;border:0;border-radius:999px;padding:14px 20px;font:600 16px "Bricolage",sans-serif;cursor:pointer;box-shadow:0 12px 30px -10px rgba(10,120,168,.7);display:flex;align-items:center;gap:10px}
+.bot-btn svg{width:20px;height:20px}
+.bot{position:fixed;right:20px;bottom:86px;z-index:40;width:min(360px,calc(100% - 40px));background:#fff;border-radius:20px;box-shadow:0 24px 60px -20px rgba(21,23,27,.45);overflow:hidden;display:none;flex-direction:column;max-height:min(560px,calc(100vh - 120px))}
+.bot.open{display:flex}
+.bot header{background:var(--deep);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.bot header b{display:block;font-size:16px}
+.bot header small{color:#B9D3E8;font-size:13px}
+.bot header button{background:none;border:0;color:#fff;font-size:26px;cursor:pointer;line-height:1}
+.msgs{padding:16px;display:flex;flex-direction:column;gap:10px;overflow:auto;flex:1}
+.m{max-width:85%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.4}
+.m.b{background:var(--mist);border-bottom-left-radius:4px}
+.m.u{background:var(--blue);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.qs{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 14px}
+.qs button{font:inherit;font-size:14px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer}
+.qs button:hover{border-color:var(--blue)}
+.bot .demo-note{font-size:12px;color:var(--soft);padding:10px 16px;border-top:1px solid var(--line);background:#FAFCFE}
+
+@media (max-width:900px){
+  .navlinks{display:none}
+  .hero{padding:0;color:#fff;min-height:calc(100svh - 100px);display:flex;align-items:flex-end}
+  .hero .wrap{grid-template-columns:1fr;padding:120px 0 40px}
+  .hero .wrap>.media-col{position:static}
+  .hero .frame{position:absolute;inset:0;width:100%;aspect-ratio:auto;border-radius:0;box-shadow:none;z-index:0}
+  .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,59,102,.15) 0%,rgba(13,59,102,.55) 45%,rgba(10,20,35,.92) 100%)}
+  .hero .copy{z-index:1}
+  .hero .lead,.hero .where{color:#E3EDF5}
+  .hero .where svg{color:#fff}
+  .hero h1 .l2{color:#6FD0F7}
+  .btn-ghost{color:#fff;box-shadow:inset 0 0 0 2px #fff}
+  .lanes,.tag{display:none}
+  .pains{grid-template-columns:1fr}
+  .pillars,.ops{grid-template-columns:1fr}
+  .pillar img{aspect-ratio:16/11}
+  .sobre .wrap,.faq .wrap,.contacto .wrap{grid-template-columns:1fr}
+  .sobre img{max-width:420px}
+  .gal{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px}
+  .gal .w2{grid-column:span 1}
+}
+@media (max-width:460px){ .logo span{display:none} }
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+</style>
+</head>
+<body>
+
+<div class="demo">Demo preparada por <b>mIAgente360</b> para Vane Energy Coach. Textos y fotos de muestra, se ajustan contigo.</div>
+
+<nav aria-label="Principal">
+  <div class="wrap">
+    <a class="logo" href="#inicio"><i aria-hidden="true"></i>Vane <span>Energy Coach</span></a>
+    <div class="navlinks">
+      <a href="#servicios">Cómo entreno</a>
+      <a href="#sobre">Sobre mí</a>
+      <a href="#opiniones">Opiniones</a>
+      <a href="#faq">Preguntas</a>
+    </div>
+    <a class="btn btn-wa" data-wa href="#">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="lanes" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="copy">
+      <h1>Más fuerza.<span class="l2">Más tú.</span></h1>
+      <p class="lead">Entrenamiento funcional para mujeres de más de 40 en Alcorcón. Adaptado a tu cuerpo, a tu nivel y a la etapa que estás viviendo.</p>
+      <div class="ctas">
+        <a class="btn btn-wa" data-wa href="#">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>
+          Escríbeme por WhatsApp
+        </a>
+        <a class="btn btn-ghost" href="#servicios">Ver cómo entreno</a>
+      </div>
+      <div class="where">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Alcorcón</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Desde cero, a tu ritmo</span>
+      </div>
+    </div>
+    <div class="media-col">
+    <div class="frame">
+      <video src="media/hero.mp4" poster="media/hero-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vane entrenando en la pista de atletismo"></video>
+    </div>
+      <div class="tag"><b>Hola, soy Vane</b>Te escucho, te adapto el entreno y te acompaño.</div>
+    </div>
+  </div>
+</header>
+
+<section class="suena" aria-labelledby="t-suena">
+  <div class="wrap">
+    <h2 id="t-suena">¿Te suena alguna de estas?</h2>
+    <ul class="pains">
+      <li>Notas que te falta fuerza para cosas de cada día: cargar la compra, subir escaleras, levantarte del suelo.</li>
+      <li>Te sientes más débil que hace unos años y no sabes por dónde empezar.</li>
+      <li>La perimenopausia o la menopausia te están afectando, por dentro y por fuera.</li>
+      <li>Quieres empezar a hacer ejercicio, pero el gimnasio te impone y no sabes qué hacer.</li>
+    </ul>
+    <p class="close">No necesitas estar en forma para empezar. Necesitas a alguien que empiece contigo.</p>
+  </div>
+</section>
+
+<section id="servicios" aria-labelledby="t-serv">
+  <div class="wrap">
+    <div class="serv-head">
+      <h2 id="t-serv">Un entreno pensado para ti, no para cualquiera</h2>
+      <p class="lead">Trabajamos la fuerza que usas en tu vida real, con un plan hecho a tu medida y alguien a tu lado que te motiva.</p>
+    </div>
+    <div class="pillars">
+      <article class="pillar">
+        <img src="media/cuerda-batida.webp" alt="Vane entrenando con cuerdas de batida" loading="lazy">
+        <h3>Entrenamiento funcional adaptado</h3>
+        <p>Ejercicios que se trasladan a tu día a día: empujar, levantar, agacharte, mantener el equilibrio. Siempre ajustados a cómo estás hoy.</p>
+      </article>
+      <article class="pillar">
+        <img src="media/gym.webp" alt="Vane en la sala de entrenamiento" loading="lazy">
+        <h3>Plan personalizado</h3>
+        <p>Partimos de tu punto de partida, tus objetivos y tu etapa vital. Nada de rutinas genéricas copiadas de internet.</p>
+      </article>
+      <article class="pillar">
+        <img src="media/cuerda.webp" alt="Vane trepando por la cuerda" loading="lazy">
+        <h3>Acompañamiento con energía</h3>
+        <p>Te escucho, te corrijo y te animo. Atención exclusiva para que te sientas segura en cada sesión y con ganas de volver.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sobre" id="sobre" aria-labelledby="t-sobre">
+  <div class="wrap">
+    <img src="media/retrato.webp" alt="Retrato de Vane sonriendo" loading="lazy">
+    <div>
+      <h2 id="t-sobre">Soy Vane, y mi energía se contagia</h2>
+      <p>Me dedico a ayudar a mujeres de más de 40 a ganar fuerza, confianza y seguridad en su cuerpo. Sé que empezar da respeto, por eso lo primero que hago es escucharte.</p>
+      <p>Mis clientas me dicen que salen de las sesiones motivadas, escuchadas y con la sensación de que el entreno es solo para ellas. Eso es exactamente lo que busco.</p>
+      <div class="traits"><span>Empatía</span><span>Escucha activa</span><span>Confianza</span><span>Energía</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="galeria" aria-labelledby="t-gal">
+  <div class="wrap">
+    <h2 id="t-gal">Así entrenamos</h2>
+    <div class="gal">
+      <figure class="t2"><img src="media/salto.webp" alt="Vane saltando al aire libre" loading="lazy"></figure>
+      <figure class="t2"><img src="media/rojo.webp" alt="Vane en el box de entrenamiento" loading="lazy"></figure>
+      <figure class="w2"><img src="media/cuerda-batida.webp" alt="Entreno con cuerdas" loading="lazy" style="object-position:center 30%"></figure>
+      <figure><img src="media/gym.webp" alt="Vane con balón medicinal" loading="lazy"></figure>
+      <figure><img src="media/cuerda.webp" alt="Vane en la cuerda" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="opiniones" style="padding-top:0" aria-labelledby="t-ops">
+  <div class="wrap">
+    <h2 id="t-ops">Lo que dicen mis clientas</h2>
+    <div class="ops">
+      <div class="op"><span class="q">“</span><p>Aquí irá la opinión real de una clienta, con sus palabras.</p><small>Nombre de la clienta</small></div>
+      <div class="op"><span class="q">“</span><p>Aquí irá la opinión real de una clienta, con sus palabras.</p><small>Nombre de la clienta</small></div>
+      <div class="op"><span class="q">“</span><p>Aquí irá la opinión real de una clienta, con sus palabras.</p><small>Nombre de la clienta</small></div>
+    </div>
+    <p class="note">Espacio reservado: en la versión final van opiniones reales de tus clientas, con su permiso.</p>
+  </div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="t-faq" style="background:var(--mist)">
+  <div class="wrap">
+    <h2 id="t-faq">Preguntas frecuentes</h2>
+    <div>
+      <details><summary>¿Necesito tener experiencia o estar en forma?</summary><p>No. Empezamos desde tu nivel, sea cual sea, y avanzamos a tu ritmo.</p></details>
+      <details><summary>¿Me sirve si estoy en la perimenopausia o la menopausia?</summary><p>Sí. El entreno se adapta a esta etapa y a cómo te encuentras cada día. Si tienes alguna patología o lesión, coméntamelo y consulta también con tu médico.</p></details>
+      <details><summary>¿Dónde son las sesiones?</summary><p>En Alcorcón. <span class="tbd">Detalle del lugar y la modalidad, a confirmar con Vane.</span></p></details>
+      <details><summary>¿Cuánto cuesta?</summary><p>Depende del plan que mejor te encaje. Escríbeme por WhatsApp y te lo explico sin compromiso.</p></details>
+      <details><summary>¿Cómo empiezo?</summary><p>Mándame un WhatsApp, hablamos de qué necesitas y vemos juntas cómo arrancar.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="contacto" id="contacto" aria-labelledby="t-cont">
+  <div class="wrap">
+    <div>
+      <h2 id="t-cont">Da el primer paso hoy</h2>
+      <p class="lead">Cuéntame un poco de ti y te respondo por WhatsApp. Sin compromiso, sin prisas.</p>
+    </div>
+    <form id="form">
+      <label>Tu nombre<input name="nombre" autocomplete="given-name" required></label>
+      <fieldset>
+        <legend>¿Qué te gustaría conseguir?</legend>
+        <div class="chips">
+          <input type="radio" name="obj" id="o1" value="Ganar fuerza" checked><label for="o1">Ganar fuerza</label>
+          <input type="radio" name="obj" id="o2" value="Empezar desde cero"><label for="o2">Empezar desde cero</label>
+          <input type="radio" name="obj" id="o3" value="Sentirme mejor en esta etapa"><label for="o3">Sentirme mejor en esta etapa</label>
+          <input type="radio" name="obj" id="o4" value="Otra cosa"><label for="o4">Otra cosa</label>
+        </div>
+      </fieldset>
+      <label>¿Algo más que quieras contarme? (opcional)<textarea name="msg"></textarea></label>
+      <button class="btn btn-wa" type="submit">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>
+        Enviar por WhatsApp
+      </button>
+      <p class="fine">Se abrirá WhatsApp con tu mensaje listo para enviar.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Vane Energy Coach. Entrenamiento funcional en Alcorcón.</span>
+    <span>Instagram <a href="https://www.instagram.com/vanescribano" target="_blank" rel="noopener">@vanescribano</a></span>
+  </div>
+</footer>
+
+<button class="bot-btn" id="botBtn" aria-expanded="false" aria-controls="bot">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>
+  ¿Hablamos?
+</button>
+<div class="bot" id="bot" role="dialog" aria-label="Asistente de Vane">
+  <header><div><b>Asistente de Vane</b><small>Responde al momento, 24/7</small></div><button id="botClose" aria-label="Cerrar">×</button></header>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <div class="qs" id="qs"></div>
+  <div class="demo-note">Demostración. En la versión final responde con la información real de Vane.</div>
+</div>
+
+<script>
+const WA = '34645977783';
+const waLink = t => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
+document.querySelectorAll('[data-wa]').forEach(a => {
+  a.href = waLink('Hola Vane, he visto tu web y me gustaría información sobre tus entrenamientos.');
+  a.target = '_blank'; a.rel = 'noopener';
+});
+document.getElementById('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  let t = 'Hola Vane, soy ' + f.get('nombre').trim() + '. Me gustaría: ' + f.get('obj') + '.';
+  const m = (f.get('msg') || '').trim(); if (m) t += ' ' + m;
+  window.open(waLink(t), '_blank', 'noopener');
+});
+
+// asistente (demo con respuestas preparadas)
+const QA = {
+  '¿Tengo que tener experiencia?': 'Para nada. Vane empieza desde tu nivel y adapta cada ejercicio a cómo estás.',
+  '¿Me sirve en la menopausia?': 'Sí. El entrenamiento se adapta a esta etapa. Si tienes alguna lesión o patología, cuéntaselo a Vane y consulta con tu médico.',
+  '¿Dónde entrenas?': 'En Alcorcón. Si me dejas tu nombre por WhatsApp, Vane te cuenta las opciones.',
+  '¿Cuánto cuesta?': 'Depende del plan que mejor te encaje. Vane te lo explica por WhatsApp sin compromiso.',
+  'Quiero empezar': 'Genial. Te paso con Vane por WhatsApp para que te conozca.'
+};
+const msgs = document.getElementById('msgs'), qs = document.getElementById('qs');
+const bot = document.getElementById('bot'), botBtn = document.getElementById('botBtn');
+function say(text, who){ const d=document.createElement('div'); d.className='m '+who; d.textContent=text; msgs.appendChild(d); msgs.scrollTop=msgs.scrollHeight; }
+function chips(){
+  qs.innerHTML='';
+  Object.keys(QA).forEach(q=>{ const b=document.createElement('button'); b.textContent=q; b.onclick=()=>ask(q); qs.appendChild(b); });
+}
+function ask(q){
+  say(q,'u');
+  setTimeout(()=>{
+    say(QA[q],'b');
+    if (q==='Quiero empezar' || q==='¿Cuánto cuesta?' || q==='¿Dónde entrenas?'){
+      const a=document.createElement('a'); a.className='btn btn-wa'; a.style.cssText='align-self:flex-start;padding:10px 16px;font-size:14px';
+      a.href=waLink('Hola Vane, vengo de tu web. '+q); a.target='_blank'; a.rel='noopener'; a.textContent='Abrir WhatsApp';
+      msgs.appendChild(a); msgs.scrollTop=msgs.scrollHeight;
+    }
+  }, 500);
+}
+let started=false;
+function toggle(open){
+  bot.classList.toggle('open',open); botBtn.setAttribute('aria-expanded',open);
+  if(open && !started){ started=true; say('¡Hola! Soy el asistente de Vane. ¿En qué te ayudo?','b'); chips(); }
+}
+botBtn.onclick=()=>toggle(!bot.classList.contains('open'));
+document.getElementById('botClose').onclick=()=>toggle(false);
+</script>
+</body>
+</html>

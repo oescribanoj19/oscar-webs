@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KZSNXKQEH7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("js", new Date());
+  gtag("config", "G-KZSNXKQEH7");
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Óscar Escribano — Todos mis enlaces</title>
+<meta name="description" content="Óscar Escribano Jiménez: Desconecta Trail, Mi Modo Avión, Mi Agente 360, Zeklo, Kontaly, Magic Lemons y Xenda. Todos los enlaces en un solo lugar." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#eef3f0;
+    --bg-soft:#e2ece7;
+    --card:#ffffff;
+    --card-hover:#f4faf6;
+    --ink:#122b2e;
+    --muted:#5c726c;
+    --teal:#004753;
+    --teal-deep:#0b3238;
+    --lime:#7ed321;
+    --lime-bright:#a4fc2c;
+    --border:rgba(0,71,83,.14);
+    --featured-ink:#f2f7f5;
+    --featured-sub:#cfe8dd;
+    --shadow:0 1px 2px rgba(11,50,56,.06), 0 8px 24px -12px rgba(11,50,56,.18);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c1d20;
+      --bg-soft:#0e2428;
+      --card:#17353b;
+      --card-hover:#1d424a;
+      --ink:#f2f7f5;
+      --muted:#9db8b2;
+      --border:rgba(255,255,255,.09);
+      --lime:#a4fc2c;
+      --shadow:0 1px 2px rgba(0,0,0,.25), 0 10px 28px -14px rgba(0,0,0,.5);
+    }
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    font-family:"Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    min-height:100vh;
+    padding:0 16px calc(48px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  }
+  /* Cabecera con silueta de cordillera */
+  .hero{
+    margin:0 -16px;
+    padding:40px 16px 30px;
+    background:
+      linear-gradient(180deg, var(--bg-soft) 0%, var(--bg) 100%);
+    position:relative;
+    overflow:hidden;
+    text-align:center;
+  }
+  .hero svg.ridge{
+    position:absolute; left:0; right:0; bottom:0; width:100%; height:74px;
+    color:var(--teal); opacity:.14; pointer-events:none;
+  }
+  @media (prefers-color-scheme: dark){
+    .hero svg.ridge{ color:var(--lime-bright); opacity:.10; }
+  }
+  .hero-inner{ position:relative; max-width:520px; margin:0 auto; }
+  .avatar{
+    width:92px; height:92px; border-radius:50%;
+    background:var(--teal); color:var(--lime-bright);
+    display:flex; align-items:center; justify-content:center;
+    font-family:"Source Serif 4", Georgia, serif;
+    font-size:34px; font-weight:700; letter-spacing:.5px;
+    margin:0 auto 16px;
+    border:3px solid var(--lime-bright);
+    box-shadow:var(--shadow);
+  }
+  h1{
+    font-family:"Source Serif 4", Georgia, serif;
+    font-size:27px; line-height:1.15; font-weight:700; margin-bottom:8px;
+  }
+  .tagline{ color:var(--muted); font-size:15px; line-height:1.55; max-width:430px; margin:0 auto; font-weight:500; }
+  .tagline strong{ color:var(--teal); font-weight:800; }
+  @media (prefers-color-scheme: dark){ .tagline strong{ color:var(--lime-bright); } }
+
+  .wrap{ width:100%; max-width:520px; margin:0 auto; }
+  h2{
+    font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:2.2px;
+    color:var(--teal); margin:30px 2px 12px;
+    display:flex; align-items:center; gap:10px;
+  }
+  h2::after{ content:""; flex:1; height:1px; background:var(--border); }
+  @media (prefers-color-scheme: dark){ h2{ color:var(--lime-bright); } }
+
+  .link{
+    display:flex; align-items:center; gap:14px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:14px 16px;
+    min-height:64px;
+    margin-bottom:10px;
+    text-decoration:none; color:var(--ink);
+    box-shadow:var(--shadow);
+    transition:background .15s ease, transform .15s ease, border-color .15s ease;
+  }
+  .link:hover{ background:var(--card-hover); transform:translateY(-1px); }
+  .link:active{ transform:translateY(0); }
+  .link:focus-visible{ outline:3px solid var(--lime); outline-offset:2px; }
+  .icon{
+    flex:0 0 44px; width:44px; height:44px; border-radius:12px;
+    background:var(--teal); color:var(--lime-bright);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .icon svg{ width:24px; height:24px; display:block; }
+  .icon.letter{ font-family:"Source Serif 4", Georgia, serif; font-size:21px; font-weight:700; }
+  .txt{ flex:1; min-width:0; }
+  .txt b{ display:block; font-size:16px; font-weight:800; line-height:1.25; }
+  .txt span{ display:block; font-size:13px; color:var(--muted); line-height:1.45; margin-top:2px; font-weight:500; }
+  .arrow{ flex:0 0 auto; color:var(--muted); display:flex; }
+  .arrow svg{ width:18px; height:18px; }
+
+  .link.featured{
+    background:linear-gradient(135deg, var(--teal) 0%, var(--teal-deep) 100%);
+    border-color:rgba(164,252,44,.45);
+    color:var(--featured-ink);
+  }
+  .link.featured:hover{ background:linear-gradient(135deg, #00586a 0%, var(--teal-deep) 100%); }
+  .link.featured .icon{ background:var(--lime-bright); color:var(--teal); }
+  .link.featured .txt span{ color:var(--featured-sub); }
+  .link.featured .arrow{ color:var(--featured-sub); }
+
+  .socials{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .socials .link{ margin-bottom:0; padding:12px 14px; min-height:60px; }
+  .socials .icon{ flex-basis:38px; width:38px; height:38px; border-radius:10px; }
+  .socials .icon svg{ width:21px; height:21px; }
+  .socials .txt b{ font-size:14.5px; }
+  .socials .txt span{ font-size:12px; }
+  @media (max-width:400px){ .socials{ grid-template-columns:1fr; } }
+
+  footer{
+    text-align:center; color:var(--muted); font-size:12.5px; line-height:1.7;
+    margin-top:38px; font-weight:500;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .link{ transition:none; }
+    .link:hover{ transform:none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="ridge" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path fill="currentColor" d="M0,120 L0,84 L120,52 L240,78 L360,30 L470,66 L590,18 L710,58 L820,34 L940,72 L1060,26 L1180,60 L1300,38 L1440,70 L1440,120 Z"/>
+  </svg>
+  <div class="hero-inner">
+    <div class="avatar" aria-hidden="true">ÓE</div>
+    <h1>Óscar Escribano Jiménez</h1>
+    <p class="tagline">Guía de montaña y corredor de trail. <strong>Desconecta</strong> del estrés en la montaña — y creo herramientas de IA para negocios y clubes.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <h2>Lo destacado</h2>
+
+  <a class="link featured" href="https://desconectatrail.com" target="_blank" rel="noopener">
+    <span class="icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20 L9.5 7 L13 12.5 L15.5 9 L21 20 Z"/><circle cx="17.5" cy="4.5" r="1.6" fill="currentColor" stroke="none"/></svg>
+    </span>
+    <span class="txt"><b>Desconecta Trail 2027 · Sin dorsal</b><span>Seis rutas míticas: Penyagolosa, Zegama, Picos, Val d'Aran, Pirineo catalán y Guadarrama</span></span>
+    <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 L16 12 L9 19"/></svg></span>
+  </a>
+
+  <a class="link featured" href="https://tumodoavion.desconectatrail.com" target="_blank" rel="noopener">
+    <span class="icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8 A9 9 0 1 1 11.2 3 A7 7 0 0 0 21 12.8 Z"/></svg>
+    </span>
+    <span class="txt"><b>Mi Modo Avión · Desconecta por un día</b><span>Un día sin móvil ni agenda, para directivos y empresarios. Media jornada o día completo</span></span>
+    <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 L16 12 L9 19"/></svg></span>
+  </a>
+
+  <a class="link featured" href="https://zeklo.es" target="_blank" rel="noopener">
+    <span class="icon letter" aria-hidden="true">Z</span>
+    <span class="txt"><b>Zeklo · Quiero ser club piloto</b><span>Tu club, en orden: socios, cuotas, equipación, calendario, avisos y liga. Pilotos en Madrid y Cáceres</span></span>
+    <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 L16 12 L9 19"/></svg></span>
+  </a>
+
+  <h2>Mis proyectos</h2>
+
+  <a class="link" href="https://desconectatrail.com" target="_blank" rel="noopener">
+    <span class="icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20 L9.5 7 L13 12.5 L15.5 9 L21 20 Z"/><circle cx="17.5" cy="4.5" r="1.6" fill="currentColor" stroke="none"/></svg>
+    </span>
+    <span class="txt"><b>Desconecta Trail</b><span>Turismo de trail y seguridad en montaña · Viajes de autor</span></span>
+    <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 L16 12 L9 19"/></svg></span>
+  </a>
+
+  <a class="link" href="https://miagente360.es" target="_blank" rel="noopener">
+    <span class="icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8 V4.5"/><circle cx="12" cy="3.6" r="1" fill="currentColor" stroke="none"/><circle cx="9" cy="13.2" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="13.2" r="1.1" fill="currentColor" stroke="none"/><path d="M9.5 16.4 h5"/></svg>
+    </span>
+    <span class="txt"><b>Mi Agente 360</b><span>Webs con IA y agentes de WhatsApp que contestan con agenda</span></span>
+    <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 L16 12 L9 19"/></svg></span>
+  </a>
+
+  <a class="link" href="https://webs.miagente360.es" target="_blank" rel="noopener">
+    <span class="icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12 h18"/><path d="M12 3 c2.6 2.6 3.9 5.6 3.9 9 S14.6 18.4 12 21 c-2.6-2.6-3.9-5.6-3.9-9 S9.4 5.6 12 3 Z"/></svg>
+    </span>
+    <span class="txt"><b>Mi Agente 360 · Páginas web</b><span>Webs sencillas y económicas para tu negocio</span></span>
+    <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 L16 12 L9 19"/></svg></span>
+  </a>
+
+  <a class="link" href="https://apps.miagente360.es" target="_blank" rel="noopener">
+    <span class="icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.8" width="10" height="18.4" rx="2.4"/><path d="M10.8 18.4 h2.4"/></svg>
+    </span>
+    <span class="txt"><b>Mi Agente 360 · Apps a medida</b><span>Aplicaciones para tu negocio</span></span>
+    <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 L16 12 L9 19"/></svg></span>
+  </a>
+
+  <a class="link" href="https://demos.miagente360.es" target="_blank" rel="noopener">
+    <span class="icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12 h18"/><path d="M12 3 c2.6 2.6 3.9 5.6 3.9 9 S14.6 18.4 12 21 c-2.6-2.6-3.9-5.6-3.9-9 S9.4 5.6 12 3 Z"/></svg>
+    </span>
+    <span class="txt"><b>Mi Agente 360 · Demos</b><span>Prueba las demos: agente, webs y apps</span></span>
+    <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 L16 12 L9 19"/></svg></span>
+  </a>
+
+  <a class="link" href="https://zeklo.es" target="_blank" rel="noopener">
+    <span class="icon letter" aria-hidden="true">Z</span>
+    <span class="txt"><b>Zeklo</b><span>La app para clubes, asociaciones y academias · Tu club, en orden</span></span>
+    <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 L16 12 L9 19"/></svg></span>
+  </a>
+
+  <a class="link" href="https://kontaly.com" target="_blank" rel="noopener">
+    <span class="icon letter" aria-hidden="true">K</span>
+    <span class="txt"><b>Kontaly</b><span>El CRM para emprendedores y pymes</span></span>
+    <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 L16 12 L9 19"/></svg></span>
+  </a>
+
+  <a class="link" href="https://magiclemons.agency" target="_blank" rel="noopener">
+    <span class="icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 15.5 C3.8 11 6.4 5.9 11 4.4 c4.9-1.6 9.4 1 9.6 2.2.2 1.4-1.6 8.1-6.2 11.3-3.4 2.4-7.5 1.3-8.9-2.4 Z"/><path d="M18.9 4.6 c.9-1.2 2.1-1.7 3-1.6-.3 1-1.1 2-2.3 2.5"/></svg>
+    </span>
+    <span class="txt"><b>Magic Lemons</b><span>Agencia: webs, apps, SaaS y paid media</span></span>
+    <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 L16 12 L9 19"/></svg></span>
+  </a>
+
+  <a class="link" href="https://xenda.app/" target="_blank" rel="noopener">
+    <span class="icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5 C7 14 10 13.5 12.5 15.5 C15 17.5 17.5 17 20 13.5"/><path d="M6.5 5.5 L10 10 L13 6.8 L17.5 12" stroke-dasharray="0.1 4.6"/></svg>
+    </span>
+    <span class="txt"><b>Xenda</b><span>Quedadas de senderismo, rutas GPX y seguro de montaña de un día</span></span>
+    <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 L16 12 L9 19"/></svg></span>
+  </a>
+
+  <h2>Sígueme</h2>
+  <div class="socials">
+    <a class="link" href="https://www.instagram.com/oescribanoj" target="_blank" rel="noopener">
+      <span class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>
+      </span>
+      <span class="txt"><b>@oescribanoj</b><span>Instagram personal</span></span>
+    </a>
+    <a class="link" href="https://www.instagram.com/desconectatrail" target="_blank" rel="noopener">
+      <span class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>
+      </span>
+      <span class="txt"><b>@desconectatrail</b><span>Instagram · Trail</span></span>
+    </a>
+    <a class="link" href="https://www.instagram.com/zekloapp" target="_blank" rel="noopener">
+      <span class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>
+      </span>
+      <span class="txt"><b>@zekloapp</b><span>Instagram · Zeklo</span></span>
+    </a>
+    <a class="link" href="https://www.instagram.com/magiclemons.agency" target="_blank" rel="noopener">
+      <span class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>
+      </span>
+      <span class="txt"><b>@magiclemons.agency</b><span>Instagram · Agencia</span></span>
+    </a>
+    <a class="link" href="https://www.instagram.com/bykontaly" target="_blank" rel="noopener">
+      <span class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>
+      </span>
+      <span class="txt"><b>@bykontaly</b><span>Instagram · Kontaly</span></span>
+    </a>
+    <a class="link" href="https://www.linkedin.com/in/oscar-escribano-estrategia" target="_blank" rel="noopener">
+      <span class="icon letter" aria-hidden="true" style="font-size:17px;">in</span>
+      <span class="txt"><b>LinkedIn</b><span>Óscar Escribano Jiménez</span></span>
+    </a>
+    <a class="link" href="https://www.youtube.com/@oscarescribanotrail" target="_blank" rel="noopener">
+      <span class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="5.4" width="18.4" height="13.2" rx="3.6"/><path d="M10.2 9.3 L15.4 12 L10.2 14.7 Z" fill="currentColor" stroke="none"/></svg>
+      </span>
+      <span class="txt"><b>YouTube</b><span>@oscarescribanotrail</span></span>
+    </a>
+    <a class="link" href="https://strava.app.link/Kk8OGbclw4b" target="_blank" rel="noopener">
+      <span class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.4 2.8 L5.6 13.2 h4.6 L8.8 21.2 L17.4 10 h-4.8 Z"/></svg>
+      </span>
+      <span class="txt"><b>Strava</b><span>Mis entrenos y carreras</span></span>
+    </a>
+  </div>
+
+  <footer>
+    Óscar Escribano Jiménez · Santibáñez el Bajo (Cáceres)
+  </footer>
+
+</main>
+</body>
+</html>

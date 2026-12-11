@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8D96RDQWXB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-8D96RDQWXB');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Diagnóstico Gui-an · mIAgente360</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cercana y directa, de tú, como Óscar hablando con Pablo
+   IDEA: el marcador de un polideportivo que va sumando las horas que Gui-an recupera mientras contesta
+   PICTURE: el propio marcador, con dígitos grandes, y una tarjeta por pregunta
+   COLOUR and TYPE: azul de Gui-an, verde de pista y amarillo de marcador; Barlow Condensed para números y títulos, Public Sans para leer
+   LAYOUT: pregunta a la izquierda y marcador fijo a la derecha; en móvil, marcador compacto arriba */
+:root{color-scheme:light;--ink:#10212e;--soft:#4d5d69;--paper:#f3f6f4;--card:#ffffff;--line:#d6dee3;--blue:#1266b0;--blue-d:#0b4a82;--green:#1f9d4c;--yellow:#ffcc29;--board:#0f1a24}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:17px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px max(4vw,16px);border-bottom:1px solid var(--line);background:var(--card)}
+.brand{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:24px;letter-spacing:.3px}
+.brand span{color:var(--blue)}
+.brand small{font:600 14px "Public Sans",sans-serif;color:var(--soft);margin-left:8px}
+.saved{font-size:14px;color:var(--soft)}
+.wrap{max-width:1180px;margin:0 auto;padding:28px max(4vw,16px) 48px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:32px;align-items:start}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:12px}}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="brand">Gui-an <span>·</span> diagnóstico <small>preparado por mIAgente360</small></div>
+<div class="saved" id="saved" aria-live="polite"></div>
+</header>
+
+<style>
+.board{position:sticky;top:16px;background:var(--board);color:#e9f0f4;border-radius:18px;padding:20px;box-shadow:0 20px 40px -24px rgba(15,26,36,.6)}
+.board h2{font-size:22px;font-weight:700;color:#9fb3c2;letter-spacing:.4px}
+.digits{display:flex;align-items:baseline;gap:10px;margin:8px 0 2px}
+.digits b{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:84px;line-height:.9;color:var(--yellow);font-variant-numeric:tabular-nums;text-shadow:0 0 18px rgba(255,204,41,.35)}
+.digits span{font-family:"Barlow Condensed",sans-serif;font-size:26px;color:#e9f0f4}
+.eur{font-size:18px;margin:0 0 14px}
+.eur strong{color:#fff}
+.rows{border-top:1px solid #26384a;padding-top:10px;margin-top:6px;display:grid;gap:6px;font-size:14px}
+.rows div{display:flex;justify-content:space-between;gap:10px}
+.rows div span:last-child{font-variant-numeric:tabular-nums;color:#fff;white-space:nowrap}
+.cat{margin-top:14px;border-top:1px solid #26384a;padding-top:12px;font-size:14px}
+.cat strong{color:var(--yellow)}
+.note{font-size:13px;color:#9fb3c2;margin-top:12px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px;background:#26384a;color:#cfe0ea;margin-bottom:6px}
+.tag.live{background:var(--green);color:#fff}
+@media(max-width:900px){.board{order:-1;position:sticky;top:0;z-index:5;border-radius:0 0 14px 14px;margin:0 calc(-1 * max(4vw,16px));padding:12px 16px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center}
+ .board h2{font-size:15px;grid-column:1/-1}.digits{margin:0}.digits b{font-size:46px}.digits span{font-size:18px}.eur{margin:0;font-size:15px}.rows,.cat,.note,.tag{display:none}}
+</style>
+
+<div class="wrap">
+<main id="main"></main>
+<aside class="board" aria-label="Marcador de horas que recuperáis">
+<span class="tag" id="tag">Ejemplo de partida</span>
+<h2>Horas que recuperáis al mes</h2>
+<div class="digits"><b id="hrs">30</b><span>h</span></div>
+<p class="eur">Unos <strong id="eur">480 €</strong> al mes de trabajo repetido</p>
+<div class="rows" id="rows"></div>
+<div class="cat" id="cat">Cuando nos digas lo que cuesta el catálogo, aquí verás cuánto ahorraríais pasando una parte a PDF.</div>
+<p class="note">Cálculo orientativo a 16 € la hora. Se ajusta con cada respuesta y lo revisamos juntos.</p>
+</aside>
+</div>
+
+<style>
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3.5vw,36px);box-shadow:0 10px 30px -24px rgba(16,33,46,.4)}
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:18px;font-size:14px;color:var(--soft)}
+.bar{flex:1;height:8px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green);transition:width .3s}
+.block{font:700 14px "Public Sans",sans-serif;color:var(--blue);margin-bottom:6px}
+.card h1{font-size:clamp(30px,4.2vw,44px);font-weight:700;margin-bottom:10px}
+.help{color:var(--soft);margin:0 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.chips button{min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:#fff;cursor:pointer;font-weight:600}
+.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.field{margin:10px 0 16px}
+.field>label,.lbl{display:block;font-weight:700;margin-bottom:6px}
+textarea,input[type=number],input[type=text]{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;min-height:48px}
+textarea{min-height:120px;resize:vertical}
+.slider{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:12px;align-items:center;margin:4px 0 12px}
+.slider label{grid-column:1/-1;font-weight:700}
+input[type=range]{width:100%;accent-color:var(--blue);height:36px}
+.slider output{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:26px;text-align:right;font-variant-numeric:tabular-nums}
+.sum{font-size:14px;color:var(--soft);margin:-4px 0 12px}
+.sum.bad{color:#b3261e}
+.mic{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer;font-weight:600;margin-top:8px}
+.mic[aria-pressed=true]{border-color:#b3261e;color:#b3261e}
+.mic svg{width:18px;height:18px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
+.btn{min-height:48px;padding:10px 20px;border-radius:12px;border:0;font-weight:700;cursor:pointer;background:var(--ink);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn.go{background:var(--green)}
+.btn[disabled]{opacity:.4;cursor:default}
+.skip{background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;min-height:44px}
+.intro p{margin:0 0 14px;max-width:38em}
+.intro ul{margin:0 0 20px;padding-left:20px}
+.sumlist{display:grid;gap:10px;margin:16px 0}
+.sumlist div{border-bottom:1px solid var(--line);padding-bottom:8px}
+.sumlist b{display:block;font-size:14px;color:var(--soft)}
+.send{display:grid;gap:10px;margin-top:18px}
+.send a{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;font-weight:700;text-decoration:none}
+.send .wa{background:var(--green);color:#fff}
+.send .ml{border:2px solid var(--line);color:var(--ink)}
+.small{font-size:14px;color:var(--soft)}
+@media(max-width:600px){.nav{flex-wrap:wrap}.nav>div{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center;width:100%;order:-1}.nav .btn.ghost{min-height:44px}.top{padding:10px 16px}.brand{font-size:20px}.brand small{display:block;margin:0}}
+</style>
+
+<script>
+{
+const KEY='guian-diagnostico-v1';
+const MONTHS=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+const Q=[
+ {b:'Clientes y pedidos',t:'¿Quién os compra?',h:'Reparte el 100 % de las ventas, más o menos.',k:'reparto',type:'split',parts:['Colegios e institutos','Clubes','Ayuntamientos','Particulares'],def:[60,20,10,10]},
+ {b:'Clientes y pedidos',t:'¿Cuántos pedidos tenéis al mes?',h:'Y marca los meses en los que más se concentran.',k:'pedidos',lab:'Pedidos al mes',type:'range',min:0,max:800,step:10,def:110,unit:'al mes',extra:{k:'meses',type:'chips',multi:true,opts:MONTHS,label:'Meses fuertes'}},
+ {b:'Clientes y pedidos',t:'¿Por dónde os llegan los pedidos?',h:'Reparte el 100 % entre los canales.',k:'canales',type:'split',parts:['Web','Hoja de pedido por correo','Teléfono','WhatsApp','Fax','Licitaciones'],def:[30,40,15,10,5,0]},
+ {b:'Clientes y pedidos',t:'Desde que entra un pedido hasta que sale del almacén, ¿qué pasa y quién lo hace?',h:'Cuéntalo como se lo contarías a alguien nuevo. Puedes dictarlo.',k:'proceso',type:'text'},
+ {b:'Clientes y pedidos',t:'¿Qué programa usáis para facturas, stock y pedidos?',k:'programa',type:'text',small:true,extra:{k:'conectado',type:'chips',opts:['Sí','No','No lo sé'],label:'¿Está conectado con la web?'}},
+ {b:'Clientes y pedidos',t:'¿Cómo os pagan los colegios?',k:'pago',type:'chips',opts:['Al hacer el pedido','Por transferencia después de la factura','Depende del centro']},
+ {b:'Clientes y pedidos',t:'¿Cuántos presupuestos hacéis a la semana?',k:'presupuestos',lab:'Presupuestos a la semana',type:'range',min:0,max:60,step:1,def:8,unit:'a la semana',extra:{k:'cierre',type:'range',min:0,max:100,step:5,def:40,unit:'%',label:'¿Qué parte acaba en pedido?'}},
+ {b:'Atención al cliente',t:'¿Quién atiende el teléfono, el correo y el WhatsApp, y en qué horario?',k:'atiende',type:'text',small:true},
+ {b:'Atención al cliente',t:'¿Cuántos mensajes de WhatsApp os llegan a la semana?',h:'Cuenta también las llamadas con preguntas parecidas.',k:'whatsapp',lab:'Mensajes y llamadas a la semana',type:'range',min:0,max:300,step:5,def:40,unit:'a la semana'},
+ {b:'Atención al cliente',t:'Las 10 preguntas que más os hacen, con lo que contestáis',h:'Una por línea: la pregunta y vuestra respuesta. Con esto entrenamos al agente.',k:'faq',type:'text'},
+ {b:'Atención al cliente',t:'¿Qué no debería contestar nunca un agente sin pasar por vosotros?',k:'limites',type:'chips',multi:true,opts:['Precios especiales','Plazos de fabricación','Reclamaciones','Devoluciones','Licitaciones'],extra:{k:'limitesOtro',type:'text',small:true,label:'Otra cosa'}},
+ {b:'Atención al cliente',t:'¿Qué problemas con pedidos son los más habituales?',k:'problemas',type:'chips',multi:true,opts:['Retrasos','Roturas en el envío','Errores en el pedido','Falta de stock','Facturas'],extra:{k:'problemasOtro',type:'text',small:true,label:'Otro'}},
+ {b:'El catálogo de papel',t:'¿A quién enviáis el catálogo y de dónde sale la lista?',k:'catalogoA',type:'text',small:true,extra:{k:'correos',type:'chips',opts:['Sí','De algunos','No'],label:'¿Tenéis el correo de esos centros?'}},
+ {b:'El catálogo de papel',t:'¿Cuánto os costó la última edición?',h:'Imprenta y envío juntos. Si no lo sabes exacto, una cifra aproximada vale.',k:'catCoste',type:'numbers',fields:[{k:'catCoste',label:'Coste total (€)',ph:'Por ejemplo, 20000'},{k:'catUnidades',label:'Catálogos enviados',def:15000},{k:'catPaginas',label:'Páginas'}]},
+ {b:'El catálogo de papel',t:'¿Cuántos pedidos os trae el catálogo y cuándo llegan?',k:'catPedidos',type:'text',small:true},
+ {b:'El catálogo de papel',t:'¿Daríais un descuento a quien se pase al PDF?',k:'descuento',type:'chips',opts:['No','3 %','5 %','10 %','Lo hablamos']},
+ {b:'Web y redes',t:'¿Quién os mantiene la web ahora?',k:'webQuien',type:'text',small:true,extra:{k:'contrato',type:'chips',opts:['Con contrato','Sin contrato','No lo sé'],label:'¿Tenéis contrato?'}},
+ {b:'Web y redes',t:'¿Tenéis acceso a estas herramientas?',k:'accesos',type:'chips',multi:true,opts:['Google Analytics','Ficha de Google','Meta Business','Ninguna']},
+ {b:'Web y redes',t:'¿Qué os gustaría que hiciera la web que hoy no hace?',k:'webDeseo',type:'text'},
+ {b:'Plazos y presupuesto',t:'¿Cuándo imprimís y enviáis el próximo catálogo?',k:'proxCat',type:'chips',opts:MONTHS},
+ {b:'Plazos y presupuesto',t:'¿Qué presupuesto tenéis en mente?',k:'presu',type:'chips',opts:['Hasta 1.000 €','De 1.000 a 3.000 €','De 3.000 a 6.000 €','Más de 6.000 €']},
+ {b:'Plazos y presupuesto',t:'¿Cuál es el importe medio de un pedido y qué margen os deja?',h:'Con esto calculamos cuántos pedidos hacen falta para que las campañas se paguen solas.',k:'ticket',type:'numbers',fields:[{k:'ticket',label:'Pedido medio (€)'},{k:'margen',label:'Margen aproximado (%)'}]},
+ {b:'Vuestro equipo',t:'¿Os vendría bien aprender a usar la IA en el día a día?',h:'Por ejemplo, para contestar correos, preparar presupuestos o hacer las fichas de producto más rápido.',k:'formacion',type:'chips',opts:['Sí, nos interesa mucho','Puede ser','Ahora no'],extra:{k:'personas',type:'range',min:1,max:30,step:1,def:4,label:'Personas que trabajan en oficina',unit:'personas'}}
+];
+let st={i:-1,a:{},touched:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.a)st=Object.assign(st,s)}catch(e){}
+const $=s=>document.querySelector(s);
+const el=(tag,props={},...kids)=>{const n=document.createElement(tag);for(const[k,v]of Object.entries(props)){if(k==='class')n.className=v;else if(k==='text')n.textContent=v;else if(k.startsWith('on'))n.addEventListener(k.slice(2),v);else n.setAttribute(k,v)}for(const c of kids)if(c!=null)n.append(c);return n};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));$('#saved').textContent='Guardado en este navegador'}catch(e){$('#saved').textContent=''}}
+const get=(k,d)=>st.a[k]!==undefined?st.a[k]:d;
+function set(k,v){st.a[k]=v;st.touched[k]=true;save();calc()}
+
+/* Marcador */
+const fmt=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+function calc(){
+ const w=+get('whatsapp',40),P=+get('pedidos',110),q=+get('presupuestos',8);
+ const can=get('canales',[30,40,15,10,5,0]);const manual=((+can[1]||0)+(+can[2]||0)+(+can[4]||0))/100;
+ const pw=P/4.33;
+ const t=[
+  ['Preguntas repetidas',w*4*.7],
+  ['Envío de catálogo y fichas',w*.375*3*.9],
+  ['Dónde está mi pedido',pw*.4*5*.8],
+  ['Pedidos pasados a mano',pw*manual*10*.7],
+  ['Presupuestos',q*20*.5],
+  ['Seguimiento de presupuestos',q*5*.9]];
+ const h=t.reduce((s,[,m])=>s+m,0)*4.33/60;
+ $('#hrs').textContent=fmt(h);$('#eur').textContent=fmt(h*16)+' €';
+ const live=['whatsapp','pedidos','presupuestos','canales'].some(k=>st.touched[k]);
+ const tag=$('#tag');tag.textContent=live?'Con tus respuestas':'Ejemplo de partida';tag.classList.toggle('live',live);
+ const rows=$('#rows');rows.replaceChildren(...t.map(([n,m])=>el('div',{},el('span',{text:n}),el('span',{text:(m*4.33/60).toLocaleString('es-ES',{maximumFractionDigits:1})+' h'}))));
+ const C=+get('catCoste',0),U=+get('catUnidades',15000);
+ const cat=$('#cat');
+ if(C>0&&U>0){const u=C/U;cat.replaceChildren('Cada catálogo os cuesta unos ',el('strong',{text:u.toLocaleString('es-ES',{maximumFractionDigits:2})+' €'}),'. Si un 20 % pasa al PDF, dejáis de gastar ',el('strong',{text:fmt(U*.2*u)+' €'}),' al año en papel, antes de descontar el descuento que deis.')}
+}
+
+/* Dictado con el navegador (Chrome y Edge) */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function micFor(ta,key){
+ if(!SR)return null;
+ const b=el('button',{type:'button',class:'mic','aria-pressed':'false'});
+ b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+ const lab=el('span',{text:'Contestar hablando'});b.append(lab);
+ let r=null;
+ b.addEventListener('click',()=>{
+  if(r){r.stop();return}
+  try{r=new SR()}catch(e){b.remove();return}
+  r.lang='es-ES';r.continuous=true;r.interimResults=false;
+  r.onresult=e=>{let txt='';for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)txt+=e.results[i][0].transcript;if(txt){ta.value=(ta.value?ta.value.trimEnd()+' ':'')+txt.trim();set(key,ta.value)}};
+  r.onend=()=>{r=null;b.setAttribute('aria-pressed','false');lab.textContent='Contestar hablando'};
+  r.onerror=()=>{};
+  try{r.start();b.setAttribute('aria-pressed','true');lab.textContent='Escuchando… pulsa para parar'}catch(e){r=null}
+ });
+ return b;
+}
+
+/* Controles */
+function chips(def){
+ const wrap=el('div',{class:'chips',role:'group','aria-label':def.label||def.t||''});
+ const cur=()=>get(def.k,def.multi?[]:null);
+ def.opts.forEach(o=>{
+  const v=cur();const on=def.multi?(v||[]).includes(o):v===o;
+  const b=el('button',{type:'button','aria-pressed':String(on),text:o});
+  b.addEventListener('click',()=>{
+   if(def.multi){let a=[...(cur()||[])];a=a.includes(o)?a.filter(x=>x!==o):[...a,o];set(def.k,a);b.setAttribute('aria-pressed',String(a.includes(o)))}
+   else{set(def.k,o);wrap.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}
+  });
+  wrap.append(b);
+ });
+ return wrap;
+}
+function range(def){
+ const id='r-'+def.k;const v=get(def.k,def.def);
+ const out=el('output',{for:id,text:String(v)});
+ const inp=el('input',{type:'range',id,min:def.min,max:def.max,step:def.step,value:v});
+ inp.addEventListener('input',()=>{out.textContent=inp.value;set(def.k,+inp.value)});
+ return el('div',{class:'slider'},el('label',{for:id,text:def.lab||def.label||''}),inp,out);
+}
+function split(def){
+ const box=el('div',{});const vals=[...get(def.k,def.def)];
+ const sum=el('p',{class:'sum'});
+ const upd=()=>{const s=vals.reduce((a,b)=>a+(+b),0);sum.textContent='Total: '+s+' %'+(s!==100?' · intenta que sume 100':'');sum.classList.toggle('bad',s!==100)};
+ def.parts.forEach((p,i)=>{
+  const id='s-'+def.k+i;const out=el('output',{for:id,text:vals[i]+' %'});
+  const inp=el('input',{type:'range',id,min:0,max:100,step:5,value:vals[i]});
+  inp.addEventListener('input',()=>{vals[i]=+inp.value;out.textContent=inp.value+' %';set(def.k,[...vals]);upd()});
+  box.append(el('div',{class:'slider'},el('label',{for:id,text:p}),inp,out));
+ });
+ upd();box.append(sum);return box;
+}
+function text(def){
+ const id='t-'+def.k;
+ const ta=def.small?el('input',{type:'text',id}):el('textarea',{id});
+ ta.value=get(def.k,'');ta.addEventListener('input',()=>set(def.k,ta.value));
+ const f=el('div',{class:'field'});
+ if(def.label)f.append(el('label',{for:id,text:def.label}));else ta.setAttribute('aria-label',def.t);
+ f.append(ta);const m=micFor(ta,def.k);if(m)f.append(m);return f;
+}
+function numbers(def){
+ const f=el('div',{});
+ def.fields.forEach(x=>{
+  const id='n-'+x.k;const inp=el('input',{type:'number',id,min:'0',inputmode:'decimal'});
+  if(x.ph)inp.placeholder=x.ph;inp.value=get(x.k,x.def!==undefined?x.def:'');
+  inp.addEventListener('input',()=>set(x.k,inp.value===''?'':+inp.value));
+  f.append(el('div',{class:'field'},el('label',{for:id,text:x.label}),inp));
+ });
+ return f;
+}
+const MAKERS={chips,range,split,text,numbers};
+function control(def){
+ if(def.type==='chips'){const g=el('div',{});if(def.label)g.append(el('span',{class:'lbl',text:def.label}));g.append(chips(def));return g}
+ return MAKERS[def.type](def);
+}
+
+/* Pantallas */
+function intro(){
+ const c=el('section',{class:'card intro'});
+ c.append(el('p',{class:'block',text:'Para Pablo, de Gui-an'}),el('h1',{text:'Cuéntanos cómo trabajáis y te enseñamos cuánto tiempo recuperáis'}),
+  el('p',{text:'Son 23 preguntas y llevan unos 10 minutos. Las de números se contestan moviendo una barra, y en las largas puedes hablar en vez de escribir.'}),
+  el('p',{text:'Mientras contestas, el marcador calcula las horas de trabajo repetido que os quitaría la automatización. Lo que escribas se queda en este navegador hasta que nos lo mandes, y puedes dejarlo a medias y seguir otro día.'}));
+ const go=el('button',{class:'btn go',type:'button',text:Object.keys(st.a).length?'Seguir donde lo dejé':'Empezar'});
+ go.addEventListener('click',()=>{st.i=Math.max(0,st.i);save();render()});
+ c.append(go);return c;
+}
+function question(){
+ const d=Q[st.i];const c=el('section',{class:'card','aria-labelledby':'qt'});
+ const pct=Math.round(st.i/Q.length*100);
+ c.append(el('div',{class:'prog'},el('span',{text:`Pregunta ${st.i+1} de ${Q.length}`}),el('div',{class:'bar'},el('i',{style:`width:${pct}%`}))));
+ c.append(el('p',{class:'block',text:d.b}),el('h1',{id:'qt',text:d.t}));
+ if(d.h)c.append(el('p',{class:'help',text:d.h}));
+ c.append(control(d));
+ if(d.extra)c.append(control(d.extra));
+ const back=el('button',{class:'btn ghost',type:'button',text:'Atrás'});
+ back.addEventListener('click',()=>{st.i--;save();render()});
+ const next=el('button',{class:'btn',type:'button',text:st.i===Q.length-1?'Ver mi resumen':'Siguiente'});
+ next.addEventListener('click',()=>{st.i++;save();render()});
+ const skip=el('button',{class:'skip',type:'button',text:'Saltar esta'});
+ skip.addEventListener('click',()=>{st.i++;save();render()});
+ c.append(el('div',{class:'nav'},back,el('div',{},skip,' ',next)));
+ return c;
+}
+function answerText(d){
+ const show=(def)=>{const v=get(def.k,undefined);
+  if((def.type==='split'||def.type==='range')&&!st.touched[def.k])return null;
+  if(def.type==='split'){const a=get(def.k,def.def);return def.parts.map((p,i)=>`${p} ${a[i]} %`).join(', ')}
+  if(def.type==='numbers')return def.fields.map(x=>{const v=get(x.k,x.def);return v===''||v===undefined?null:`${x.label}: ${v}`}).filter(Boolean).join(' · ');
+  if(v===undefined||v===''||(Array.isArray(v)&&!v.length))return null;
+  if(Array.isArray(v))return v.join(', ');
+  return def.unit?`${v} ${def.unit}`:String(v)};
+ const parts=[show(d)];if(d.extra){const e=show(d.extra);if(e)parts.push((d.extra.label?d.extra.label+': ':'')+e)}
+ return parts.filter(Boolean).join(' · ')||'Sin contestar';
+}
+function summary(){
+ const c=el('section',{class:'card'});
+ c.append(el('div',{class:'prog'},el('span',{text:'Hecho'}),el('div',{class:'bar'},el('i',{style:'width:100%'}))));
+ c.append(el('h1',{text:'Gracias, Pablo. Este es tu resumen'}),el('p',{class:'help',text:'Mándanoslo por WhatsApp con un toque. Con esto preparamos la demo del agente con vuestros datos y el cálculo definitivo.'}));
+ const list=el('div',{class:'sumlist'});
+ Q.forEach((d,n)=>list.append(el('div',{},el('b',{text:`${n+1}. ${d.t}`}),el('span',{text:answerText(d)}))));
+ const hrs=$('#hrs').textContent,eur=$('#eur').textContent;
+ const body=`Diagnóstico Gui-an\nHoras que se pueden recuperar al mes: ${hrs} h (${eur})\n\n`+Q.map((d,n)=>`${n+1}. ${d.t}\n${answerText(d)}`).join('\n\n');
+ const enc=encodeURIComponent(body);
+ const waTxt=enc.length<6000?enc:encodeURIComponent(`Diagnóstico Gui-an hecho. Horas al mes: ${hrs} h (${eur}). El resumen completo va pegado en el siguiente mensaje.`);
+ const wa=el('a',{class:'wa',href:'https://wa.me/34623788314?text='+waTxt,target:'_blank',rel:'noopener',text:'Enviar a Óscar por WhatsApp'});
+ const ml=el('a',{class:'ml',href:'mailto:info@magiclemons.es?subject='+encodeURIComponent('Diagnóstico Gui-an')+'&body='+(enc.length<1800?enc:encodeURIComponent('El resumen va pegado debajo:\n\n')),target:'_blank',rel:'noopener',text:'Enviar por correo'});
+ const ta=el('textarea',{readonly:'','aria-label':'Resumen para copiar'});ta.value=body;
+ const back=el('button',{class:'btn ghost',type:'button',text:'Revisar respuestas'});
+ back.addEventListener('click',()=>{st.i=0;save();render()});
+ c.append(list,el('div',{class:'send'},wa,ml),el('p',{class:'small',text:'Si el mensaje no sale completo, copia este texto y pégalo en el chat:'}),ta,el('div',{class:'nav'},back));
+ return c;
+}
+function render(){
+ const m=$('#main');
+ m.replaceChildren(st.i<0?intro():st.i>=Q.length?summary():question());
+ const h=m.querySelector('h1');if(h&&st.i>=0){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}
+ window.scrollTo({top:0});
+}
+calc();render();if(Object.keys(st.a).length)save();
+}
+</script>
+</body>
+</html>

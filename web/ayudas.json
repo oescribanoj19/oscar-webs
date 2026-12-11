@@ -1,0 +1,136 @@
+{
+ "actualizado": "2026-11-12T08:12",
+ "total": 5,
+ "fuente": "BDNS · Sistema Nacional de Publicidad de Subvenciones (infosubvenciones.es) + fichas manuales",
+ "ayudas": [
+  {
+   "id": "bdns-934405",
+   "titulo": "BBRR y Convocatoria de subvenciones (concesión directa convocatoria abierta) a empresas privadas en sectores industrial y tecnológico para financiar propuestas formativas de especial interés para la Provincia por su impacto significativo en el empleo 2026",
+   "organismo": "DIPUTACIÓN PROV. DE CÁCERES · DIPUTACIÓN PROVINCIAL DE CÁCERES",
+   "ambito": "Local (Extremadura)",
+   "estado": "abierta",
+   "inicio": "2026-10-10",
+   "fin": "2026-11-16",
+   "plazo_texto": "Desde el día siguiente a publicación de la convocatoria y su extracto en BOP Cáceres",
+   "presupuesto": 250000,
+   "beneficiarios": [
+    "PYME Y PERSONAS FÍSICAS QUE DESARROLLAN ACTIVIDAD ECONÓMICA"
+   ],
+   "finalidad": "Fomento del Empleo",
+   "tipo": "SUBVENCIÓN Y ENTREGA DINERARIA SIN CONTRAPRESTACIÓN",
+   "fondos": [],
+   "temas": [
+    "digital"
+   ],
+   "bases": "https://bop.dip-caceres.es/bop/anuncio.html?csv=BOP-2026-4746",
+   "url": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatoria/934405",
+   "fuente": "BDNS",
+   "publicada": "2026-10-08"
+  },
+  {
+   "id": "man-enisa",
+   "titulo": "ENISA · Préstamos participativos para pymes y emprendedores innovadores (Jóvenes Emprendedores, Emprendedores, Crecimiento)",
+   "organismo": "Ministerio de Industria y Turismo · ENISA",
+   "ambito": "Estatal",
+   "estado": "abierta",
+   "inicio": null,
+   "fin": null,
+   "plazo_texto": "Convocatoria abierta de forma permanente, hasta agotar fondos del ejercicio",
+   "presupuesto": null,
+   "beneficiarios": [
+    "PYME con proyecto innovador",
+    "Jóvenes emprendedores (menores de 40 años)"
+   ],
+   "finalidad": "Financiación (préstamo, no subvención) sin avales para proyectos innovadores",
+   "tipo": "Préstamo participativo",
+   "fondos": [],
+   "temas": [
+    "innovacion",
+    "digital"
+   ],
+   "bases": null,
+   "url": "https://www.enisa.es/",
+   "fuente": "ENISA / Extremadura Avante",
+   "publicada": null
+  },
+  {
+   "id": "man-gotomarket-2",
+   "titulo": "Programa GoToMarket · 2.ª convocatoria: desarrollo y lanzamiento al mercado de productos y servicios innovadores",
+   "organismo": "Junta de Extremadura · Consejería de Economía, Empleo y Transformación Digital",
+   "ambito": "Extremadura",
+   "estado": "proxima",
+   "inicio": null,
+   "fin": null,
+   "plazo_texto": "Aprobada por el Consejo de Gobierno el 03/11/2026; plazo pendiente de publicación en el DOE",
+   "presupuesto": 3500000,
+   "beneficiarios": [
+    "PYME (hasta 96.000 € o el 80 % de la inversión)",
+    "Gran empresa (hasta 100.000 €, 50 %)"
+   ],
+   "finalidad": "Innovación: desarrollo y validación comercial de un producto o servicio innovador",
+   "tipo": "Subvención",
+   "fondos": [],
+   "temas": [
+    "innovacion",
+    "digital",
+    "ia"
+   ],
+   "bases": null,
+   "url": "https://gotomarket.extremaduraempresarial.es/",
+   "fuente": "Junta de Extremadura, nota del Consejo de Gobierno (03/11/2026)",
+   "publicada": "2026-11-03"
+  },
+  {
+   "id": "man-bono-ia",
+   "titulo": "Bono de Inteligencia Artificial (Plan IA360) para pymes y autónomos",
+   "organismo": "Gobierno de España · Plan IA360",
+   "ambito": "Estatal",
+   "estado": "anunciada",
+   "inicio": null,
+   "fin": null,
+   "plazo_texto": "Anunciado el 21/09/2026: piloto en el primer semestre de 2027 y convocatoria general antes de final de 2027. Sin bases publicadas",
+   "presupuesto": 600000000,
+   "beneficiarios": [
+    "PYME y autónomos"
+   ],
+   "finalidad": "Implantación de soluciones de IA a medida (no financia la mera suscripción a licencias)",
+   "tipo": "Bono / subvención",
+   "fondos": [],
+   "temas": [
+    "ia",
+    "digital"
+   ],
+   "bases": null,
+   "url": "https://www.lamoncloa.gob.es/",
+   "fuente": "Plan IA360 (La Moncloa, 21/09/2026)",
+   "publicada": "2026-09-21"
+  },
+  {
+   "id": "man-kit-consulting",
+   "titulo": "Kit Consulting: bonos de 12.000 a 24.000 € para asesoramiento digital (pymes de 10 a 249 empleados)",
+   "organismo": "Red.es",
+   "ambito": "Estatal",
+   "estado": "anunciada",
+   "inicio": null,
+   "fin": null,
+   "plazo_texto": "Sin convocatoria abierta. Bases modificadas (Orden TDF/38/2026) que permiten nuevas convocatorias con fondos remanentes; sin fecha",
+   "presupuesto": null,
+   "beneficiarios": [
+    "PYME de 10 a 249 empleados"
+   ],
+   "finalidad": "Asesoramiento estratégico en digitalización e IA",
+   "tipo": "Bono",
+   "fondos": [
+    "Next Generation EU"
+   ],
+   "temas": [
+    "digital",
+    "ia"
+   ],
+   "bases": null,
+   "url": "https://www.acelerapyme.gob.es/kit-consulting",
+   "fuente": "Red.es / Acelera Pyme",
+   "publicada": null
+  }
+ ]
+}
