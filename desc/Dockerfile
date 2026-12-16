@@ -13,6 +13,7 @@ RUN sed -i \
   -e 's|Lista de interés abierta|Inscripciones abiertas · 60 €|g' \
   -e 's|Avísame de esta salida|Quiero mi plaza|g' \
   -e 's|Quiero ir a Zegama|Quiero mi plaza|g' \
+  -e 's|Quiero mi paza|Quiero mi plaza|g' \
   -e 's|Zegama, 12 y 13 de junio|Zegama, 29 y 30 de mayo de 2027 · 60 €|g' \
   -e 's|Hola%2C%20me%20interesa%20la%20salida%20de%20Zegama%20%28junio%202027%29.%20%C2%BFMe%20avis%C3%A1is%20cuando%20abr%C3%A1is%20plazas%3F|Hola%2C%20quiero%20mi%20plaza%20en%20Zegama%20el%2029%20y%2030%20de%20mayo%20de%202027%20%2860%20%E2%82%AC%29|g' \
   -e 's|Hola%2C%20quiero%20apuntarme%20a%20la%20salida%20de%20Zegama%20del%2012%20y%2013%20de%20junio%20de%202027.|Hola%2C%20quiero%20mi%20plaza%20en%20Zegama%20el%2029%20y%2030%20de%20mayo%20de%202027%20%2860%20%E2%82%AC%29.|g' \
