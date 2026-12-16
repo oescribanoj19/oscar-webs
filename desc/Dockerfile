@@ -35,7 +35,7 @@ RUN sed -i \
 # FAQ: el texto del viernes/viaje organizado es de salidas de un día o
 # fin de semana, no de los viajes de autor.
 RUN sed -i \
-  -e 's|</head>|<style>[hidden]{display:none!important}.ck[hidden]{display:none!important}</style></head>|' \
+  -e 's|</head>|<style>[hidden]{display:none!important}.ck[hidden]{display:none!important}.viaje__b .acc p{color:#f5f1e8}</style></head>|' \
   -e "s|if(cur===b.getAttribute('data-dd')) close(); else open(b.getAttribute('data-dd'),b)|open(b.getAttribute('data-dd'),b)|" \
   -e 's|a primeros de mayo. Nivel avanzado.</p>|a primeros de mayo. Nivel avanzado.</p><details class="acc"><summary>Información del viaje Atlas</summary><p>Viaje de autor en mayo de 2027. Fechas exactas y precio a confirmar por WhatsApp. Tres cumbres de más de 4.000 m en el Alto Atlas: Toubkal (4.167 m), Ouanoukrim (4.089 m) y M’Goun (4.071 m). Nivel avanzado, altitud, frío y grupo pequeño. La reserva se hace por WhatsApp, sin formulario ni pago en esta web: antes de apuntarte te confirmamos plaza, fechas, precio y qué incluye.</p></details>|' \
   -e 's|Noviembre. Nivel medio-alto.</p>|Noviembre. Nivel medio-alto.</p><details class="acc"><summary>Información del viaje Madeira</summary><p>Viaje de autor en noviembre de 2027. Fechas exactas y precio a confirmar por WhatsApp. Cinco días de senderos entre levadas, laurisilva y crestas volcánicas: Pico do Arieiro, Pico Ruivo y Fanal. Nivel medio, a ritmo tranquilo y con paradas largas. La reserva se hace por WhatsApp, sin formulario ni pago en esta web: antes de apuntarte te confirmamos plaza, fechas, precio y qué incluye.</p></details>|' \
