@@ -11,7 +11,7 @@ RUN sed -i \
   -e 's|una semana después de la carrera\. Sin sorteo\.|una semana antes de la carrera. Sin sorteo. Inscripciones abiertas: 60 € el fin de semana, sábado y domingo.|g' \
   -e 's|Recorremos el trazado de la maratón una semana después de la carrera:|Recorremos el trazado de la maratón una semana antes de la carrera, con inscripciones abiertas (60 €, sábado y domingo):|g' \
   -e 's|Lista de interés abierta|Inscripciones abiertas · 60 €|g' \
-  -e 's|Avísame de esta salida|Quiero mi paza|g' \
+  -e 's|Avísame de esta salida|Quiero mi plaza|g' \
   -e 's|Quiero ir a Zegama|Quiero mi plaza|g' \
   -e 's|Zegama, 12 y 13 de junio|Zegama, 29 y 30 de mayo de 2027 · 60 €|g' \
   -e 's|Hola%2C%20me%20interesa%20la%20salida%20de%20Zegama%20%28junio%202027%29.%20%C2%BFMe%20avis%C3%A1is%20cuando%20abr%C3%A1is%20plazas%3F|Hola%2C%20quiero%20mi%20plaza%20en%20Zegama%20el%2029%20y%2030%20de%20mayo%20de%202027%20%2860%20%E2%82%AC%29|g' \
